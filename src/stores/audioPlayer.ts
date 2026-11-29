@@ -43,6 +43,30 @@ export function formatKeyFromAddInfo(addInfo: Record<string, unknown> | null | u
   return parts.length ? parts.join(' ') : ''
 }
 
+const MOOD_THRESHOLD = 0.5
+
+function formatMoodsFromAddInfo(addInfo: Record<string, unknown>): string {
+  const moods = addInfo.moods
+  if (!moods || typeof moods !== 'object') return ''
+  return Object.entries(moods as Record<string, unknown>)
+    .map(([name, score]) => ({ name, score: Number(score) }))
+    .filter(m => m.score >= MOOD_THRESHOLD)
+    .sort((a, b) => b.score - a.score)
+    .map(m => m.name)
+    .join('/')
+}
+
+/** Short bpm, key and mood texts for a song list; empty when the song has not been analyzed. */
+export function vibeTagsFromAddInfo(addInfo: Record<string, unknown> | null | undefined): string[] {
+  if (!addInfo) return []
+  const bpm = Math.round(Number(addInfo.bpm ?? NaN))
+  return [
+    bpm > 0 ? `${bpm} BPM` : '',
+    formatKeyFromAddInfo(addInfo),
+    formatMoodsFromAddInfo(addInfo),
+  ].filter(Boolean)
+}
+
 export function aiStatusFromAddInfo(addInfo: Record<string, unknown> | null | undefined): AiCheckStatus {
   if (!addInfo) return null
   const check = addInfo.ai_generated_metadata_check

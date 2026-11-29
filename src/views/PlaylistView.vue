@@ -10,7 +10,7 @@ import { ShareSocialOutline, PlayOutline, PauseOutline, RefreshOutline } from '@
 import datanestApiService from '@/services/datanestApi'
 import { useBrandsStore } from '@/stores/brands'
 import { useDictionaryStore } from '@/stores/dictionary'
-import { useAudioPlayerStore } from '@/stores/audioPlayer'
+import { useAudioPlayerStore, vibeTagsFromAddInfo } from '@/stores/audioPlayer'
 import PageHeader from '@/components/PageHeader.vue'
 import ActionBar from '@/components/ActionBar.vue'
 import GsapButton from '@/components/GsapButton.vue'
@@ -236,8 +236,9 @@ const columns = computed<DataTableColumns<any>>(() => {
             const r = resolveLabel(l)
             return h(NTag, { size: 'small', style: r.color ? `background:${r.color};color:${r.fontColor || '#fff'}` : '' }, { default: () => r.name })
           })
-          const row2 = (genreTags.length || labelTags.length)
-            ? h('div', { class: 'mob-r2' }, [...genreTags, ...labelTags])
+          const vibeTags = vibeTagsFromAddInfo(row.addInfo).map(v => h(NTag, { size: 'small' }, { default: () => v }))
+          const row2 = (genreTags.length || labelTags.length || vibeTags.length)
+            ? h('div', { class: 'mob-r2' }, [...genreTags, ...labelTags, ...vibeTags])
             : null
 
           const played = playedLabel(row)
@@ -321,6 +322,16 @@ const columns = computed<DataTableColumns<any>>(() => {
             style: r.color ? `background:${r.color};color:${r.fontColor || '#fff'}` : ''
           }, { default: () => r.name })
         })
+      })
+    }
+  },
+  {
+    title: t('fragmentForm.add_info_vibe'), key: 'vibe', width: 170,
+    render: (row) => {
+      const tags = vibeTagsFromAddInfo(row.addInfo)
+      if (!tags.length) return '-'
+      return h(NSpace, { size: 4, wrap: true }, {
+        default: () => tags.map(v => h(NTag, { size: 'small' }, { default: () => v }))
       })
     }
   },
