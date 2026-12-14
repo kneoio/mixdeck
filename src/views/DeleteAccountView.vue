@@ -7,13 +7,22 @@
 
       <article class="privacy-body">
         <h1>Delete your Mixpla account and data</h1>
-        <p class="updated">Mixpla listener app and Mixdeck</p>
+        <p class="updated">Mixpla listener app, Plastiq and Mixdeck</p>
 
         <p>
-          Use this page to ask Mixpla to delete your account and the data linked to it. This is the
-          Mixpla product on Google Play. You can listen as a guest, or sign in through the DJ bot in
-          station chat: the bot asks for your email, then sends a one-time code to confirm.
+          Use this page to ask Mixpla to delete your account and the data linked to it. It covers the
+          Mixpla and Plastiq apps on Google Play, and Mixdeck.
         </p>
+        <ul>
+          <li>
+            Mixpla: you can listen as a guest, or sign in through the DJ bot in station chat. The bot
+            asks for your email, then sends a one-time code to confirm.
+          </li>
+          <li>
+            Plastiq: you can use it without an account, or sign in from Settings or station chat with
+            your email and a one-time code.
+          </li>
+        </ul>
 
         <h2>How to request deletion</h2>
         <ol>
@@ -29,15 +38,15 @@
           </li>
         </ol>
         <p>
-          Say whether you use the Mixpla listener app, Mixdeck, or both, and the email you used with
-          the DJ bot.
+          Say which of these you use (the Mixpla listener app, Plastiq, Mixdeck), and the email you
+          sign in with.
         </p>
 
         <h2>What we delete</h2>
         <ul>
           <li>Account login and profile data (name, email or phone used to sign in).</li>
           <li>Artist or Mixdeck account records tied to that login.</li>
-          <li>Chat history and uploads we can still identify as yours.</li>
+          <li>Chat history, voice messages and uploads we can still identify as yours.</li>
         </ul>
         <p>
           We aim to complete deletion within 30 days. Some backups and security logs may remain for
@@ -46,8 +55,9 @@
 
         <h2>If you never created an account</h2>
         <p>
-          Guest listening only stores an anonymous id on your device. Uninstall Mixpla or clear the
-          app’s storage in Android settings to remove it. We do not need an email for that.
+          Without an account, the app keeps an anonymous id on your device. Uninstall Mixpla or
+          Plastiq, or clear the app’s storage in Android settings, to remove it. We do not need an
+          email for that.
         </p>
 
         <p>
