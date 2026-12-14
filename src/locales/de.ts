@@ -620,12 +620,14 @@ export default {
   },
   privacy: {
     title: 'Datenschutzerklärung',
-    updated: 'Zuletzt aktualisiert: 31. August 2026',
+    updated: 'Zuletzt aktualisiert: 14. Dezember 2026',
     intro:
       'Diese Erklärung beschreibt, wie Mixpla („wir“) Informationen behandelt, wenn Sie die Mixpla-Listener-Apps, mixpla.online, Mixdeck, mixpla.io und verwandte Mixpla-Dienste nutzen.',
     who_title: 'Wer wir sind',
     who_p1:
       'Mixpla ist eine KI-Radio- und Streaming-Plattform. Mixdeck ist das Portal für Sender zur Verwaltung von Stationen, Playlists und zugehörigen Werkzeugen. Die Mixpla-App ermöglicht Live-Streams, Chat mit einer Station, Bewertungen von Titeln und optional die Anmeldung als Artist.',
+    who_plastiq:
+      'Diese Erklärung gilt auch für Plastiq, unseren Player für Live-Stationen, Ihre Mixpla-Songs und Musikdateien auf Ihrem Gerät, mit gemixten Übergängen.',
     collect_title: 'Welche Daten wir erheben',
     collect_intro: 'Je nachdem, wie Sie Mixpla nutzen, können wir verarbeiten:',
     collect_anon:
@@ -634,12 +636,16 @@ export default {
       'Kontodaten, wenn Sie sich anmelden (z. B. Mixdeck oder Artist-Login): Kennungen wie E-Mail oder Telefon zur Authentifizierung sowie ein Anzeigename, den Sie angeben.',
     collect_chat:
       'Chat und Uploads. Nachrichten im Stationschat und Dateien, die Sie anhängen (z. B. Audio für eine Track-Einreichung).',
+    collect_voice:
+      'Sprachnachrichten. Wenn Sie im Stationschat eine Sprachnachricht aufnehmen, nutzen wir Ihr Mikrofon während der Aufnahme und laden sie anschließend hoch. Sie wird in Text umgewandelt und geprüft und kann auf Sendung gespielt werden. Android verwendet dieselbe Berechtigung für den Visualizer, der das laufende Audio ausliest, nicht das Mikrofon.',
+    collect_mixing:
+      'Musikdateien, die Sie mixen. Wenn Sie angemeldet sind und das Mixen aktiviert ist, lädt Plastiq Ausschnitte der gemixten Songs (das Ende des einen und den Anfang des nächsten) auf unsere Server hoch, um den Übergang zu erstellen.',
     collect_listen:
       'Hörverhalten. Gespielte Station, Titelbewertungen und technische Anfragen für den Live-Stream.',
     collect_broadcaster:
       'Senderinhalte, die Sie in Mixdeck anlegen: Marken, Playlists, Skripte, Assets und ähnliche Stationsdaten.',
     collect_device:
-      'Geräte- und Netzdaten für den Betrieb: IP-Adresse, App-Version und ähnliche Protokolle. Wir nutzen Ihr Mikrofon nicht, um Sie aufzunehmen. Android kann eine Audio-Berechtigung anzeigen, weil der Visualizer den laufenden Stream ausliest, nicht das Mikrofon.',
+      'Geräte- und Netzdaten für den Betrieb: IP-Adresse, App-Version und ähnliche Protokolle.',
     collect_notify:
       'Benachrichtigungen, wenn Sie sie zulassen, damit Wiedergabe und Updates im Hintergrund weiterlaufen können.',
     collect_no_sell:
@@ -652,9 +658,13 @@ export default {
     share_title: 'Weitergabe',
     share_p:
       'Wir geben Daten an Infrastrukturanbieter weiter, die Mixpla hosten (Server, Authentifizierung, Speicher, Zahlungen für Mixdeck-Pläne, wenn Sie abonnieren). Chat auf einer Station kann für deren Betreiber und andere Hörer in diesem Chat sichtbar sein. Wir geben Informationen weiter, wenn das Gesetz es verlangt.',
+    share_ai:
+      'Wir nutzen externe Anbieter von KI-Sprach- und Textdiensten, um den Stationschat zu betreiben und Sprachnachrichten in Text umzuwandeln. Sie erhalten die dafür nötigen Nachrichten und Aufnahmen.',
     retain_title: 'Speicherdauer',
     retain_p:
       'Wir speichern Konto- und Stationsdaten, solange Konto oder Station aktiv sind, und Protokolle zeitlich begrenzt für Sicherheit und Betrieb. Sie können die App beenden und App-Daten auf dem Gerät löschen, um die lokale anonyme ID zu entfernen.',
+    retain_media:
+      'Hochgeladene Song-Ausschnitte sind temporäre Dateien und werden nach dem Erstellen des Übergangs entfernt. Sprachaufnahmen und ihren Text speichern wir, um sie zu prüfen, auf Sendung zu spielen und den Dienst zu betreiben.',
     choices_title: 'Ihre Wahlmöglichkeiten',
     choices_1: 'Mixpla als Gast ohne Konto nutzen.',
     choices_2: 'Benachrichtigungen in den Systemeinstellungen ablehnen oder deaktivieren.',

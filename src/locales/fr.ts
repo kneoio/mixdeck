@@ -566,12 +566,14 @@ export default {
   },
   privacy: {
     title: 'Politique de confidentialité',
-    updated: 'Dernière mise à jour : 31 août 2026',
+    updated: 'Dernière mise à jour : 14 décembre 2026',
     intro:
       'Cette politique explique comment Mixpla (« nous ») traite les informations lorsque vous utilisez les applications d’écoute Mixpla, mixpla.online, Mixdeck, mixpla.io et les services Mixpla associés.',
     who_title: 'Qui nous sommes',
     who_p1:
       'Mixpla est une plateforme de radio et de streaming IA. Mixdeck est le portail diffuseur pour gérer les stations, playlists et outils associés. L’application Mixpla permet d’écouter des streams en direct, de discuter avec une station, de noter des titres et, si vous le souhaitez, de vous connecter en tant qu’artiste.',
+    who_plastiq:
+      'Cette politique couvre aussi Plastiq, notre lecteur pour les stations en direct, vos titres Mixpla et les fichiers musicaux de votre appareil, avec des transitions mixées.',
     collect_title: 'Ce que nous collectons',
     collect_intro: 'Selon votre usage de Mixpla, nous pouvons traiter :',
     collect_anon:
@@ -580,12 +582,16 @@ export default {
       'Données de compte si vous vous connectez (par exemple Mixdeck ou un login artiste) : identifiants tels qu’e-mail ou téléphone pour l’authentification, plus un nom d’affichage que vous fournissez.',
     collect_chat:
       'Chat et téléversements. Messages envoyés dans le chat de la station, et fichiers que vous joignez (par exemple de l’audio pour une soumission de titre).',
+    collect_voice:
+      'Messages vocaux. Si vous enregistrez un message vocal dans le chat de la station, nous utilisons votre microphone pendant l’enregistrement, puis nous téléversons celui-ci. Il est converti en texte et vérifié, et peut être diffusé à l’antenne. Android utilise la même permission pour le visualiseur, qui lit l’audio en cours, pas le micro.',
+    collect_mixing:
+      'Fichiers musicaux que vous mixez. Si vous êtes connecté et que le mixage est activé, Plastiq téléverse des extraits des titres mixés (la fin de l’un et le début du suivant) sur nos serveurs pour créer la transition.',
     collect_listen:
       'Activité d’écoute. Station lue, notes de titres, et requêtes techniques nécessaires au stream en direct.',
     collect_broadcaster:
       'Contenu diffuseur créé dans Mixdeck : marques, playlists, scripts, assets et données de station similaires.',
     collect_device:
-      'Données d’appareil et de réseau nécessaires au service : adresse IP, version de l’app et journaux similaires. Nous n’utilisons pas votre microphone pour vous enregistrer. Android peut afficher une permission audio car le visualiseur lit le stream en cours, pas le micro.',
+      'Données d’appareil et de réseau nécessaires au service : adresse IP, version de l’app et journaux similaires.',
     collect_notify:
       'Notifications si vous les autorisez, pour que la lecture et les mises à jour puissent continuer en arrière-plan.',
     collect_no_sell:
@@ -598,9 +604,13 @@ export default {
     share_title: 'Partage',
     share_p:
       'Nous partageons des données avec les prestataires d’infrastructure qui hébergent Mixpla (serveurs, authentification, stockage, paiements pour les forfaits Mixdeck si vous vous abonnez). Le chat envoyé sur une station peut être visible par ses opérateurs et par les autres auditeurs de ce chat. Nous divulguons des informations si la loi l’exige.',
+    share_ai:
+      'Nous faisons appel à des prestataires externes de services d’IA linguistique et vocale pour faire fonctionner le chat des stations et convertir les messages vocaux en texte. Ils reçoivent les messages et enregistrements nécessaires.',
     retain_title: 'Conservation',
     retain_p:
       'Nous conservons les données de compte et de station tant que le compte ou la station est actif, et les journaux pendant une durée limitée pour la sécurité et l’exploitation. Vous pouvez arrêter d’utiliser l’app et effacer ses données sur l’appareil pour retirer l’identifiant anonyme local.',
+    retain_media:
+      'Les extraits de titres téléversés sont des fichiers temporaires, supprimés une fois la transition créée. Nous conservons les enregistrements vocaux et leur texte pour les vérifier, les diffuser à l’antenne et faire fonctionner le service.',
     choices_title: 'Vos choix',
     choices_1: 'Utiliser Mixpla en invité sans créer de compte.',
     choices_2: 'Refuser ou désactiver les notifications dans les réglages système.',

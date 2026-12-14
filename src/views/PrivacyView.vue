@@ -12,6 +12,7 @@
 
         <h2>{{ t('privacy.who_title') }}</h2>
         <p>{{ t('privacy.who_p1') }}</p>
+        <p>{{ t('privacy.who_plastiq') }}</p>
 
         <h2>{{ t('privacy.collect_title') }}</h2>
         <p>{{ t('privacy.collect_intro') }}</p>
@@ -19,6 +20,8 @@
           <li>{{ t('privacy.collect_anon') }}</li>
           <li>{{ t('privacy.collect_account') }}</li>
           <li>{{ t('privacy.collect_chat') }}</li>
+          <li>{{ t('privacy.collect_voice') }}</li>
+          <li>{{ t('privacy.collect_mixing') }}</li>
           <li>{{ t('privacy.collect_listen') }}</li>
           <li>{{ t('privacy.collect_broadcaster') }}</li>
           <li>{{ t('privacy.collect_device') }}</li>
@@ -36,9 +39,11 @@
 
         <h2>{{ t('privacy.share_title') }}</h2>
         <p>{{ t('privacy.share_p') }}</p>
+        <p>{{ t('privacy.share_ai') }}</p>
 
         <h2>{{ t('privacy.retain_title') }}</h2>
         <p>{{ t('privacy.retain_p') }}</p>
+        <p>{{ t('privacy.retain_media') }}</p>
 
         <h2>{{ t('privacy.choices_title') }}</h2>
         <ul>

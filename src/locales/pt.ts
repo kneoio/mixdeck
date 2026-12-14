@@ -568,12 +568,14 @@ export default {
   },
   privacy: {
     title: 'Política de privacidade',
-    updated: 'Última atualização: 31 de agosto de 2026',
+    updated: 'Última atualização: 14 de dezembro de 2026',
     intro:
       'Esta política explica como a Mixpla («nós») trata informação quando usas as apps de escuta Mixpla, mixpla.online, Mixdeck, mixpla.io e serviços Mixpla relacionados.',
     who_title: 'Quem somos',
     who_p1:
       'A Mixpla é uma plataforma de rádio e streaming com IA. O Mixdeck é o portal de emissores para gerir estações, playlists e ferramentas relacionadas. A app Mixpla permite ouvir streams ao vivo, conversar com uma estação, classificar faixas e, se quiseres, iniciar sessão como artista.',
+    who_plastiq:
+      'Esta política também abrange o Plastiq, o nosso leitor para estações ao vivo, as tuas músicas Mixpla e ficheiros de música no teu dispositivo, com transições misturadas.',
     collect_title: 'O que recolhemos',
     collect_intro: 'Consoante o uso da Mixpla, podemos tratar:',
     collect_anon:
@@ -582,12 +584,16 @@ export default {
       'Dados de conta se iniciares sessão (por exemplo Mixdeck ou login de artista): identificadores como e-mail ou telefone para autenticação, mais um nome visível que indiques.',
     collect_chat:
       'Chat e envios. Mensagens no chat da estação e ficheiros que anexares (por exemplo áudio para submeter uma faixa).',
+    collect_voice:
+      'Mensagens de voz. Se gravares uma mensagem de voz no chat da estação, usamos o teu microfone enquanto gravas e depois enviamos a gravação. Ela é convertida em texto e verificada, e pode ser transmitida no ar. O Android usa a mesma permissão para o visualizador, que lê o áudio em reprodução, não o microfone.',
+    collect_mixing:
+      'Ficheiros de música que misturas. Se tiveres sessão iniciada e a mistura estiver ativada, o Plastiq envia excertos das músicas a misturar (o fim de uma e o início da seguinte) para os nossos servidores para criar a transição.',
     collect_listen:
       'Atividade de escuta. Estação que tocas, classificações de faixas e pedidos técnicos para entregar o stream ao vivo.',
     collect_broadcaster:
       'Conteúdo de emissor que crias no Mixdeck: marcas, playlists, guiões, assets e dados semelhantes da estação.',
     collect_device:
-      'Dados de dispositivo e rede necessários ao serviço: endereço IP, versão da app e registos semelhantes. Não usamos o microfone para te gravar. O Android pode listar permissão de áudio porque o visualizador lê o stream em reprodução, não o microfone.',
+      'Dados de dispositivo e rede necessários ao serviço: endereço IP, versão da app e registos semelhantes.',
     collect_notify:
       'Notificações se as permitires, para a reprodução e as atualizações poderem continuar em segundo plano.',
     collect_no_sell:
@@ -600,9 +606,13 @@ export default {
     share_title: 'Partilha',
     share_p:
       'Partilhamos dados com fornecedores de infraestrutura que alojam a Mixpla (servidores, autenticação, armazenamento, pagamentos de planos Mixdeck se subscreveres). O chat que envias numa estação pode ser visível para os operadores dessa estação e para outros ouvintes nesse chat. Divulgamos informação se a lei o exigir.',
+    share_ai:
+      'Usamos fornecedores externos de serviços de IA de linguagem e voz para o chat da estação e para converter mensagens de voz em texto. Recebem as mensagens e gravações necessárias para isso.',
     retain_title: 'Conservação',
     retain_p:
       'Mantemos dados de conta e estação enquanto a conta ou a estação estiver ativa, e registos por tempo limitado para segurança e operação. Podes deixar de usar a app e limpar os dados no dispositivo para remover o id. anónimo local.',
+    retain_media:
+      'Os excertos de músicas enviados são ficheiros temporários, removidos depois de a transição ser criada. Guardamos as gravações de voz e o respetivo texto para as verificar, transmitir no ar e operar o serviço.',
     choices_title: 'As tuas escolhas',
     choices_1: 'Usar a Mixpla como ouvinte convidado sem criar conta.',
     choices_2: 'Recusar ou desativar notificações nas definições do sistema.',

@@ -567,12 +567,14 @@ export default {
   },
   privacy: {
     title: 'Política de privacidad',
-    updated: 'Última actualización: 31 de agosto de 2026',
+    updated: 'Última actualización: 14 de diciembre de 2026',
     intro:
       'Esta política explica cómo Mixpla («nosotros») trata la información cuando usas las apps de escucha Mixpla, mixpla.online, Mixdeck, mixpla.io y servicios Mixpla relacionados.',
     who_title: 'Quiénes somos',
     who_p1:
       'Mixpla es una plataforma de radio y streaming con IA. Mixdeck es el portal para emisores que gestiona emisoras, listas y herramientas relacionadas. La app Mixpla permite escuchar streams en directo, chatear con una emisora, valorar temas y, si quieres, iniciar sesión como artista.',
+    who_plastiq:
+      'Esta política también cubre Plastiq, nuestro reproductor de emisoras en directo, tus canciones de Mixpla y los archivos de música de tu dispositivo, con transiciones mezcladas.',
     collect_title: 'Qué recopilamos',
     collect_intro: 'Según cómo uses Mixpla, podemos tratar:',
     collect_anon:
@@ -581,12 +583,16 @@ export default {
       'Datos de cuenta si inicias sesión (por ejemplo Mixdeck o un acceso de artista): identificadores como correo o teléfono para autenticarte, más un nombre visible que indiques.',
     collect_chat:
       'Chat y subidas. Mensajes que envías en el chat de la emisora y archivos que adjuntas (por ejemplo audio para enviar un tema).',
+    collect_voice:
+      'Mensajes de voz. Si grabas un mensaje de voz en el chat de la emisora, usamos tu micrófono mientras grabas y después subimos la grabación. Se convierte en texto y se revisa, y puede emitirse en antena. Android usa el mismo permiso para el visualizador, que lee el audio en reproducción, no el micrófono.',
+    collect_mixing:
+      'Archivos de música que mezclas. Si has iniciado sesión y la mezcla está activada, Plastiq sube fragmentos de las canciones que se mezclan (el final de una y el principio de la siguiente) a nuestros servidores para crear la transición.',
     collect_listen:
       'Actividad de escucha. Emisora que reproduces, valoraciones de temas y peticiones técnicas para entregar el stream en directo.',
     collect_broadcaster:
       'Contenido de emisor que creas en Mixdeck: marcas, listas, guiones, recursos y datos similares de la emisora.',
     collect_device:
-      'Datos de dispositivo y red necesarios para el servicio: dirección IP, versión de la app y registros similares. No usamos el micrófono para grabarte. Android puede mostrar permiso de audio porque el visualizador lee el stream en reproducción, no el micrófono.',
+      'Datos de dispositivo y red necesarios para el servicio: dirección IP, versión de la app y registros similares.',
     collect_notify:
       'Notificaciones si las permites, para que la reproducción y las actualizaciones puedan continuar en segundo plano.',
     collect_no_sell:
@@ -599,9 +605,13 @@ export default {
     share_title: 'Compartir',
     share_p:
       'Compartimos datos con proveedores de infraestructura que alojan Mixpla (servidores, autenticación, almacenamiento, pagos de planes Mixdeck si te suscribes). El chat que envías en una emisora puede ser visible para sus operadores y para otros oyentes de ese chat. Divulgamos información si la ley lo exige.',
+    share_ai:
+      'Usamos proveedores externos de servicios de IA de lenguaje y voz para el chat de la emisora y para convertir los mensajes de voz en texto. Reciben los mensajes y las grabaciones necesarios para ello.',
     retain_title: 'Conservación',
     retain_p:
       'Conservamos datos de cuenta y emisora mientras la cuenta o la emisora estén activas, y registros durante un tiempo limitado por seguridad y operación. Puedes dejar de usar la app y borrar sus datos en el dispositivo para quitar el id. anónimo local.',
+    retain_media:
+      'Los fragmentos de canciones subidos son archivos temporales que se eliminan después de crear la transición. Conservamos las grabaciones de voz y su texto para revisarlas, emitirlas y operar el servicio.',
     choices_title: 'Tus opciones',
     choices_1: 'Usar Mixpla como oyente invitado sin crear cuenta.',
     choices_2: 'Rechazar o desactivar notificaciones en los ajustes del sistema.',

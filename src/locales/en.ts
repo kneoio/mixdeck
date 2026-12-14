@@ -852,12 +852,14 @@ export default {
   },
   privacy: {
     title: 'Privacy policy',
-    updated: 'Last updated: 31 August 2026',
+    updated: 'Last updated: 14 December 2026',
     intro:
       'This policy explains how Mixpla (“we”, “us”) treats information when you use the Mixpla listener apps, mixpla.online, Mixdeck, mixpla.io, and related Mixpla services.',
     who_title: 'Who we are',
     who_p1:
       'Mixpla is an AI radio and streaming platform. Mixdeck is the broadcaster portal for managing stations, playlists, and related tools. The Mixpla mobile app lets you listen to live streams, chat with a station, rate tracks, and (if you choose) sign in as an artist.',
+    who_plastiq:
+      'This policy also covers Plastiq, our player for live stations, your Mixpla songs, and music files on your device, with mixed transitions.',
     collect_title: 'What we collect',
     collect_intro: 'Depending on how you use Mixpla, we may process:',
     collect_anon:
@@ -866,12 +868,16 @@ export default {
       'Account data if you sign in (for example Mixdeck or an artist login): identifiers such as email or phone used to authenticate, plus a display name you provide.',
     collect_chat:
       'Chat and uploads. Messages you send in station chat, and files you choose to attach (for example audio for a track submission).',
+    collect_voice:
+      'Voice messages. If you record a voice message in station chat, we use your microphone while you record, then upload the recording. It is turned into text and checked, and it may be played on air. Android uses the same permission for the player visualizer, which reads the playing audio, not the mic.',
+    collect_mixing:
+      'Music files you mix. If you are signed in and mixing is on, Plastiq uploads excerpts of the songs being mixed (the end of one and the start of the next) to our servers to create the transition.',
     collect_listen:
       'Listening activity. Station you play, track ratings, and technical requests needed to deliver the live stream.',
     collect_broadcaster:
       'Broadcaster content you create in Mixdeck: brands, playlists, scripts, assets, and similar station data.',
     collect_device:
-      'Device and network data needed to run the service: IP address, app version, and similar logs. We do not use your microphone to record you. Android may list audio permission because the player visualizer reads the playing stream, not the mic.',
+      'Device and network data needed to run the service: IP address, app version, and similar logs.',
     collect_notify:
       'Notifications if you allow them, so playback and updates can continue in the background.',
     collect_no_sell:
@@ -884,9 +890,13 @@ export default {
     share_title: 'Sharing',
     share_p:
       'We share data with infrastructure providers that host Mixpla (servers, authentication, storage, payments for Mixdeck plans where you subscribe). Chat you send on a station may be visible to that station’s operators and to other listeners in that chat. We disclose information if required by law.',
+    share_ai:
+      'We use outside providers of AI language and speech services to run station chat and to turn voice messages into text. They receive the messages and recordings needed for this.',
     retain_title: 'Retention',
     retain_p:
       'We keep account and station data while the account or station is active, and logs for a limited time for security and operations. You can stop using the app and clear app data on your device to remove the local anonymous id.',
+    retain_media:
+      'Uploaded song excerpts are temporary files, removed after the transition is made. We keep voice recordings and their text to check them, play them on air, and run the service.',
     choices_title: 'Your choices',
     choices_1: 'Use Mixpla as a guest listener without creating an account.',
     choices_2: 'Refuse or disable notifications in system settings.',

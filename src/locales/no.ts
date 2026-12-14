@@ -620,12 +620,14 @@ export default {
   },
   privacy: {
     title: 'Personvernerklæring',
-    updated: 'Sist oppdatert: 31. august 2026',
+    updated: 'Sist oppdatert: 14. desember 2026',
     intro:
       'Denne erklæringen forklarer hvordan Mixpla («vi») behandler informasjon når du bruker Mixpla-lytteappene, mixpla.online, Mixdeck, mixpla.io og relaterte Mixpla-tjenester.',
     who_title: 'Hvem vi er',
     who_p1:
       'Mixpla er en AI-radio- og strømmeplattform. Mixdeck er kringkasterportalen for å administrere stasjoner, spillelister og relaterte verktøy. Mixpla-appen lar deg høre live-strømmer, chatte med en stasjon, vurdere spor og (hvis du vil) logge inn som artist.',
+    who_plastiq:
+      'Denne erklæringen gjelder også Plastiq, spilleren vår for direktesendte stasjoner, Mixpla-låtene dine og musikkfiler på enheten din, med miksede overganger.',
     collect_title: 'Hva vi samler inn',
     collect_intro: 'Avhengig av hvordan du bruker Mixpla, kan vi behandle:',
     collect_anon:
@@ -634,12 +636,16 @@ export default {
       'Kontodata hvis du logger inn (for eksempel Mixdeck eller artistinnlogging): identifikatorer som e-post eller telefon for autentisering, pluss et visningsnavn du oppgir.',
     collect_chat:
       'Chat og opplastinger. Meldinger du sender i stasjonschatten, og filer du legger ved (for eksempel lyd for innsending av et spor).',
+    collect_voice:
+      'Talemeldinger. Hvis du tar opp en talemelding i stasjonschatten, bruker vi mikrofonen mens du tar opp, og laster deretter opp opptaket. Det gjøres om til tekst og kontrolleres, og kan spilles på lufta. Android bruker den samme tillatelsen for visualiseringen, som leser lyden som spilles, ikke mikrofonen.',
+    collect_mixing:
+      'Musikkfiler du mikser. Hvis du er logget inn og miksing er på, laster Plastiq opp utdrag av låtene som mikses (slutten av den ene og starten av den neste) til serverne våre for å lage overgangen.',
     collect_listen:
       'Lytteaktivitet. Stasjon du spiller, sporvurderinger og tekniske forespørsler som trengs for å levere livestrømmen.',
     collect_broadcaster:
       'Kringkasterinnhold du lager i Mixdeck: merkevarer, spillelister, skript, ressurser og lignende stasjonsdata.',
     collect_device:
-      'Enhets- og nettverksdata som trengs for tjenesten: IP-adresse, appversjon og lignende logger. Vi bruker ikke mikrofonen til å ta deg opp. Android kan vise lydtillatelse fordi visualiseringen leser strømmen som spilles, ikke mikrofonen.',
+      'Enhets- og nettverksdata som trengs for tjenesten: IP-adresse, appversjon og lignende logger.',
     collect_notify:
       'Varsler hvis du tillater dem, slik at avspilling og oppdateringer kan fortsette i bakgrunnen.',
     collect_no_sell:
@@ -652,9 +658,13 @@ export default {
     share_title: 'Deling',
     share_p:
       'Vi deler data med infrastrukturleverandører som drifter Mixpla (servere, autentisering, lagring, betalinger for Mixdeck-planer hvis du abonnerer). Chat du sender på en stasjon kan være synlig for den stasjonens operatører og andre lyttere i den chatten. Vi utleverer informasjon hvis loven krever det.',
+    share_ai:
+      'Vi bruker eksterne leverandører av KI-tjenester for språk og tale til å drive stasjonschatten og gjøre talemeldinger om til tekst. De mottar meldingene og opptakene som trengs til dette.',
     retain_title: 'Lagring',
     retain_p:
       'Vi lagrer konto- og stasjonsdata mens kontoen eller stasjonen er aktiv, og logger i begrenset tid for sikkerhet og drift. Du kan slutte å bruke appen og slette appdata på enheten for å fjerne den lokale anonyme id-en.',
+    retain_media:
+      'Opplastede låtutdrag er midlertidige filer som fjernes etter at overgangen er laget. Vi lagrer taleopptak og teksten fra dem for å kontrollere dem, spille dem på lufta og drive tjenesten.',
     choices_title: 'Dine valg',
     choices_1: 'Bruke Mixpla som gjestelytter uten å opprette konto.',
     choices_2: 'Avvise eller slå av varsler i systeminnstillingene.',
