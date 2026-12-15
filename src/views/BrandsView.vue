@@ -136,7 +136,7 @@ function goSettings(row: Brand) {
     <NDataTable
       :columns="columns"
       :data="brandsStore.brands"
-      :row-key="(row: Brand) => row.slugName"
+      :row-key="(row: Brand) => row.slugName ?? ''"
       v-model:checked-row-keys="selectedIds"
       :row-props="(row: Brand) => ({ style: 'cursor:pointer', onClick: (e: MouseEvent) => { if ((e.target as HTMLElement).closest('.n-data-table-td--selection')) return; goSettings(row) } })"
     />

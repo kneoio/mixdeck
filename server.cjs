@@ -1,15 +1,6 @@
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
-const dotenv = require('dotenv');
-
-const envFile = process.env.NODE_ENV === 'production'
-    ? path.join(__dirname, '.env.production')
-    : path.join(__dirname, '.env');
-
-if (fs.existsSync(envFile)) {
-    dotenv.config({ path: envFile });
-}
 
 const app = express();
 
@@ -19,12 +10,10 @@ if (!fs.existsSync(distDir)) {
     process.exit(1);
 }
 
-// Serve static assets with correct MIME types
+// Hashed build output: a file name never changes content.
 app.use('/assets', express.static(path.join(distDir, 'assets'), {
-    setHeaders: (res, filePath) => {
-        if (filePath.endsWith('.js'))  res.setHeader('Content-Type', 'application/javascript');
-        if (filePath.endsWith('.css')) res.setHeader('Content-Type', 'text/css');
-    }
+    immutable: true,
+    maxAge: '1y',
 }));
 
 // Serve other static files (icons, fonts, manifest, etc.)
@@ -50,7 +39,7 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
 });
 
-const port = process.env.PORT || 8090;
+const port = process.env.PORT || 5174;
 app.listen(port, () => {
     console.log(`Mixdeck server listening on port ${port}`);
     console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);

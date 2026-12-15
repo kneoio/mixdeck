@@ -12,7 +12,6 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=builder /app/dist ./dist
 COPY server.cjs ./
-COPY .env.production ./
 RUN chown -R kneo:kneo /app
 USER kneo
 EXPOSE 5174

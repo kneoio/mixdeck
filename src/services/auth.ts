@@ -607,7 +607,7 @@ class AuthService {
     localStorage.removeItem(EXPIRES_AT_KEY)
   }
 
-  /** Opens the in-app login modal (no Keycloak redirect). */
+  /** Sends the user to the login page (no Keycloak redirect). */
   async login(redirectUri?: string): Promise<void> {
     this.notifyAuthRequired(redirectUri)
   }

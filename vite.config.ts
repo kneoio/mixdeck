@@ -17,10 +17,6 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      devOptions: {
-        enabled: true,
-        suppressWarnings: true,
-      },
       workbox: {
         // Precache the built assets so the generated sw.js changes automatically
         // whenever any asset hash changes (i.e. every deploy with new code).
