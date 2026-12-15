@@ -14,7 +14,11 @@
         <div v-if="showBootOverlay" class="app-boot-overlay" :class="{ 'app-boot-overlay--dark': themeStore.isDark }">
           <GsapLoader :size="48"/>
         </div>
-        <RouterView/>
+        <div v-if="routeLoadFailed" class="app-load-failed">
+          <p>This page couldn't load. Please reload.</p>
+          <NButton type="primary" @click="reloadPage">Reload</NButton>
+        </div>
+        <RouterView v-else/>
       </NMessageProvider>
     </NLoadingBarProvider>
   </NConfigProvider>
@@ -22,7 +26,7 @@
 
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
-import { NMessageProvider, NLoadingBarProvider, NGlobalStyle, NConfigProvider } from 'naive-ui'
+import { NMessageProvider, NLoadingBarProvider, NGlobalStyle, NConfigProvider, NButton } from 'naive-ui'
 import GsapLoader from '@/components/GsapLoader.vue'
 import { darkTheme, type GlobalThemeOverrides } from 'naive-ui'
 import {
@@ -34,7 +38,7 @@ import { useServiceWorker } from '@/composables/useServiceWorker'
 import { useThemeStore } from '@/stores/theme'
 import { useAuthStore } from '@/stores/auth'
 import { useUserSubscriptionStore } from '@/stores/userSubscription'
-import { isRouteResolving } from '@/router'
+import { isRouteResolving, routeLoadFailed } from '@/router'
 import { onMounted, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { applyDirection, type SupportedLocale } from '@/i18n'
@@ -93,6 +97,10 @@ const naiveTheme = computed(() => themeStore.isDark ? darkTheme : null)
 // Shown while a protected route is waiting on auth init / lazy chunk load.
 // Public routes render immediately and are unaffected (isRouteResolving stays false for them).
 const showBootOverlay = computed(() => isRouteResolving.value)
+
+function reloadPage() {
+  window.location.reload()
+}
 
 const naiveLocaleMap: Record<SupportedLocale, NLocale> = {
   en: enUS,
@@ -160,6 +168,15 @@ onMounted(() => {
 
 .app-boot-overlay--dark {
   background: #181818;
+}
+
+.app-load-failed {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 .n-loading-bar-container {

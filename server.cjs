@@ -28,7 +28,13 @@ app.use('/assets', express.static(path.join(distDir, 'assets'), {
 }));
 
 // Serve other static files (icons, fonts, manifest, etc.)
-app.use(express.static(distDir, { index: false }));
+// sw.js must always be revalidated, or browsers/CDN keep the old one and miss deploys.
+app.use(express.static(distDir, {
+    index: false,
+    setHeaders: (res, filePath) => {
+        if (/(^|[\\/])(sw|workbox-[^/\\]*)\.js$/.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
+    }
+}));
 
 // Health check
 app.get('/health', (req, res) => res.status(200).send('OK'));
@@ -39,6 +45,8 @@ app.get('*', (req, res) => {
         console.log(`❌ Static asset not found: ${req.url}`);
         return res.status(404).send('Not found');
     }
+    // index.html names the hashed chunks of the current build; a cached copy points at deleted files.
+    res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(path.join(distDir, 'index.html'));
 });
 

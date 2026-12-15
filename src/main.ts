@@ -1,15 +1,6 @@
 import './assets/main.css'
 import './assets/data-table-stacked.css'
 
-// Reload once on chunk load failures caused by a stale deployment
-window.addEventListener('vite:preloadError', () => {
-  const key = '__mixdeck_chunk_reload__'
-  if (!sessionStorage.getItem(key)) {
-    sessionStorage.setItem(key, '1')
-    window.location.reload()
-  }
-})
-
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import naive from 'naive-ui'
@@ -17,6 +8,13 @@ import naive from 'naive-ui'
 import App from './App.vue'
 import router from './router'
 import i18n from './i18n'
+import { reloadForStaleChunk } from './utils/staleChunk'
+
+// A preload of a chunk removed by a newer deploy: reload to get the new build.
+// The import itself then rejects too and router.onError handles the case where reload is blocked.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadForStaleChunk()) event.preventDefault()
+})
 
 const app = createApp(App)
 

@@ -1,11 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { isChunkLoadError, reloadForStaleChunk } from '@/utils/staleChunk'
 import Welcome from '../views/Welcome.vue'
 import DashboardView from '../views/DashboardView.vue'
 
 /** True while a protected-route navigation is waiting on auth init / login redirect / lazy chunk load. */
 export const isRouteResolving = ref(false)
+/** True when a page's code could not be loaded even after a reload. */
+export const routeLoadFailed = ref(false)
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -290,8 +293,11 @@ router.afterEach(() => {
   isRouteResolving.value = false
 })
 
-router.onError(() => {
+router.onError((error, to) => {
   isRouteResolving.value = false
+  if (isChunkLoadError(error) && !reloadForStaleChunk(to.fullPath)) {
+    routeLoadFailed.value = true
+  }
 })
 
 export default router
