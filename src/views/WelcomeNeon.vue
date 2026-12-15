@@ -27,12 +27,6 @@
               <span class="cta-hint">{{ t('welcome.cta_submit_hint') }}</span>
             </div>
             <div class="cta-item anim-enter">
-              <button type="button" class="cta-button neon-lime" @click="router.push('/ots')">
-                {{ t('welcome.cta_ots') }}
-              </button>
-              <span class="cta-hint">{{ t('welcome.cta_ots_hint') }}</span>
-            </div>
-            <div class="cta-item anim-enter">
               <button type="button" class="cta-button neon-violet" @click="router.push('/help')">
                 {{ t('welcome.cta_help') }}
               </button>

@@ -173,7 +173,6 @@ const activeKey = computed(() => {
   if (path === '/shared') return 'sound-library-contributed'
   if (path === '/sound-library/received') return 'sound-library-received'
   if (path === '/sound-library/sound-assets') return 'sound-library-assets'
-  if (path === '/one-time-streams') return 'sound-library-ots'
   return null
 })
 
@@ -208,10 +207,6 @@ const menuOptions = computed<MenuOption[]>(() => [
       {
         label: t('menu.sound_assets'),
         key: 'sound-library-assets',
-      },
-      {
-        label: t('menu.one_time_stream'),
-        key: 'sound-library-ots',
       },
     ],
   },
@@ -252,8 +247,6 @@ const handleMenuSelect = async (key: string) => {
     router.push('/sound-library/received')
   } else if (key === 'sound-library-assets') {
     router.push('/sound-library/sound-assets')
-  } else if (key === 'sound-library-ots') {
-    router.push('/one-time-streams')
   }
 }
 

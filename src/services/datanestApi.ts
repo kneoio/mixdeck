@@ -104,42 +104,6 @@ class DatanestApiService extends ApiClient {
     return this.getDocument<any>('/public/scripts', slugName)
   }
 
-  async getOtsDefinitions(
-    page = 1,
-    pageSize = 10,
-    filter?: { brandSlug?: string; searchTerm?: string; activated?: boolean }
-  ): Promise<PagedResult<any>> {
-    return this.getPagedDictionary<any>('/public/ots-definitions', page, pageSize, filter)
-  }
-
-  async getOtsDefinition(slugName: string): Promise<any> {
-    return this.getDocument<any>('/public/ots-definitions', slugName)
-  }
-
-  /** Prefill OtsDefinitionMixdeckDTO from the chosen script (`scriptSlug`) for the create flow. */
-  async getOtsDefinitionTemplate(scriptSlug: string): Promise<any> {
-    const response = await this.request<any>(
-      `/public/ots-definitions/new?scriptSlug=${encodeURIComponent(scriptSlug)}`
-    )
-    return response?.payload?.docData ?? response?.docData ?? response
-  }
-
-  async createOtsDefinition(data: Record<string, any>): Promise<any> {
-    return this.createDictionaryItem<any>('/public/ots-definitions', data)
-  }
-
-  /** Update by slugName path key — do not inject document `id` into the Mixdeck DTO body. */
-  async updateOtsDefinition(slugName: string, data: Record<string, any>): Promise<any> {
-    return this.request<any>(`/public/ots-definitions/${encodeURIComponent(slugName)}`, {
-      method: 'POST',
-      body: JSON.stringify(data),
-    })
-  }
-
-  async deleteOtsDefinition(slugName: string): Promise<void> {
-    await this.deleteDictionaryItem('/public/ots-definitions', slugName)
-  }
-
   /**
    * PATCH `/public/shared-sound-fragments/shared/:slug/:fragmentSlug`
    * Body: `addTargetBrandSlugs` / `removeTargetBrandSlugs`, `stayIncognito`

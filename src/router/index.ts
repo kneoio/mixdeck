@@ -38,12 +38,6 @@ const router = createRouter({
       meta: { requiresAuth: false }
     },
     {
-      path: '/ots',
-      name: 'ots-master',
-      component: () => import('../views/OtsMasterView.vue'),
-      meta: { requiresAuth: false }
-    },
-    {
       path: '/demo',
       name: 'demo',
       component: () => import('../views/DemoView.vue'),
@@ -228,24 +222,6 @@ const router = createRouter({
           path: '/mixdeck',
           name: 'overview',
           component: () => import('../views/OverviewView.vue'),
-          meta: { requiresAuth: true }
-        },
-        {
-          path: '/one-time-streams',
-          name: 'ots-list',
-          component: () => import('../views/OtsDefinitionsView.vue'),
-          meta: { requiresAuth: true }
-        },
-        {
-          path: '/one-time-streams/new',
-          name: 'ots-new',
-          component: () => import('../components/forms/OtsForm.vue'),
-          meta: { requiresAuth: true }
-        },
-        {
-          path: '/one-time-streams/:slugName',
-          name: 'ots-edit',
-          component: () => import('../components/forms/OtsForm.vue'),
           meta: { requiresAuth: true }
         },
       ]
