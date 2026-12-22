@@ -1,301 +1,341 @@
 <template>
   <n-config-provider :theme="darkTheme">
     <div class="welcome-page">
-      <header>
+      <header class="nav">
         <div class="logo">MIXPLA</div>
-        <router-link to="/help" :title="t('welcome.cta_help_hint')">{{ t('welcome.cta_help') }}</router-link>
       </header>
 
-      <main>
-        <h1>
-          {{ t('welcome.motto_line1') }}
-          <span>{{ t('welcome.motto_line2') }}</span>
-        </h1>
-        <div class="turntable" aria-hidden="true">
-          <div class="record">
-            <div class="dial">
-              <div class="glass">
-                <img src="/city.png" alt="" />
-              </div>
+      <section class="hero" id="platform">
+        <div class="hero-text">
+          <div class="hero-ctas">
+            <div class="cta-item">
+              <n-button type="primary" size="large" class="cta-button neon-orange" :style="neonPulseStyles[0]" @click="goToMixpla">{{ t('welcome.cta_mixplay') }}</n-button>
+              <span class="cta-hint">{{ t('welcome.cta_mixplay_hint') }}</span>
+            </div>
+            <div class="cta-item">
+              <n-button size="large" class="cta-button neon-cyan" :style="neonPulseStyles[1]" @click="goToBrands">{{ t('welcome.cta_portal') }}</n-button>
+              <span class="cta-hint">{{ t('welcome.cta_portal_hint') }}</span>
+            </div>
+            <div class="cta-item">
+              <n-button size="large" class="cta-button neon-magenta" :style="neonPulseStyles[2]" @click="router.push('/submission')">{{ t('welcome.cta_submit') }}</n-button>
+              <span class="cta-hint">{{ t('welcome.cta_submit_hint') }}</span>
+            </div>
+            <div class="cta-item">
+              <n-button size="large" class="cta-button neon-violet" :style="neonPulseStyles[4]" @click="router.push('/help')">{{ t('welcome.cta_help') }}</n-button>
+              <span class="cta-hint">{{ t('welcome.cta_help_hint') }}</span>
             </div>
           </div>
         </div>
-        <div class="controls">
-          <n-button class="listen" tag="a" href="https://mixpla.online" target="_blank" rel="noopener noreferrer"
-            :bordered="false" :title="t('welcome.cta_mixplay_hint')">
-            <n-icon :component="Play" size="21" />
-            {{ t('welcome.cta_mixplay') }}
-          </n-button>
-          <div class="links">
-            <router-link v-for="item in links" :key="item.to" :to="item.to">
-              <strong>{{ t(item.label) }} ↗</strong>
-              <span>{{ t(item.hint) }}</span>
-            </router-link>
-          </div>
+        <img class="hero-city" src="/city.png" alt="" />
+        <div class="hero-motto neon-motto">
+          <span>{{ t('welcome.motto_line1') }}</span>
+          <span>{{ t('welcome.motto_line2') }}</span>
         </div>
-      </main>
+      </section>
 
-      <footer>
-        <span class="status">{{ t('welcome.footer_status') }}</span>
-        <span>© Mixpla</span>
-        <router-link to="/privacy">{{ t('welcome.footer_privacy') }}</router-link>
+      <footer class="footer">
+        <div class="status">{{ t('welcome.footer_status') }}</div>
+        <div class="copyright">© Mixpla</div>
+        <router-link class="privacy-link" to="/privacy">{{ t('welcome.footer_privacy') }}</router-link>
       </footer>
     </div>
   </n-config-provider>
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { NButton, NConfigProvider, NIcon, darkTheme } from 'naive-ui'
-import { Play } from '@vicons/ionicons5'
+import { NButton, NConfigProvider, darkTheme } from 'naive-ui'
 
 const { t } = useI18n()
-const links = [
-  { to: '/mixdeck', label: 'welcome.cta_portal', hint: 'welcome.cta_portal_hint' },
-  { to: '/submission', label: 'welcome.cta_submit', hint: 'welcome.cta_submit_hint' },
-]
+const router = useRouter()
+
+function randomPulseStyle() {
+  const duration = 1.6 + Math.random() * 2.4
+  const delay = Math.random() * duration
+  return {
+    '--pulse-duration': `${duration.toFixed(2)}s`,
+    '--pulse-delay': `${delay.toFixed(2)}s`,
+  }
+}
+
+const neonPulseStyles = Array.from({ length: 5 }, randomPulseStyle)
+
+function goToMixpla() {
+  window.open('https://mixpla.online', '_blank', 'noopener,noreferrer')
+}
+
+function goToBrands() {
+  router.push('/mixdeck')
+}
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css?family=Sacramento&display=swap");
+
 @font-face {
-  font-family: Kaylon;
+  font-family: 'Kaylon';
   src: url('/src/assets/fonts/kaylonbold.otf') format('opentype');
   font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
-:global(#app:has(.welcome-page)) {
-  background: #08090d;
+:global(html),
+:global(body),
+:global(#app) {
+  background: #050505;
 }
 
 .welcome-page {
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 0 max(6vw, (100vw - 1380px) / 2);
-  background: radial-gradient(ellipse at 75% 45%, #222039, transparent 53%), #08090d;
-  color: #faf9ff;
-  font-family: Inter, system-ui, sans-serif;
-  overflow: clip;
+  background: #050505;
+  color: #f5f5f5;
+  font-family: 'Inter', sans-serif;
+  padding: 24px clamp(16px, 4vw, 48px);
 }
 
-header, footer, .links {
+.nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-header, footer {
-  padding: 1.5rem 0;
-  font-size: .9rem;
-}
-
-header {
-  justify-content: space-between;
+  justify-content: center;
+  gap: 24px;
+  padding-bottom: 16px;
 }
 
 .logo {
-  font: 700 1.55rem Kaylon, sans-serif;
-  letter-spacing: .22em;
-}
-
-.welcome-page a:not(.listen) {
-  padding: 0;
-  color: inherit;
-  background: none;
-}
-
-.welcome-page a:not(.listen):hover {
-  color: #ff955d;
-}
-
-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 48% 52%;
-  align-content: center;
-  padding: 2rem 0;
-}
-
-h1 {
-  align-self: end;
-  font-size: clamp(2.5rem, 4.45vw, 4.5rem);
-  line-height: 1.09;
-  letter-spacing: -.055em;
-  font-weight: 650;
-  text-wrap: balance;
-  margin: 0;
-}
-
-h1 span {
-  font-weight: inherit;
-  display: block;
-  color: #bcaaff;
-}
-
-.controls {
-  margin-top: 2.4rem;
-}
-
-.listen.n-button {
-  background: linear-gradient(#ffab75, #ff8044);
-  color: #201008;
-  font-size: 1rem;
+  font-family: 'Kaylon', 'Inter', sans-serif;
   font-weight: 700;
-  min-height: 54px;
-  height: auto;
-  padding: .9rem 1.65rem;
-  border-radius: 2rem;
-  box-shadow: inset 0 1px #ffdebf, 0 3px #a7431c, 0 10px 32px #ff661c29;
+  letter-spacing: 0.24em;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  color: #c0c0c0;
 }
 
-.listen:hover {
-  filter: brightness(1.1);
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  min-height: 0;
 }
 
-.listen:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 6px;
+.hero-text {
+  flex: 0 0 auto;
 }
 
-.listen .n-icon {
-  margin-inline-end: .65rem;
+.eyebrow {
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #888;
+  font-size: 0.75rem;
 }
 
-.links {
-  margin-top: 3rem;
+.hero-city {
+  flex: 0 0 auto;
+  height: 420px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-motto {
+  flex: 0 1 auto;
+  max-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.neon-motto {
+  text-shadow: 0 0 5px #ffa500, 0 0 15px #ffa500, 0 0 20px #ffa500, 0 0 40px #ffa500, 0 0 60px #ff0000, 0 0 10px #ff8d00, 0 0 98px #ff0000;
+  color: #fff6a9;
+  text-align: left;
+  animation: blink 12s infinite;
+  -webkit-animation: blink 12s infinite;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
+  gap: 16px;
+  margin-top: 0;
 }
 
-.links a {
+.cta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.cta-hint {
+  color: #888;
+  font-size: 0.85rem;
+  padding-left: 4px;
+}
+
+.cta-button {
+  --neon: #ff7a18;
+  --neon-soft: rgba(255, 122, 24, 0.55);
+  --neon-strong: rgba(255, 122, 24, 0.95);
+  border: 1px solid var(--neon) !important;
+  --depth: 4px;
+  --edge: color-mix(in srgb, var(--neon) 48%, black);
+  background: linear-gradient(#ffffff20, transparent 55%, #0005), #101014 !important;
+  color: var(--neon) !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow:
+    inset 0 1px 1px #ffffff65,
+    inset 0 -2px 4px #0009,
+    0 var(--depth) 0 var(--edge),
+    0 calc(var(--depth) + 2px) 6px #0009,
+    0 0 16px var(--neon-soft);
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  animation: neon-pulse var(--pulse-duration, 2.4s) ease-in-out var(--pulse-delay, 0s) infinite;
+}
+
+.cta-button:hover {
+  --depth: 5px;
+  transform: translateY(-1px);
+}
+
+.cta-button:active {
+  --depth: 1px;
+  transform: translateY(3px);
+}
+
+.neon-orange {
+  --neon: #ff7a18;
+  --neon-soft: rgba(255, 122, 24, 0.55);
+  --neon-strong: rgba(255, 122, 24, 0.95);
+  text-transform: uppercase;
+}
+
+.neon-cyan {
+  --neon: #2ee6ff;
+  --neon-soft: rgba(46, 230, 255, 0.5);
+  --neon-strong: rgba(46, 230, 255, 0.95);
+}
+
+.neon-magenta {
+  --neon: #ff2ea6;
+  --neon-soft: rgba(255, 46, 166, 0.5);
+  --neon-strong: rgba(255, 46, 166, 0.95);
+}
+
+.neon-lime {
+  --neon: #a8ff2e;
+  --neon-soft: rgba(168, 255, 46, 0.5);
+  --neon-strong: rgba(168, 255, 46, 0.95);
+}
+
+.neon-violet {
+  --neon: #b56bff;
+  --neon-soft: rgba(181, 107, 255, 0.5);
+  --neon-strong: rgba(181, 107, 255, 0.95);
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    text-shadow: 0 0 6px var(--neon-soft), 0 0 12px var(--neon-soft);
+  }
+  50% {
+    text-shadow: 0 0 10px var(--neon), 0 0 22px var(--neon-strong);
+  }
+}
+
+.footer {
   display: grid;
-  gap: .25rem;
-  max-width: 46%;
-  font-size: 1rem;
-}
-
-.links strong {
-  font-weight: 600;
-}
-
-.links span, footer {
-  color: #a4a4b7;
-  font-size: .85rem;
-}
-
-footer {
-  border-top: 1px solid #ffffff1a;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  padding-top: 24px;
+  margin-top: auto;
+  border-top: 1px solid #1a1a1a;
+  align-items: center;
 }
 
 .status {
-  margin-inline-end: auto;
-  color: #8ddec2;
+  color: #68ffba;
 }
 
-.turntable {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: center;
-  position: relative;
-  aspect-ratio: 1;
-  perspective: 1300px;
+.privacy-link {
+  color: #888;
+  text-decoration: none;
 }
 
-.turntable::before {
-  content: '';
-  position: absolute;
-  inset: 92% 6% -3%;
-  background: radial-gradient(ellipse, #000 10%, transparent 68%);
-  filter: blur(9px);
+.privacy-link:hover {
+  color: #f5f5f5;
 }
 
-.record, .dial, .glass {
-  position: absolute;
-  border-radius: 50%;
-  transform-style: preserve-3d;
-}
-
-.record {
-  inset: 4%;
-  transform: rotateX(12deg) rotateY(-24deg) rotateZ(-10deg);
-  background:
-    repeating-radial-gradient(circle closest-side, #0005 0 1px, #ffffff0a 1px 2px, transparent 2px 4px),
-    conic-gradient(from 25deg, #090a11, #393450 12%, #0c0d15 19%, #07070b 30%, #686184 44%, #14131e 51%, #060609 63%, #2f2941 70%, #10121e 76%, #767a99 87%, #090a11);
-  box-shadow: inset 0 0 0 3px #14141e, inset 0 0 0 5px #ffffff38,
-    0 0 0 1px #9795ad, -4px 3px #343444, -9px 6px #10101a, -10px 7px #55546a,
-    -24px 32px 55px #000b;
-}
-
-.record::before {
-  content: '';
-  position: absolute;
-  inset: 3%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#ece6ff99 0 .28deg, transparent .28deg 3deg);
-  mask: radial-gradient(closest-side, transparent 96%, black 96.5%);
-}
-
-.dial {
-  inset: 14%;
-  background: conic-gradient(#757990, #171821 18%, #575467, #12121a 45%, #ada5c8 68%, #212130 81%, #757990);
-  box-shadow: 0 0 0 3px #020208, -6px 6px 14px #000c, inset 0 0 2px white;
-  transform: translateZ(10px);
-}
-
-.glass {
-  inset: 4%;
-  overflow: hidden;
-  background: #04040a;
-  box-shadow: 0 0 0 2px #090912, 0 0 0 3px #b3a5ff88;
-}
-
-.glass img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: rotate(10deg) scale(1.04);
-}
-
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(140deg, #d3ddff42, transparent 39%, #788aff08 68%, #ca95ff33);
-  box-shadow: inset -6px 10px 24px #000e, inset 3px -4px 8px #87baff55;
-}
-
-@media (max-width: 800px) {
-  main {
-    grid-template-columns: 100%;
-    justify-items: center;
-    text-align: center;
-    padding: 1rem 0 2rem;
+@-webkit-keyframes blink {
+  20%,
+  24%,
+  55% {
+    color: #111;
+    text-shadow: none;
   }
 
-  h1 {
-    font-size: clamp(1.9rem, 7.7vw, 3.2rem);
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow: 0 0 5px #ffa500, 0 0 15px #ffa500, 0 0 20px #ffa500, 0 0 40px #ffa500, 0 0 60px #ff0000, 0 0 10px #ff8d00, 0 0 98px #ff0000;
+    color: #fff6a9;
+  }
+}
+
+@keyframes blink {
+  20%,
+  24%,
+  55% {
+    color: #111;
+    text-shadow: none;
   }
 
-  .turntable {
-    grid-area: auto;
-    width: min(80vw, 40dvh, 400px);
-    margin: 1rem 0;
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow: 0 0 5px #ffa500, 0 0 15px #ffa500, 0 0 20px #ffa500, 0 0 40px #ffa500, 0 0 60px #ff0000, 0 0 10px #ff8d00, 0 0 98px #ff0000;
+    color: #fff6a9;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    flex-direction: column;
   }
 
-  .controls {
-    margin-top: 0;
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
   }
 
-  .links {
-    margin-top: 2rem;
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  footer {
-    gap: .75rem;
-    font-size: .75rem;
+  .hero-city {
+    display: none;
   }
 }
 </style>
