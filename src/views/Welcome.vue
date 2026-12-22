@@ -192,30 +192,27 @@ function goToBrands() {
   --neon-soft: rgba(255, 122, 24, 0.55);
   --neon-strong: rgba(255, 122, 24, 0.95);
   border: 1px solid var(--neon) !important;
-  --depth: 4px;
-  --edge: color-mix(in srgb, var(--neon) 48%, black);
-  background: linear-gradient(#ffffff20, transparent 55%, #0005), #101014 !important;
+  background: rgba(0, 0, 0, 0.55) !important;
   color: var(--neon) !important;
   font-weight: 700;
   letter-spacing: 0.08em;
   box-shadow:
-    inset 0 1px 1px #ffffff65,
-    inset 0 -2px 4px #0009,
-    0 var(--depth) 0 var(--edge),
-    0 calc(var(--depth) + 2px) 6px #0009,
-    0 0 16px var(--neon-soft);
-  transition: transform 100ms ease, box-shadow 100ms ease;
+    0 0 6px var(--neon-soft),
+    0 0 18px var(--neon-soft),
+    0 0 36px var(--neon-soft),
+    inset 0 0 12px var(--neon-soft);
+  text-shadow: 0 0 8px var(--neon-soft), 0 0 16px var(--neon-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
   animation: neon-pulse var(--pulse-duration, 2.4s) ease-in-out var(--pulse-delay, 0s) infinite;
 }
 
 .cta-button:hover {
-  --depth: 5px;
-  transform: translateY(-1px);
-}
-
-.cta-button:active {
-  --depth: 1px;
-  transform: translateY(3px);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 8px var(--neon-strong),
+    0 0 24px var(--neon-strong),
+    0 0 48px var(--neon-soft),
+    inset 0 0 16px var(--neon-soft);
 }
 
 .neon-orange {
@@ -251,9 +248,19 @@ function goToBrands() {
 
 @keyframes neon-pulse {
   0%, 100% {
+    box-shadow:
+      0 0 6px var(--neon-soft),
+      0 0 18px var(--neon-soft),
+      0 0 36px var(--neon-soft),
+      inset 0 0 12px var(--neon-soft);
     text-shadow: 0 0 6px var(--neon-soft), 0 0 12px var(--neon-soft);
   }
   50% {
+    box-shadow:
+      0 0 10px var(--neon-strong),
+      0 0 28px var(--neon-strong),
+      0 0 56px var(--neon-soft),
+      inset 0 0 18px var(--neon-soft);
     text-shadow: 0 0 10px var(--neon), 0 0 22px var(--neon-strong);
   }
 }
