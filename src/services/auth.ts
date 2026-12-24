@@ -441,12 +441,12 @@ class AuthService {
   }
 
   /** `fetch` with the bearer token; refreshes and retries once on 401. */
-  async authorizedFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
+  async authorizedFetch(input: RequestInfo | URL, init: RequestInit = {}, transport: typeof fetch = fetch): Promise<Response> {
     await this.ensureValidToken()
     const send = () => {
       const headers = new Headers(init.headers)
       if (this.state.token) headers.set('Authorization', `Bearer ${this.state.token}`)
-      return fetch(input, { ...init, headers })
+      return transport(input, { ...init, headers })
     }
 
     const response = await send()

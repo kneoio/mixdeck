@@ -1,6 +1,7 @@
 import { ApiClient, type PagedResult } from './base'
 import { appConfig } from '@/config/appConfig'
 import authService from './auth'
+import { xhrUpload } from './xhrUpload'
 import { parseActions } from '@/utils/entitlements'
 import { entitlementLimitFromBody } from '@/utils/errorHandler'
 
@@ -370,6 +371,13 @@ class DatanestApiService extends ApiClient {
     const fileId = options?.fileId ?? crypto.randomUUID().replace(/-/g, '')
     const totalChunks = Math.ceil(file.size / BULK_UPLOAD_CHUNK_SIZE)
     let lastResponse: any
+    let percent = 0
+    const report = (sentBytes: number) => {
+      const next = Math.min(99, Math.floor((sentBytes / file.size) * 100))
+      if (next <= percent) return
+      percent = next
+      onProgress(percent)
+    }
 
     for (let i = 0; i < totalChunks; i++) {
       if (options?.signal?.aborted) {
@@ -395,7 +403,7 @@ class DatanestApiService extends ApiClient {
         method: 'POST',
         body: form,
         signal: options?.signal,
-      })
+      }, xhrUpload((fraction) => report(start + blob.size * fraction)))
 
       if (!res.ok) {
         const text = (await res.text()).trim()
@@ -420,8 +428,9 @@ class DatanestApiService extends ApiClient {
         const entitlement = entitlementLimitFromBody(lastResponse)
         if (entitlement) throw entitlement
       }
-      onProgress(Math.round(((i + 1) / totalChunks) * 100))
     }
+
+    onProgress(100)
 
     return lastResponse
   }
