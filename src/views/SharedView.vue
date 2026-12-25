@@ -14,7 +14,6 @@ import ActionBar from '@/components/ActionBar.vue'
 import GsapButton from '@/components/GsapButton.vue'
 import GsapLoader from '@/components/GsapLoader.vue'
 import { handleApiError } from '@/utils/notificationService'
-import { useBrandsStore } from '@/stores/brands'
 import { useStackedDataTable } from '@/composables/useStackedDataTable'
 import { useRoutePagination } from '@/composables/useRoutePagination'
 
@@ -25,7 +24,6 @@ const pageTitle = computed(() => `${t('menu.my_sounds')} / ${t('menu.songs')}`)
 const message = useMessage()
 const router = useRouter()
 const route = useRoute()
-const brandsStore = useBrandsStore()
 const dictionaryStore = useDictionaryStore()
 
 const entries = ref<any[]>([])
@@ -172,17 +170,6 @@ async function handleBulkUnshare() {
     await Promise.all(selectedIds.value.map(async id => {
       const sent = await datanestApiService.getSentShares(String(id))
       await Promise.all(sent.map(s => datanestApiService.takeBackShare(s.id)))
-      const raw = await datanestApiService.getDocument<any>('/public/soundfragments', String(id))
-      const frag = raw?.payload?.docData ?? raw?.docData ?? raw
-      const brandSlugs: string[] = Array.isArray(frag?.sharedWith)
-        ? frag.sharedWith
-            .map((s: any) => s.targetBrand ?? s.targetBrandSlug ?? s.targetBrandId)
-            .filter(Boolean)
-        : []
-      if (!brandSlugs.length) return
-      const slug = resolveBrandSlugFromFragment(frag)
-      if (!slug) return
-      return datanestApiService.unshare(slug, String(id), brandSlugs)
     }))
     message.success(t('playlistView.unshared_bulk', { count: selectedIds.value.length }))
     selectedIds.value = []
@@ -192,44 +179,6 @@ async function handleBulkUnshare() {
   } finally {
     loading.value = false
   }
-}
-
-function representedBrandIds(row: any): string[] {
-  const rb = row?.representedInBrands
-  if (!Array.isArray(rb)) return []
-  return rb.map((x: any) => (typeof x === 'string' ? x : x?.slugName)).filter(Boolean)
-}
-
-function resolveBrandIdForRow(row: any): string | null {
-  const src = row?.sourceBrandSlug ?? row?.sourceBrand?.slugName
-  if (src) return String(src)
-  const owned = new Set(brandsStore.brands.map(b => b.slugName).filter(Boolean) as string[])
-  const fromRow = representedBrandIds(row).find(id => owned.has(id))
-  if (fromRow) return fromRow
-  const anyBrand = representedBrandIds(row)[0]
-  if (anyBrand) return anyBrand
-  return brandsStore.brands[0]?.slugName ?? null
-}
-
-function resolveBrandSlug(brandId: string | null, row?: any): string | null {
-  if (row?.sourceBrandSlug) return String(row.sourceBrandSlug)
-  if (brandId) {
-    const slug = brandsStore.brands.find(b => b.slugName === brandId)?.slugName
-    if (slug) return slug
-  }
-  return null
-}
-
-function resolveBrandSlugForRow(row: any): string | null {
-  return resolveBrandSlug(resolveBrandIdForRow(row), row)
-}
-
-function resolveBrandSlugFromFragment(frag: any): string | null {
-  const owned = new Set(brandsStore.brands.map(b => b.slugName).filter(Boolean) as string[])
-  const brandId = (Array.isArray(frag?.representedInBrands) ? frag.representedInBrands : [])
-    .map((x: any) => (typeof x === 'string' ? x : x?.slugName))
-    .find((id: string) => owned.has(id))
-  return resolveBrandSlug(brandId ?? null, frag)
 }
 
 function rowProps(row: any) {

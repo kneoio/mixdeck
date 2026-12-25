@@ -112,54 +112,6 @@ class DatanestApiService extends ApiClient {
     return this.getDocument<any>('/public/scripts', slugName)
   }
 
-  /**
-   * PATCH `/public/shared-sound-fragments/shared/:slug/:fragmentSlug`
-   * Body: `addTargetBrandSlugs` / `removeTargetBrandSlugs`, `stayIncognito`
-   * (legacy `addTargetBrandIds` / `removeTargetBrandIds` still accepted by BE).
-   * Path uses fragment slug, not UUID.
-   */
-  async patchShared(slug: string, fragmentSlug: string, body: unknown): Promise<void> {
-    await this.request<void>(
-      `/public/shared-sound-fragments/shared/${encodeURIComponent(slug)}/${encodeURIComponent(fragmentSlug)}`,
-      {
-        method: 'PATCH',
-        body: JSON.stringify(body ?? {}),
-      }
-    )
-  }
-
-  private collectDestinationBrandIdsFromSharedDoc(doc: unknown): string[] {
-    if (!doc || typeof doc !== 'object') return []
-    const d = doc as Record<string, unknown>
-    const out = new Set<string>()
-    const take = (arr: unknown) => {
-      if (!Array.isArray(arr)) return
-      for (const x of arr) {
-        if (x != null && x !== '') out.add(String(x))
-      }
-    }
-    take(d.addBrandIds)
-    take(d.brandIds)
-    take(d.sharedBrandIds)
-    take(d.destinationBrandIds)
-    take(d.representedInBrands)
-    if (Array.isArray(d.shares)) {
-      for (const s of d.shares as unknown[]) {
-        if (!s || typeof s !== 'object') continue
-        const o = s as Record<string, unknown>
-        const id = o.brandId ?? o.sourceBrandId ?? o.destinationBrandId ?? o.id
-        if (id != null && id !== '') out.add(String(id))
-      }
-    }
-    const single = d.sourceBrandId ?? d.destinationBrandId
-    if (single != null && single !== '') out.add(String(single))
-    return [...out]
-  }
-
-  async unshare(slug: string, fragmentSlug: string, targetBrandSlugs: string[]): Promise<void> {
-    await this.patchShared(slug, fragmentSlug, { removeTargetBrandSlugs: targetBrandSlugs })
-  }
-
   /** Offer an own song to a person. The answer is the same whether or not the email has an account. */
   async shareWithPerson(share: {
     fragmentSlug: string
