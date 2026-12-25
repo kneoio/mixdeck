@@ -8,43 +8,33 @@
     <n-space vertical :size="16">
       <p class="share-hint">{{ t('playlistView.share_dialog_hint') }}</p>
 
-      <GsapSpin :show="loading" :size="32">
-        <div class="brand-list">
-          <template v-if="!loading && entries.length === 0">
-            <span class="brand-empty">{{ t('playlistView.share_dialog_empty') }}</span>
-          </template>
-          <n-checkbox-group v-else v-model:value="selectedBrandSlugs">
-            <div v-for="brand in entries" :key="brand.slugName" class="brand-row">
-              <n-checkbox :value="brand.slugName">
-                <span class="brand-name">{{ displayName(brand) }}</span>
-              </n-checkbox>
-              <span v-if="brand.genres?.length" class="brand-genres">{{ brand.genres.join(', ') }}</span>
-            </div>
-          </n-checkbox-group>
-        </div>
-        <n-pagination
-          v-if="totalCount > pageSize"
-          v-model:page="pageNum"
-          :page-count="Math.ceil(totalCount / pageSize)"
-          simple
-          class="share-pagination"
-          @update:page="onPageChange"
-        />
-      </GsapSpin>
+      <n-input
+        v-model:value="email"
+        :placeholder="t('playlistView.share_email')"
+        :input-props="{ type: 'email', autocomplete: 'email' }"
+        clearable
+      />
 
-      <n-checkbox v-model:checked="stayIncognito" class="share-incognito">
-        {{ t('playlistView.share_dialog_stay_incognito') }}
+      <n-checkbox v-model:checked="allowListen">
+        {{ t('playlistView.share_allow_listen') }}
       </n-checkbox>
+      <n-checkbox v-model:checked="allowStationPlay">
+        {{ t('playlistView.share_allow_station') }}
+      </n-checkbox>
+
+      <div v-if="sent.length">
+        <div v-for="share in sent" :key="share.id" class="sent-row">
+          <span class="sent-email">{{ share.email }}</span>
+          <n-tag size="small" :type="statusInfo(share.status).type">{{ statusInfo(share.status).text }}</n-tag>
+          <n-button text size="small" @click="takeBack(share.id)">{{ t('playlistView.share_take_back') }}</n-button>
+        </div>
+      </div>
     </n-space>
 
     <template #action>
       <div class="gsap-row">
         <GsapButton @click="handleCancel"><span>{{ t('common.close') }}</span></GsapButton>
-        <GsapButton
-          type="primary"
-          :disabled="fragmentIds.length === 0 || selectedBrandSlugs.length === 0"
-          @click="handleSubmit"
-        >
+        <GsapButton type="primary" :disabled="!canSubmit" @click="handleSubmit">
           <span>{{ t('playlistView.share_dialog_submit') }}</span>
         </GsapButton>
       </div>
@@ -55,16 +45,14 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { NModal, NSpace, NCheckbox, NCheckboxGroup, NPagination, useMessage } from 'naive-ui'
+import { NModal, NSpace, NCheckbox, NInput, NTag, NButton, useMessage } from 'naive-ui'
 import GsapButton from '@/components/GsapButton.vue'
-import GsapSpin from '@/components/GsapSpin.vue'
-import datanestApiService from '@/services/datanestApi'
+import datanestApiService, { type UserShare } from '@/services/datanestApi'
 import { handleApiError } from '@/utils/notificationService'
 
 const props = defineProps<{
   show: boolean
   fragmentIds: string[]
-  brandSlug?: string
 }>()
 
 const emit = defineEmits<{
@@ -85,37 +73,33 @@ onMounted(() => {
 })
 onBeforeUnmount(() => window.removeEventListener('resize', updateIsMobile))
 
+const email = ref('')
+const allowListen = ref(false)
+const allowStationPlay = ref(false)
+const submitting = ref(false)
+const sent = ref<UserShare[]>([])
+
 const showDialog = ref(props.show)
 watch(
   () => props.show,
   (v) => {
     showDialog.value = v
     if (v && props.fragmentIds.length > 0) {
-      selectedBrandSlugs.value = []
-      stayIncognito.value = false
-      pageNum.value = 1
-      void openDialog()
+      email.value = ''
+      allowListen.value = false
+      allowStationPlay.value = false
+      void loadSent()
     }
   }
 )
 watch(showDialog, (v) => emit('update:show', v))
 
-type ShareTargetBrand = {
-  slugName: string
-  localizedName?: Record<string, string>
-  genres?: string[]
-}
-
-const entries = ref<ShareTargetBrand[]>([])
-const loading = ref(false)
-const pageNum = ref(1)
-const pageSize = ref(20)
-const totalCount = ref(0)
-const selectedBrandSlugs = ref<string[]>([])
-const stayIncognito = ref(false)
-const submitting = ref(false)
-/** Brand slugNames already on the song(s) — hide from share list. */
-const excludedBrandKeys = ref<Set<string>>(new Set())
+const canSubmit = computed(() =>
+  !submitting.value
+  && props.fragmentIds.length > 0
+  && allowListen.value
+  && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
+)
 
 const modalTitle = computed(() =>
   props.fragmentIds.length > 1
@@ -123,88 +107,50 @@ const modalTitle = computed(() =>
     : t('playlistView.share_dialog_title')
 )
 
-function displayName(brand: ShareTargetBrand) {
-  return (
-    brand.localizedName?.en
-    || Object.values(brand.localizedName || {})[0]
-    || brand.slugName
-    || '—'
-  )
+// 506=PENDING, 500=ACCEPTED, 501=REJECTED
+function statusInfo(status: number) {
+  if (status === 506) return { text: t('playlistView.status_pending'), type: 'warning' as const }
+  if (status === 501) return { text: t('fragmentForm.sharing_status_not_accepted'), type: 'default' as const }
+  return { text: t('playlistView.status_accepted'), type: 'success' as const }
 }
 
-function isAlreadyAssigned(brand: ShareTargetBrand): boolean {
-  return excludedBrandKeys.value.has(String(brand?.slugName ?? ''))
-}
-
-async function loadExcludedBrands() {
-  const keys = new Set<string>()
-  if (props.brandSlug) keys.add(props.brandSlug)
-  await Promise.all(
-    props.fragmentIds.map(async (id) => {
-      try {
-        const raw: any = await datanestApiService.getDocument<any>('/public/soundfragments', id)
-        const frag = raw?.payload?.docData ?? raw?.docData ?? raw
-        const assigned = Array.isArray(frag?.representedInBrands) ? frag.representedInBrands : []
-        for (const b of assigned) {
-          if (b != null && b !== '') keys.add(String(b))
-        }
-      } catch {
-        // ignore — still show discover list
-      }
-    })
-  )
-  excludedBrandKeys.value = keys
-}
-
-async function openDialog() {
-  loading.value = true
+/** Who this song was already sent to; shown for a single song only. */
+async function loadSent() {
+  sent.value = []
+  const [only, ...rest] = props.fragmentIds
+  if (!only || rest.length) return
   try {
-    await loadExcludedBrands()
-    await fetchBrands(1)
-  } finally {
-    loading.value = false
-  }
-}
-
-async function fetchBrands(page = 1, size = pageSize.value) {
-  loading.value = true
-  try {
-    const r = await datanestApiService.getBrandsForOpenContribution(page, size)
-    entries.value = (r.entries ?? []).filter((b) => !isAlreadyAssigned(b))
-    totalCount.value = r.count
-    pageNum.value = r.pageNum
-    pageSize.value = r.pageSize
+    sent.value = await datanestApiService.getSentShares(only)
   } catch (e: unknown) {
     handleApiError(e, message)
-  } finally {
-    loading.value = false
   }
 }
 
-function onPageChange(p: number) {
-  pageNum.value = p
-  void fetchBrands(p)
+async function takeBack(shareId: string) {
+  try {
+    await datanestApiService.takeBackShare(shareId)
+    await loadSent()
+    emit('shared')
+  } catch (e: unknown) {
+    handleApiError(e, message)
+  }
 }
 
 async function handleSubmit() {
-  if (selectedBrandSlugs.value.length === 0) {
-    message.warning(t('playlistView.share_dialog_select_brands'))
-    return
-  }
-  if (props.fragmentIds.length === 0) return
+  if (!canSubmit.value) return
   submitting.value = true
   try {
-    await datanestApiService.shareSoundFragmentsWithBrands(
-      props.brandSlug,
-      props.fragmentIds,
-      selectedBrandSlugs.value,
-      { stayIncognito: stayIncognito.value }
+    await Promise.all(
+      props.fragmentIds.map((fragmentSlug) =>
+        datanestApiService.shareWithPerson({
+          fragmentSlug,
+          email: email.value.trim(),
+          rightsConfirmed: allowListen.value,
+          allowStationPlay: allowStationPlay.value,
+        })
+      )
     )
-    message.success(
-      props.fragmentIds.length > 1
-        ? t('playlistView.shared_bulk', { count: props.fragmentIds.length })
-        : t('playlistView.shared')
-    )
+    message.success(t('playlistView.share_done'))
     showDialog.value = false
     emit('shared')
   } catch (e: unknown) {
@@ -227,44 +173,21 @@ function handleCancel() {
   line-height: 1.45;
 }
 
-.brand-list {
-  min-height: 48px;
-}
-
-.brand-row {
+.sent-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   padding: 6px 0;
   border-bottom: 1px solid rgba(128, 128, 128, 0.1);
 }
 
-.brand-row:last-child {
+.sent-row:last-child {
   border-bottom: none;
 }
 
-.brand-name {
+.sent-email {
+  flex: 1;
   font-size: 14px;
-}
-
-.brand-genres {
-  font-size: 12px;
-  opacity: 0.5;
-  margin-left: 8px;
-  flex-shrink: 0;
-}
-
-.brand-empty {
-  font-size: 13px;
-  opacity: 0.5;
-}
-
-.share-pagination {
-  margin-top: 12px;
-  justify-content: center;
-}
-
-.share-incognito {
-  margin-top: 4px;
+  overflow-wrap: anywhere;
 }
 </style>

@@ -10,6 +10,13 @@ export const BULK_UPLOAD_CHUNK_SIZE = 5 * 1024 * 1024
 /** Files larger than this use POST …/chunk; smaller files use the single-request /files path. */
 export const BULK_UPLOAD_CHUNKED_THRESHOLD = 20 * 1024 * 1024
 
+export interface UserShare {
+  id: string
+  status: number
+  email: string
+  allowStationPlay: boolean
+}
+
 class DatanestApiService extends ApiClient {
   constructor() {
     super(appConfig.datanestServer)
@@ -153,46 +160,22 @@ class DatanestApiService extends ApiClient {
     await this.patchShared(slug, fragmentSlug, { removeTargetBrandSlugs: targetBrandSlugs })
   }
 
-  async shareSoundFragmentWithLibrary(slug: string, fragmentSlug: string, brandSlug: string): Promise<void> {
-    await this.shareSoundFragmentsWithBrands(slug, [fragmentSlug], [brandSlug])
+  /** Offer an own song to a person. The answer is the same whether or not the email has an account. */
+  async shareWithPerson(share: {
+    fragmentSlug: string
+    email: string
+    rightsConfirmed: boolean
+    allowStationPlay: boolean
+  }): Promise<void> {
+    await this.request<void>('/public/user-shares', { method: 'POST', body: JSON.stringify(share) })
   }
 
-  /**
-   * Brands open for submission (share dialog).
-   * GET `/public/shared-sound-fragments/discover?page=&size=`
-   * Entries are `ShareTargetBrandDTO`: `{ slugName, genres }` (genre identifiers only).
-   */
-  async getBrandsForOpenContribution(page = 1, pageSize = 20): Promise<PagedResult<{
-    slugName: string
-    localizedName?: Record<string, string>
-    genres?: string[]
-  }>> {
-    return this.getPagedDictionary('/public/shared-sound-fragments/discover', page, pageSize)
+  async getSentShares(fragmentSlug: string): Promise<UserShare[]> {
+    return this.request<UserShare[]>(`/public/user-shares/sent/${encodeURIComponent(fragmentSlug)}`)
   }
 
-  /**
-   * Add share targets (brand slugNames) via `SharedSoundFragmentPatchDTO.addTargetBrandSlugs`.
-   * `slug` is the source station sharing the fragment - omit it for a fragment with no brand
-   * association (e.g. the "unassigned to brands" page), which has no source station to slug;
-   * this sends the NO_BRAND sentinel the backend expects
-   * (must match SharedSoundFragmentService.NO_BRAND_SLUG in datanest).
-   * Path fragment param is the fragment slug, not UUID.
-   */
-  async shareSoundFragmentsWithBrands(
-    slug: string | null | undefined,
-    fragmentSlugs: string[],
-    brandSlugs: string[],
-    options?: { stayIncognito?: boolean }
-  ): Promise<void> {
-    const slugs = [...new Set(brandSlugs.filter(Boolean))]
-    if (slugs.length === 0) return
-    const body = {
-      addTargetBrandSlugs: slugs,
-      stayIncognito: options?.stayIncognito ?? false,
-    }
-    await Promise.all(
-      fragmentSlugs.map(fragmentSlug => this.patchShared(slug || 'NO_BRAND', fragmentSlug, body))
-    )
+  async takeBackShare(shareId: string): Promise<void> {
+    await this.request<void>(`/public/user-shares/${encodeURIComponent(shareId)}`, { method: 'DELETE' })
   }
 
   async getReceived(page = 1, pageSize = 10, searchTerm = ''): Promise<PagedResult<any>> {

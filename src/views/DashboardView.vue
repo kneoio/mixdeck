@@ -136,6 +136,11 @@ onUnmounted(() => {
   headerLineGsapCtx = null
 })
 
+function openWithoutStation(path: string) {
+  return path === '/broadcaster-welcome' || path === '/playlist'
+    || path.startsWith('/sound-library/received') || path.startsWith('/sound-library/archived')
+}
+
 onMounted(async () => {
   if (!authStore.isAuthenticated) {
     router.push('/')
@@ -143,7 +148,7 @@ onMounted(async () => {
   }
   try {
     await brandsStore.loadBrands()
-    if (brandsStore.brands.length === 0 && route.path !== '/broadcaster-welcome') {
+    if (brandsStore.brands.length === 0 && !openWithoutStation(route.path)) {
       await router.replace('/broadcaster-welcome')
     }
   } catch (err) {
@@ -157,7 +162,7 @@ onMounted(async () => {
 watch(
   () => brandsStore.brands.length,
   async (count) => {
-    if (count === 0 && route.path !== '/broadcaster-welcome') {
+    if (count === 0 && !openWithoutStation(route.path)) {
       await router.replace('/broadcaster-welcome')
     }
   }

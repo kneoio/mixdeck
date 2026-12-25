@@ -113,6 +113,7 @@ function statusTag(row: any) {
 }
 
 function renderBoostControls(row: any) {
+  if (row.targetBrandSlug === '~direct') return null
   const boost = row.boost ?? 0
   const busy = boostingKey.value === receivedRowKey(row)
   const upBtn = h(NButton, {
@@ -216,7 +217,9 @@ const columns = computed<DataTableColumns<any>>(() => {
     },
     {
       title: t('playlistView.col_target'), key: 'targetBrandName', minWidth: 140,
-      render: (row) => row.targetBrandName?.en || Object.values(row.targetBrandName || {})[0] || '-'
+      render: (row) => row.targetBrandSlug === '~direct'
+        ? t('playlistView.share_target_you')
+        : row.targetBrandName?.en || Object.values(row.targetBrandName || {})[0] || '-'
     },
     {
       title: t('playlistView.col_status'), key: 'status', width: 120,

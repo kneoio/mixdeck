@@ -170,6 +170,8 @@ async function handleBulkUnshare() {
   try {
     loading.value = true
     await Promise.all(selectedIds.value.map(async id => {
+      const sent = await datanestApiService.getSentShares(String(id))
+      await Promise.all(sent.map(s => datanestApiService.takeBackShare(s.id)))
       const raw = await datanestApiService.getDocument<any>('/public/soundfragments', String(id))
       const frag = raw?.payload?.docData ?? raw?.docData ?? raw
       const brandSlugs: string[] = Array.isArray(frag?.sharedWith)

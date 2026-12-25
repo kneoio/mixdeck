@@ -131,7 +131,9 @@ async function loadData() {
       status: fragment.value?.status ?? null,
       sharerUserName: fragment.value?.sharerUserName || '',
       sharerUserEmail: fragment.value?.sharerUserEmail || '',
-      targetBrandName: (fragment.value as any)?.targetBrandName?.en || '',
+      targetBrandName: (fragment.value as any)?.targetBrandSlug === '~direct'
+        ? t('playlistView.share_target_you')
+        : (fragment.value as any)?.targetBrandName?.en || '',
       genres: normalizeIdList(fragment.value?.genres),
       labels: normalizeIdList(fragment.value?.labels),
     }

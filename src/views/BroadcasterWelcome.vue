@@ -9,6 +9,10 @@
       <span class="welcome-cta__icon">+</span>
       <span>{{ t('broadcasterWelcome.cta') }}</span>
     </button>
+    <div style="display: flex; gap: 16px;">
+      <router-link to="/playlist">{{ t('menu.playlist') }}</router-link>
+      <router-link to="/sound-library/received">{{ t('menu.received') }}</router-link>
+    </div>
   </div>
 </template>
 

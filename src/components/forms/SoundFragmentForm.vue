@@ -192,8 +192,21 @@ interface SharedWithEntry {
 }
 const sharedWith = ref<SharedWithEntry[]>([])
 
+/** Shares sent to people by email, shown next to the station shares. */
+const personShares = ref<SharedWithEntry[]>([])
+
+async function loadPersonShares() {
+  if (!fragmentSlug.value) return
+  try {
+    const shares = await datanestApiService.getSentShares(fragmentSlug.value)
+    personShares.value = shares.map(s => ({ targetBrand: s.email, status: s.status }))
+  } catch {
+    // the sharing tab still lists station shares
+  }
+}
+
 const activeSharedWith = computed(() =>
-  sharedWith.value.filter(e => e.targetBrand)
+  [...personShares.value, ...sharedWith.value].filter(e => e.targetBrand)
 )
 
 // 506=PENDING, 500=ACCEPTED, 501=REJECTED (same enum as ReceivedView). Rejected is shown muted/
@@ -745,6 +758,7 @@ function navigateBack() {
 
 async function reloadSharedWith() {
   if (!fragmentSlug.value) return
+  await loadPersonShares()
   try {
     const frag = (isSharedRoute.value || route.path.startsWith('/sound-library/archived'))
       ? await datanestApiService.getSharedFragment(fragmentSlug.value)
@@ -766,6 +780,7 @@ onBeforeUnmount(() => {
 
 onMounted(async () => {
   updateIsMobile()
+  void loadPersonShares()
   window.addEventListener('resize', handleResize)
   try {
     loading.value = true
@@ -1316,7 +1331,6 @@ watch([activeTab, genreRows], async () => {
     v-if="isEditing"
     v-model:show="showShareDialog"
     :fragment-ids="[fragmentSlug]"
-    :brand-slug="brandSlug || undefined"
     @shared="reloadSharedWith"
   />
 </template>
