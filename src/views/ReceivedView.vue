@@ -45,7 +45,7 @@ async function changeBoost(row: any, delta: number, e: MouseEvent) {
   if (next === cur) return
   boostingKey.value = receivedRowKey(row)
   try {
-    await datanestApiService.patchSoundFragmentBoost(row.slugName, row.targetBrandSlug, next, 'shared')
+    await datanestApiService.boostReceivedSoundFragment(row.id, next)
     row.boost = next
   } catch (err: any) {
     handleApiError(err, message)

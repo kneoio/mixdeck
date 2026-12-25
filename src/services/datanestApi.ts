@@ -186,11 +186,12 @@ class DatanestApiService extends ApiClient {
     return `${this.baseUrl}/public/shared-sound-fragments/received/${encodeURIComponent(id)}/files/${encodeURIComponent(fileSlug)}`
   }
 
-  async patchSoundFragmentBoost(id: string, brandId: string, boost: number, type: 'brand' | 'shared' = 'brand'): Promise<void> {
-    await this.request<void>(`/public/soundfragments/${id}/boost/${brandId}`, {
+  /** How strongly the station prefers a song submitted to it: -1 quarantine, 0 normal, 1 boost, 2 super. */
+  async boostReceivedSoundFragment(id: string, boost: number): Promise<void> {
+    await this.request<void>(`/public/shared-sound-fragments/received/${encodeURIComponent(id)}/boost`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ boost, type }),
+      body: JSON.stringify({ boost }),
     })
   }
 
