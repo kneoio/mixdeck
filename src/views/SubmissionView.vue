@@ -275,6 +275,7 @@ import GsapButton from '@/components/GsapButton.vue'
 import authService, { AuthRequestError } from '@/services/auth'
 import datanestApiService from '@/services/datanestApi'
 import { useAuthStore } from '@/stores/auth'
+import { useBrandsStore } from '@/stores/brands'
 import { useDictionaryStore } from '@/stores/dictionary'
 import { useThemeStore } from '@/stores/theme'
 import { toGenreTreeOptions } from '@/utils/genreTree'
@@ -282,6 +283,7 @@ import { toGenreTreeOptions } from '@/utils/genreTree'
 const { t } = useI18n()
 const router = useRouter()
 const authStore = useAuthStore()
+const brandsStore = useBrandsStore()
 const dictionaryStore = useDictionaryStore()
 const themeStore = useThemeStore()
 
@@ -363,9 +365,24 @@ const lastSubmission = computed(() => ({
   description: description.value,
 }))
 
+// Station owners add their own songs in Playlist, so they aren't marked as contributions.
+// Users without a station can't open that page, so they stay here.
+async function sendOwnerToPlaylist() {
+  try {
+    await brandsStore.loadBrands()
+  } catch (err) {
+    console.error('Failed to load brands on the submission page:', err)
+    return false
+  }
+  if (brandsStore.brands.length === 0) return false
+  await router.replace('/playlist')
+  return true
+}
+
 onMounted(async () => {
   if (authStore.isLoading) await authStore.initializeAuth()
   if (authStore.isAuthenticated) {
+    if (await sendOwnerToPlaylist()) return
     email.value = authStore.userEmail || ''
     verified.value = true
     step.value = 2
@@ -414,6 +431,7 @@ async function verifyAndNext() {
   try {
     await authService.verifyOtp(email.value.trim(), otp)
     authStore.onLoginSuccess()
+    if (await sendOwnerToPlaylist()) return
     verified.value = true
     step.value = 2
   } catch {
