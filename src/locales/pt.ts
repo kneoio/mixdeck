@@ -288,6 +288,7 @@ export default {
     scheduler_sat: 'Sábado',
     scheduler_sun: 'Domingo',
     sharing_empty: 'Música não compartilhada',
+    sharing_station_play: 'Pode tocar na estação dessa pessoa',
     type: 'Tipo',
     type_song: 'Música',
     type_prerecorded_advertisement: 'Anúncio pré-gravado',

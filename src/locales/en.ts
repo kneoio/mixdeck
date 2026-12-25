@@ -488,6 +488,7 @@ export default {
     add_info_not_danceable: 'Not danceable',
     sharing_empty: 'Song not shared',
     sharing_shared_with: 'Shared with',
+    sharing_station_play: 'May play on their station',
     sharing_status_not_accepted: 'Not accepted',
     type: 'Type',
     type_song: 'Song',

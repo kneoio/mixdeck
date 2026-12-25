@@ -326,6 +326,7 @@ export default {
     scheduler_sat: 'Samstag',
     scheduler_sun: 'Sonntag',
     sharing_empty: 'Song nicht geteilt',
+    sharing_station_play: 'Darf in deren Sender laufen',
     sharing_shared_with: 'Geteilt mit',
     type: 'Typ',
     type_song: 'Song',

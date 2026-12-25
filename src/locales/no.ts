@@ -325,6 +325,7 @@ export default {
     scheduler_sat: 'Lørdag',
     scheduler_sun: 'Søndag',
     sharing_empty: 'Sang ikke delt',
+    sharing_station_play: 'Kan spilles på mottakerens stasjon',
     sharing_shared_with: 'Delt med',
     type: 'Type',
     type_song: 'Sang',

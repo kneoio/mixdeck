@@ -189,6 +189,7 @@ interface SharedWithEntry {
   targetBrand: string
   status?: number
   shared?: boolean
+  stationPlay?: boolean
 }
 const sharedWith = ref<SharedWithEntry[]>([])
 
@@ -199,7 +200,7 @@ async function loadPersonShares() {
   if (!fragmentSlug.value) return
   try {
     const shares = await datanestApiService.getSentShares(fragmentSlug.value)
-    personShares.value = shares.map(s => ({ targetBrand: s.email, status: s.status }))
+    personShares.value = shares.map(s => ({ targetBrand: s.email, status: s.status, stationPlay: s.allowStationPlay }))
   } catch {
     // the sharing tab still lists station shares
   }
@@ -1255,6 +1256,7 @@ watch([activeTab, genreRows], async () => {
           <div v-for="(entry, idx) in activeSharedWith" :key="`${entry.targetBrand}-${idx}`" class="sharing-row">
             <span class="sharing-row__label">{{ t('fragmentForm.sharing_shared_with') }}</span>
             <span class="sharing-row__value">{{ entry.targetBrand }}</span>
+            <NTag v-if="entry.stationPlay" size="small" type="info">{{ t('fragmentForm.sharing_station_play') }}</NTag>
             <NTag size="small" :type="sharedWithStatusInfo(entry).type">{{ sharedWithStatusInfo(entry).text }}</NTag>
           </div>
         </div>

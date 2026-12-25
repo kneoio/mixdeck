@@ -287,6 +287,7 @@ export default {
     scheduler_sat: 'Сенбі',
     scheduler_sun: 'Жексенбі',
     sharing_empty: 'Ән бөлісілмеген',
+    sharing_station_play: 'Алушының станциясында ойнатуға болады',
     type: 'Түрі',
     type_song: 'Ән',
     type_prerecorded_advertisement: 'Алдын ала жазылған жарнама',

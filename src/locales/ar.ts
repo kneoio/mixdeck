@@ -287,6 +287,7 @@ export default {
     scheduler_sat: 'السبت',
     scheduler_sun: 'الأحد',
     sharing_empty: 'الأغنية غير مشتركة',
+    sharing_station_play: 'يمكن بثه في محطة المستلم',
     type: 'النوع',
     type_song: 'أغنية',
     type_prerecorded_advertisement: 'إعلان مسجل مسبقاً',

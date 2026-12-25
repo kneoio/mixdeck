@@ -287,6 +287,7 @@ export default {
     scheduler_sat: 'शनिवार',
     scheduler_sun: 'रविवार',
     sharing_empty: 'गाना साझा नहीं किया गया',
+    sharing_station_play: 'उनके स्टेशन पर बज सकता है',
     type: 'प्रकार',
     type_song: 'गाना',
     type_prerecorded_advertisement: 'पूर्व-रिकॉर्डेड विज्ञापन',

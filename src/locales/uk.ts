@@ -287,6 +287,7 @@ export default {
     scheduler_sat: 'Субота',
     scheduler_sun: 'Неділя',
     sharing_empty: 'Пісня не надана',
+    sharing_station_play: 'Можна грати на станції отримувача',
     type: 'Тип',
     type_song: 'Пісня',
     type_prerecorded_advertisement: 'Попередньо записана реклама',

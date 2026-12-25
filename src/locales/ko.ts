@@ -325,6 +325,7 @@ export default {
     scheduler_sat: '토요일',
     scheduler_sun: '일요일',
     sharing_empty: '노래가 공유되지 않음',
+    sharing_station_play: '상대방 방송국에서 재생 가능',
     sharing_shared_with: '공유 대상',
     type: '유형',
     type_song: '노래',

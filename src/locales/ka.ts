@@ -287,6 +287,7 @@ export default {
     scheduler_sat: 'შაბათი',
     scheduler_sun: 'კვირა',
     sharing_empty: 'სიმღერა არ არის გაზიარებული',
+    sharing_station_play: 'შეიძლება მიმღების სადგურზე გაშვება',
     type: 'ტიპი',
     type_song: 'სიმღერა',
     type_prerecorded_advertisement: 'წინასწარ ჩაწერილი რეკლამა',

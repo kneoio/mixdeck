@@ -287,6 +287,7 @@ export default {
     scheduler_sat: '土曜日',
     scheduler_sun: '日曜日',
     sharing_empty: '曲は共有されていません',
+    sharing_station_play: '相手の局で放送可',
     type: 'タイプ',
     type_song: '曲',
     type_prerecorded_advertisement: '事前録音広告',

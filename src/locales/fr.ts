@@ -286,6 +286,7 @@ export default {
     scheduler_sat: 'Samedi',
     scheduler_sun: 'Dimanche',
     sharing_empty: 'Chanson non partagée',
+    sharing_station_play: 'Diffusion autorisée sur sa station',
     type: 'Type',
     type_song: 'Chanson',
     type_prerecorded_advertisement: 'Publicité préenregistrée',
