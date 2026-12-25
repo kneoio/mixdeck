@@ -16,7 +16,7 @@ import ActionBar from '@/components/ActionBar.vue'
 import GsapButton from '@/components/GsapButton.vue'
 import GsapLoader from '@/components/GsapLoader.vue'
 import BulkUploadDialog from '@/components/forms/BulkUploadDialog.vue'
-import ShareToBrandsDialog from '@/components/forms/ShareToBrandsDialog.vue'
+import ShareDialog from '@/components/forms/ShareDialog.vue'
 import { handleApiError } from '@/utils/notificationService'
 import { isActionEnabled, entitlementNotice, revealEntitlementNotice, type EntitlementAction } from '@/utils/entitlements'
 import { useStackedDataTable } from '@/composables/useStackedDataTable'
@@ -509,7 +509,7 @@ watch(showBulkUpload, (isOpen, wasOpen) => {
       v-model:show="showBulkUpload"
       :slug-name="slugName"
     />
-    <ShareToBrandsDialog
+    <ShareDialog
       v-model:show="showShareDialog"
       :fragment-ids="shareFragmentIds"
       @shared="onShareDialogDone"

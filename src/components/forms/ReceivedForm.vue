@@ -50,8 +50,7 @@ const statusInfo = computed(() => {
   return { text: t('playlistView.status_accepted'), type: 'success' as const }
 })
 
-const brandSlug = computed(() => String(route.params.brandSlug ?? ''))
-const fragmentSlug = computed(() => String(route.params.fragmentSlug ?? ''))
+const shareId = computed(() => String(route.params.id ?? ''))
 const formLabelPlacement = computed(() => (isMobile.value ? 'top' : 'left'))
 const formTitle = computed(() => t('menu.songs'))
 const formSubtitle = computed(() => {
@@ -71,7 +70,7 @@ function handleClose() {
 async function handleApprove() {
   actionBusy.value = true
   try {
-    await datanestApiService.acceptReceivedSoundFragment(brandSlug.value, fragmentSlug.value)
+    await datanestApiService.acceptReceivedSoundFragment(shareId.value)
     message.success(t('playlistView.approved'))
     handleClose()
   } catch (error: unknown) {
@@ -87,7 +86,7 @@ const isAccepted = computed(() => formData.value.status === 500)
 async function handleReject() {
   actionBusy.value = true
   try {
-    await datanestApiService.rejectReceivedSoundFragment(brandSlug.value, fragmentSlug.value)
+    await datanestApiService.rejectReceivedSoundFragment(shareId.value)
     message.success(t('playlistView.rejected'))
     handleClose()
   } catch (error: unknown) {
@@ -117,7 +116,7 @@ async function loadData() {
     const [, , fragment] = await Promise.allSettled([
       dictionaryStore.loadGenres(),
       dictionaryStore.loadSoundFragmentLabels(),
-      datanestApiService.getReceivedItem(brandSlug.value, fragmentSlug.value),
+      datanestApiService.getReceivedItem(shareId.value),
     ])
 
     if (fragment.status !== 'fulfilled') throw fragment.reason
@@ -131,7 +130,7 @@ async function loadData() {
       status: fragment.value?.status ?? null,
       sharerUserName: fragment.value?.sharerUserName || '',
       sharerUserEmail: fragment.value?.sharerUserEmail || '',
-      targetBrandName: (fragment.value as any)?.targetBrandSlug === '~direct'
+      targetBrandName: !(fragment.value as any)?.targetBrandSlug
         ? t('playlistView.share_target_you')
         : (fragment.value as any)?.targetBrandName?.en || '',
       genres: normalizeIdList(fragment.value?.genres),
@@ -142,7 +141,7 @@ async function loadData() {
     const opusFile = files?.find(f => f?.type === 'opus')
     const f0 = opusFile || files?.[0]
     const fileUrl = f0?.url || ''
-    previewUrl.value = f0?.id ? datanestApiService.receivedFileUrl(brandSlug.value, fragmentSlug.value, f0.id) : ''
+    previewUrl.value = f0?.id ? datanestApiService.receivedFileUrl(shareId.value, f0.id) : ''
     previewFileName.value = f0?.name || fileUrl.split('/').pop()?.split('?')[0] || ''
   } catch (error: unknown) {
     handleApiError(error, message)

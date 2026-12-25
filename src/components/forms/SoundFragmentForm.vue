@@ -12,7 +12,7 @@ import type { UploadCustomRequestOptions } from 'naive-ui'
 import FormWrapper from '@/components/FormWrapper.vue'
 import AudioMiniPlayer from '@/components/AudioMiniPlayer.vue'
 import LedIndicator from '@/components/LedIndicator.vue'
-import ShareToBrandsDialog from '@/components/forms/ShareToBrandsDialog.vue'
+import ShareDialog from '@/components/forms/ShareDialog.vue'
 import { useSoundFragmentsStore, FRAGMENT_TYPE_VALUES } from '@/stores/soundFragments'
 import { useAudioPlayerStore } from '@/stores/audioPlayer'
 import { useBrandsStore } from '@/stores/brands'
@@ -1327,7 +1327,7 @@ watch([activeTab, genreRows], async () => {
     </NTabs>
   </FormWrapper>
 
-  <ShareToBrandsDialog
+  <ShareDialog
     v-if="isEditing"
     v-model:show="showShareDialog"
     :fragment-ids="[fragmentSlug]"

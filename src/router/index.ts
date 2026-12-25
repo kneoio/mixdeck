@@ -132,7 +132,7 @@ const router = createRouter({
           meta: { requiresAuth: true }
         },
         {
-          path: '/sound-library/received/:brandSlug/:fragmentSlug',
+          path: '/sound-library/received/:id',
           name: 'sound-library-received-edit',
           component: () => import('../components/forms/ReceivedForm.vue'),
           meta: { requiresAuth: true }

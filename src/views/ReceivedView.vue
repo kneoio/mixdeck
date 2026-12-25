@@ -35,7 +35,7 @@ const boostingKey = ref<string | null>(null)
 const searchTerm = ref('')
 
 function receivedRowKey(row: any): string {
-  return `${row.targetBrandSlug}/${row.slugName}`
+  return row.id
 }
 
 async function changeBoost(row: any, delta: number, e: MouseEvent) {
@@ -113,7 +113,7 @@ function statusTag(row: any) {
 }
 
 function renderBoostControls(row: any) {
-  if (row.targetBrandSlug === '~direct') return null
+  if (!row.targetBrandSlug) return null
   const boost = row.boost ?? 0
   const busy = boostingKey.value === receivedRowKey(row)
   const upBtn = h(NButton, {
@@ -217,7 +217,7 @@ const columns = computed<DataTableColumns<any>>(() => {
     },
     {
       title: t('playlistView.col_target'), key: 'targetBrandName', minWidth: 140,
-      render: (row) => row.targetBrandSlug === '~direct'
+      render: (row) => !row.targetBrandSlug
         ? t('playlistView.share_target_you')
         : row.targetBrandName?.en || Object.values(row.targetBrandName || {})[0] || '-'
     },
@@ -271,8 +271,8 @@ async function handleBulkDelete() {
     await Promise.all(selectedIds.value.map(key => {
       const row = entries.value.find(e => receivedRowKey(e) === key)
       return isRejectedRow(row)
-        ? datanestApiService.deleteReceivedSoundFragment(row.targetBrandSlug, row.slugName)
-        : datanestApiService.rejectReceivedSoundFragment(row.targetBrandSlug, row.slugName)
+        ? datanestApiService.deleteReceivedSoundFragment(row.id)
+        : datanestApiService.rejectReceivedSoundFragment(row.id)
     }))
     message.success(t('playlistView.received_removed', { count: selectedIds.value.length }))
     selectedIds.value = []
@@ -331,7 +331,7 @@ onMounted(async () => {
           style: isRejectedRow(row) ? 'cursor:pointer;opacity:0.45' : 'cursor:pointer',
           onClick: (e: MouseEvent) => {
             if ((e.target as HTMLElement).closest('.n-data-table-td--selection')) return
-            router.push({ path: `/sound-library/received/${row.targetBrandSlug}/${row.slugName}`, query: { returnTo: route.fullPath } })
+            router.push({ path: `/sound-library/received/${row.id}`, query: { returnTo: route.fullPath } })
           }
         })"
         @update:page="(p) => { setPage(p); fetchData(p) }"

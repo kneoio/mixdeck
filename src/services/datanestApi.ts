@@ -145,11 +145,8 @@ class DatanestApiService extends ApiClient {
     }
   }
 
-  async getReceivedItem(brandSlug: string, fragmentSlug: string): Promise<any> {
-    return this.getDocument<any>(
-      `/public/shared-sound-fragments/received/${encodeURIComponent(brandSlug)}`,
-      encodeURIComponent(fragmentSlug)
-    )
+  async getReceivedItem(id: string): Promise<any> {
+    return this.getDocument<any>('/public/shared-sound-fragments/received', encodeURIComponent(id))
   }
 
   async getSoundAssets(
@@ -184,9 +181,9 @@ class DatanestApiService extends ApiClient {
     return `${this.baseUrl}/public/soundfragments/files/${encodeURIComponent(fragmentSlug)}/${encodeURIComponent(fileSlug)}`
   }
 
-  /** GET `/public/shared-sound-fragments/received/:brandSlug/:fragmentSlug/files/:fileSlug` — receiver preview, share-scoped. */
-  receivedFileUrl(brandSlug: string, fragmentSlug: string, fileSlug: string): string {
-    return `${this.baseUrl}/public/shared-sound-fragments/received/${encodeURIComponent(brandSlug)}/${encodeURIComponent(fragmentSlug)}/files/${encodeURIComponent(fileSlug)}`
+  /** GET `/public/shared-sound-fragments/received/:id/files/:fileSlug` — receiver preview, share-scoped. */
+  receivedFileUrl(id: string, fileSlug: string): string {
+    return `${this.baseUrl}/public/shared-sound-fragments/received/${encodeURIComponent(id)}/files/${encodeURIComponent(fileSlug)}`
   }
 
   async patchSoundFragmentBoost(id: string, brandId: string, boost: number, type: 'brand' | 'shared' = 'brand'): Promise<void> {
@@ -198,27 +195,18 @@ class DatanestApiService extends ApiClient {
   }
 
   /** Reject a received share — keeps it visible (tagged rejected) until explicitly deleted. */
-  async rejectReceivedSoundFragment(brandSlug: string, fragmentSlug: string): Promise<void> {
-    await this.request<void>(
-      `/public/shared-sound-fragments/received/${encodeURIComponent(brandSlug)}/${encodeURIComponent(fragmentSlug)}/reject`,
-      { method: 'PATCH' }
-    )
+  async rejectReceivedSoundFragment(id: string): Promise<void> {
+    await this.request<void>(`/public/shared-sound-fragments/received/${encodeURIComponent(id)}/reject`, { method: 'PATCH' })
   }
 
   /** Permanently delete an already-rejected received share. Backend requires status = rejected. */
-  async deleteReceivedSoundFragment(brandSlug: string, fragmentSlug: string): Promise<void> {
-    await this.request<void>(
-      `/public/shared-sound-fragments/received/${encodeURIComponent(brandSlug)}/${encodeURIComponent(fragmentSlug)}`,
-      { method: 'DELETE' }
-    )
+  async deleteReceivedSoundFragment(id: string): Promise<void> {
+    await this.request<void>(`/public/shared-sound-fragments/received/${encodeURIComponent(id)}`, { method: 'DELETE' })
   }
 
-  /** Approve a received item for the current user (accept share, or approve a chat submission). */
-  async acceptReceivedSoundFragment(brandSlug: string, fragmentSlug: string): Promise<void> {
-    await this.request<void>(
-      `/public/shared-sound-fragments/received/${encodeURIComponent(brandSlug)}/${encodeURIComponent(fragmentSlug)}/accept`,
-      { method: 'PATCH' }
-    )
+  /** Accept a received share. */
+  async acceptReceivedSoundFragment(id: string): Promise<void> {
+    await this.request<void>(`/public/shared-sound-fragments/received/${encodeURIComponent(id)}/accept`, { method: 'PATCH' })
   }
 
   /** Revoke current user's access to a sound fragment (backend: DELETE …/:id/access). */
