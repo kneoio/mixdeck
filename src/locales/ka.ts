@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'DJ ტიპები',
     feat_max_songs: 'მაქს. სიმღერები',
     feat_max_stations: 'სადგურები',
-    feat_bulk_upload: 'მასობრივი ატვირთვა',
     feat_stream_quality: 'ნაკადის ხარისხი',
     feat_custom_script: 'მორგებული სკრიპტი',
     feat_stream_duration: 'ნაკადის ხანგრძლივობა',

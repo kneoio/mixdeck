@@ -323,7 +323,6 @@ export default {
     feat_dj_types: 'DJ Types',
     feat_max_songs: 'Max Songs',
     feat_max_stations: 'Stations',
-    feat_bulk_upload: 'Bulk Upload',
     feat_stream_quality: 'Stream Quality',
     feat_custom_script: 'Custom Script',
     feat_stream_duration: 'Stream Duration',

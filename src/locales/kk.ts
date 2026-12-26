@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'DJ түрлері',
     feat_max_songs: 'Макс. әндер',
     feat_max_stations: 'Станциялар',
-    feat_bulk_upload: 'Жаппай жүктеу',
     feat_stream_quality: 'Стрим сапасы',
     feat_custom_script: 'Өз сценарий',
     feat_stream_duration: 'Стрим ұзақтығы',

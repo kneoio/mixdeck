@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'DJ प्रकार',
     feat_max_songs: 'अधिकतम गाने',
     feat_max_stations: 'स्टेशन',
-    feat_bulk_upload: 'बल्क अपलोड',
     feat_stream_quality: 'स्ट्रीम गुणवत्ता',
     feat_custom_script: 'कस्टम स्क्रिप्ट',
     feat_stream_duration: 'स्ट्रीम अवधि',

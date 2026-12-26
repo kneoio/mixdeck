@@ -164,7 +164,6 @@ export default {
     feat_dj_types: 'DJ 유형',
     feat_max_songs: '최대 곡 수',
     feat_max_stations: '방송국',
-    feat_bulk_upload: '일괄 업로드',
     feat_stream_quality: '스트림 품질',
     feat_custom_script: '커스텀 스크립트',
     feat_stream_duration: '스트림 시간',

@@ -78,7 +78,6 @@ interface PlanDescription {
   maxSongs?: number
   maxStations?: number
   otsAllowed?: boolean
-  bulkUploadAllowed?: boolean
   streamQualityKbps?: number
   customScriptAllowed?: boolean
   streamDurationMinutes?: number
@@ -155,7 +154,6 @@ const cards = computed(() => {
       if (details.streamQualityKbps !== undefined) features.push(`${t('plans.feat_stream_quality')}: ${qualityLabel(details.streamQualityKbps)}`)
       if (details.streamDurationMinutes !== undefined) features.push(`${t('plans.feat_stream_duration')}: ${durationLabel(details.streamDurationMinutes)}`)
       if (details.otsAllowed) features.push(t('plans.feat_ots'))
-      if (details.bulkUploadAllowed) features.push(t('plans.feat_bulk_upload'))
       if (details.customScriptAllowed) features.push(t('plans.feat_custom_script'))
 
       return {

@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'Tipos de DJ',
     feat_max_songs: 'Máx. canciones',
     feat_max_stations: 'Estaciones',
-    feat_bulk_upload: 'Carga masiva',
     feat_stream_quality: 'Calidad de stream',
     feat_custom_script: 'Script personalizado',
     feat_stream_duration: 'Duración del stream',

@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'أنواع DJ',
     feat_max_songs: 'حد الأغاني',
     feat_max_stations: 'المحطات',
-    feat_bulk_upload: 'رفع جماعي',
     feat_stream_quality: 'جودة البث',
     feat_custom_script: 'نص مخصص',
     feat_stream_duration: 'مدة البث',

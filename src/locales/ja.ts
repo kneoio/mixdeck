@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'DJタイプ',
     feat_max_songs: '最大曲数',
     feat_max_stations: 'ステーション数',
-    feat_bulk_upload: '一括アップロード',
     feat_stream_quality: 'ストリーム品質',
     feat_custom_script: 'カスタムスクリプト',
     feat_stream_duration: 'ストリーム時間',

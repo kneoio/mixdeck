@@ -163,7 +163,6 @@ export default {
     feat_dj_types: 'Типы DJ',
     feat_max_songs: 'Макс. треков',
     feat_max_stations: 'Станции',
-    feat_bulk_upload: 'Массовая загрузка',
     feat_stream_quality: 'Качество стрима',
     feat_custom_script: 'Свой скрипт',
     feat_stream_duration: 'Длительность эфира',

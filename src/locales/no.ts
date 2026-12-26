@@ -164,7 +164,6 @@ export default {
     feat_dj_types: 'DJ-typer',
     feat_max_songs: 'Maks sanger',
     feat_max_stations: 'Stasjoner',
-    feat_bulk_upload: 'Masseopplas​ting',
     feat_stream_quality: 'Strømmekvalitet',
     feat_custom_script: 'Egendefinert skript',
     feat_stream_duration: 'Strømmevarighet',
