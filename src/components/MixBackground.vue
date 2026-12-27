@@ -60,8 +60,8 @@ void main(){
  p.yz=mat2(cos(ax),sin(ax),-sin(ax),cos(ax))*p.yz;
  float w=1./(1.+p.z*.38);float s=min(asp/1.5,1.)*1.0;
  gl_Position=vec4(p.x*w*s/min(asp,1.6)*1.05,p.y*w*s*(asp<1.6?asp/min(asp,1.6):asp/1.6),0.,1.);
- gl_PointSize=size*px*w*(1.+.12*beat);
- vc=k;va=al*(.55+.45*w);
+ gl_PointSize=size*mix(.55,1.,smoothstep(.5,1.,asp))*px*w*(1.+.12*beat);
+ vc=k;va=mix(.45,1.,smoothstep(.5,1.,asp))*al*(.55+.45*w);
 }`;
 const FS=`precision mediump float;varying vec3 vc;varying float va;
 void main(){float d=length(gl_PointCoord-.5)*2.;float g=max(0.,1.-d);gl_FragColor=vec4((vc*g+vec3(pow(g,5.))*.55)*va,1.);}`;
