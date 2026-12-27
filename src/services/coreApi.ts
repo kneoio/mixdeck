@@ -24,16 +24,7 @@ export interface UserSubscriptionDTO {
   cancelAt?: string
   canceledAt?: string
   active: boolean
-  streamDurationMinutes?: number
-  otsAllowed: boolean
-  maxSongs?: number
-  streamQualityKbps?: number
-  djType?: string[]
   supportLevel: number
-  customScriptAllowed: boolean
-  maxStations?: number
-  priceEur?: number
-  codecs?: string[]
 }
 
 class CoreApiService extends ApiClient {

@@ -220,6 +220,7 @@ async function testInstruction(scene: Scene) {
 }
 
 const scriptMode = ref<'predefined' | 'custom'>('predefined')
+const hasCustomScript = ref(false)
 const customScriptTitle = ref('')
 const customScriptColor = ref<string | undefined>()
 
@@ -456,17 +457,7 @@ function handleQualityChange() {
   message.warning(t('brandForm.stream_quality_only_good'), { onAfterLeave: () => { qualityMsgShown.value = false } })
 }
 
-const privatePremiumGlow = ref(false)
-const privateSwitchKey = ref(0)
-const customScriptGlow = ref(false)
-
 function handleScriptModeChange(val: string) {
-  if (val === 'custom' && !userSubscriptionStore.customScriptAllowed) {
-    customScriptGlow.value = true
-    message.warning(t('brandForm.custom_script_premium_only'))
-    setTimeout(() => { customScriptGlow.value = false }, 1500)
-    return
-  }
   scriptMode.value = val as 'predefined' | 'custom'
   if (val === 'custom') actionsStore.loadOptions()
 }
@@ -477,14 +468,6 @@ function handleChatWithDjToggle(v: boolean) {
     formData.value.chatFeatureFlags.CREATE_AD = false
     formData.value.chatFeatureFlags.STORE_PROMO = false
   }
-}
-
-function handlePrivateToggle(v: boolean) {
-  if (!v) { formData.value.publicBrand = 1; return }
-  privateSwitchKey.value += 1
-  privatePremiumGlow.value = true
-  message.warning(t('brandForm.private_premium_only'))
-  setTimeout(() => { privatePremiumGlow.value = false }, 1500)
 }
 
 function formatBitRateTooltip(value: number) {
@@ -1046,6 +1029,7 @@ function applyBrandToForm(brand: any) {
     : []
   userVariables.value = firstScript?.userVariables ? { ...firstScript.userVariables } : {}
   scriptMode.value = brand.scriptMode?.toLowerCase() === 'custom' ? 'custom' : 'predefined'
+  hasCustomScript.value = scriptMode.value === 'custom'
   customScriptTitle.value = brand.customScript?.title ?? ''
   customScriptColor.value = brand.customScript?.color
   scenes.value = []
@@ -1331,20 +1315,6 @@ watch(activeTab, async (tab) => {
           </NFormItem>
 
 
-          <NFormItem>
-            <template #label>
-              <span class="form-label-with-badge">
-                {{ t('brandForm.private') }}
-                <span class="premium-badge" :class="{ 'premium-badge--glow': privatePremiumGlow }">premium</span>
-              </span>
-            </template>
-            <div class="field-stack">
-              <div class="field-error-shell">
-                <NSwitch :key="privateSwitchKey" :value="formData.publicBrand === 0" @update:value="handlePrivateToggle" />
-              </div>
-              <div class="field-error-label"></div>
-            </div>
-          </NFormItem>
         </NForm>
       </NTabPane>
 
@@ -1436,11 +1406,10 @@ watch(activeTab, async (tab) => {
       </NTabPane>
 
       <NTabPane name="script" :tab="t('brandForm.tab_script')">
-        <NRadioGroup :value="scriptMode" class="script-mode-radio" @update:value="handleScriptModeChange">
+        <NRadioGroup v-if="hasCustomScript" :value="scriptMode" class="script-mode-radio" @update:value="handleScriptModeChange">
           <NRadio value="predefined">{{ t('brandForm.card_predefined_script') }}</NRadio>
           <NRadio value="custom">
             {{ t('brandForm.card_your_script') }}
-            <span class="premium-badge" :class="{ 'premium-badge--glow': customScriptGlow }" style="margin-left: 6px;">pro</span>
           </NRadio>
         </NRadioGroup>
 
@@ -1923,32 +1892,6 @@ watch(activeTab, async (tab) => {
 }
 .script-description :deep(ul),
 .script-description :deep(ol) { padding-left: 20px; margin: 4px 0; }
-
-.form-label-with-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-}
-
-.premium-badge {
-  display: inline-block;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 3px;
-  padding: 0px 4px;
-  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-
-.premium-badge--glow {
-  color: #f0a500;
-  border-color: rgba(240, 165, 0, 0.5);
-  box-shadow: 0 0 7px 2px rgba(240, 165, 0, 0.4);
-}
 
 .field-error-shell {
   width: 100%;

@@ -103,10 +103,6 @@ function formatPlanName(raw: string | undefined): string {
   return raw.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
 }
 
-function durationLabel(val: number | string): string {
-  return val === 'infinitely' || val === 0 ? t('plans.feat_duration_nonstop') : `${val} ${t('plans.feat_min')}`
-}
-
 function renderCodecTag(codec: string) {
   const isMp3 = codec === 'MP3' || codec === 'mp3'
   const dark = themeStore.isDark

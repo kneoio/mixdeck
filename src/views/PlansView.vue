@@ -70,24 +70,14 @@ import nivaroApiService from '@/services/nivaroApi'
 import { confirmSubscriptionPayment } from '@/services/stripe'
 import { ApiPaymentActionRequiredError, getErrorMessage } from '@/utils/errorHandler'
 
-/** JSON inside each locale string of `localizedDescription` from the API */
-interface PlanDescription {
-  name?: string
-  price?: number
-  djTypeId?: string
-  maxSongs?: number
-  maxStations?: number
-  otsAllowed?: boolean
-  streamQualityKbps?: number
-  customScriptAllowed?: boolean
-  streamDurationMinutes?: number
-}
-
 interface SubscriptionProductViewEntry {
   id: string
   identifier: string
   name: string
   description: string
+  price: number
+  maxStations?: number
+  maxSongs?: number
   stripePriceId?: string
   stripeProductId?: string
   active?: boolean
@@ -110,24 +100,15 @@ const promoCodes = reactive<Record<string, string>>({
   [PLUS_IDENTIFIER]: '',
 })
 
-function parseDescription(raw: string | undefined): PlanDescription {
-  if (!raw || typeof raw !== 'string') return {}
-  const trimmed = raw.trim()
-  if (!trimmed) return {}
+/** The description is plain text; older products hold JSON with the text under `name`. */
+function descriptionText(raw: string | undefined): string {
+  const trimmed = raw?.trim()
+  if (!trimmed?.startsWith('{')) return trimmed ?? ''
   try {
-    return JSON.parse(trimmed) as PlanDescription
+    return (JSON.parse(trimmed) as { name?: string }).name ?? ''
   } catch {
-    return {}
+    return trimmed
   }
-}
-
-function qualityLabel(kbps: number | string): string {
-  const map: Record<number, string> = { 64: t('brandForm.stream_quality_good'), 96: t('brandForm.stream_quality_great'), 128: t('brandForm.stream_quality_best') }
-  return String(kbps).split(',').map(v => map[Number(v.trim())] ?? `${v.trim()} ${t('plans.feat_kbps')}`).join(', ')
-}
-
-function durationLabel(val: number | string): string {
-  return val === 'infinitely' || val === 0 ? t('plans.feat_duration_nonstop') : `${val} ${t('plans.feat_min')}`
 }
 
 const cancelDate = computed(() => {
@@ -139,31 +120,24 @@ const cancelDate = computed(() => {
 const cards = computed(() => {
   const subscriptionType = userSubscriptionStore.subscriptionType
   // Backend reports the free tier as subscriptionType "free" (or unset), which doesn't
-  // match the "mixpla_free" product identifier — fall back to price-based matching for it.
+  // match the "mixpla_free" product identifier.
   const isOnFreePlan = !subscriptionType || subscriptionType === 'free'
 
   const mapped = (subscriptionProductsStore.products as SubscriptionProductViewEntry[])
     .map((entry) => {
       const name = entry.name || entry.identifier
-      const details = parseDescription(entry.description)
-      const price = details.price ?? 0
       const features: string[] = []
-      if (details.maxStations !== undefined) features.push(`${t('plans.feat_max_stations')}: ${details.maxStations}`)
-      if (details.maxSongs !== undefined) features.push(`${t('plans.feat_max_songs')}: ${details.maxSongs.toLocaleString()}`)
-      if (details.djTypeId) features.push(`${t('plans.feat_dj_types')}: ${details.djTypeId}`)
-      if (details.streamQualityKbps !== undefined) features.push(`${t('plans.feat_stream_quality')}: ${qualityLabel(details.streamQualityKbps)}`)
-      if (details.streamDurationMinutes !== undefined) features.push(`${t('plans.feat_stream_duration')}: ${durationLabel(details.streamDurationMinutes)}`)
-      if (details.otsAllowed) features.push(t('plans.feat_ots'))
-      if (details.customScriptAllowed) features.push(t('plans.feat_custom_script'))
+      if (entry.maxStations !== undefined) features.push(`${t('plans.feat_max_stations')}: ${entry.maxStations}`)
+      if (entry.maxSongs !== undefined) features.push(`${t('plans.feat_max_songs')}: ${entry.maxSongs.toLocaleString()}`)
 
       return {
         id: entry.id,
         identifier: entry.identifier,
         name,
-        price,
-        description: details.name ?? '',
+        price: entry.price,
+        description: descriptionText(entry.description),
         features,
-        subscribed: entry.identifier === subscriptionType || (isOnFreePlan && price === 0),
+        subscribed: entry.identifier === subscriptionType || (isOnFreePlan && entry.identifier === 'mixpla_free'),
       }
     })
 

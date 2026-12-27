@@ -14,15 +14,7 @@ export const useUserSubscriptionStore = defineStore('userSubscription', () => {
   const subscriptionType = computed(() => subscription.value?.subscriptionType)
   const subscriptionStatus = computed(() => subscription.value?.subscriptionStatus)
   const redeemed = computed(() => subscription.value?.redeemed === true)
-  const streamDurationMinutes = computed(() => subscription.value?.streamDurationMinutes)
-  const otsAllowed = computed(() => subscription.value?.otsAllowed ?? false)
-  const maxSongs = computed(() => subscription.value?.maxSongs)
-  const streamQualityKbps = computed(() => subscription.value?.streamQualityKbps)
   const supportLevel = computed(() => subscription.value?.supportLevel ?? 0)
-  const customScriptAllowed = computed(() => subscription.value?.customScriptAllowed ?? false)
-  const codecs = computed(() => subscription.value?.codecs ?? [])
-  const djType = computed(() => subscription.value?.djType ?? [])
-  const maxStations = computed(() => subscription.value?.maxStations)
 
   async function loadCurrentSubscription() {
     if (hasLoaded.value) return
@@ -65,15 +57,7 @@ export const useUserSubscriptionStore = defineStore('userSubscription', () => {
     subscriptionType,
     subscriptionStatus,
     redeemed,
-    streamDurationMinutes,
-    otsAllowed,
-    maxSongs,
-    streamQualityKbps,
     supportLevel,
-    customScriptAllowed,
-    codecs,
-    djType,
-    maxStations,
     loadCurrentSubscription,
     refresh,
     setSubscription,
