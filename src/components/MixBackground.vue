@@ -60,6 +60,7 @@ void main(){
  p.yz=mat2(cos(ax),sin(ax),-sin(ax),cos(ax))*p.yz;
  float w=1./(1.+p.z*.38);float s=min(asp/1.5,1.)*1.0;
  gl_Position=vec4(p.x*w*s/min(asp,1.6)*1.05,p.y*w*s*(asp<1.6?asp/min(asp,1.6):asp/1.6),0.,1.);
+ gl_Position.x+=.52*(1.-smoothstep(.6,1.,asp))*smoothstep(-1.1,-.3,gl_Position.x);
  gl_PointSize=size*mix(.55,1.,smoothstep(.5,1.,asp))*px*w*(1.+.12*beat);
  vc=k;va=mix(.45,1.,smoothstep(.5,1.,asp))*al*(.55+.45*w);
 }`;
@@ -191,5 +192,11 @@ onBeforeUnmount(() => cleanup())
   height: 50%;
   background: linear-gradient(transparent, rgba(170, 170, 170, 0.35) 30%, rgba(170, 170, 170, 0.35) 70%, transparent);
   pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .mix-line {
+    left: 76%;
+  }
 }
 </style>
