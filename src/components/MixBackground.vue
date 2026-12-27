@@ -1,5 +1,6 @@
 <template>
   <canvas v-show="supported" ref="canvas" class="mix-background" aria-hidden="true" />
+  <div v-show="supported" class="mix-line" aria-hidden="true" />
 </template>
 
 <script setup lang="ts">
@@ -179,6 +180,16 @@ onBeforeUnmount(() => cleanup())
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
+}
+
+.mix-line {
+  position: fixed;
+  left: 50%;
+  top: 25%;
+  width: 1px;
+  height: 50%;
+  background: linear-gradient(transparent, rgba(170, 170, 170, 0.35) 30%, rgba(170, 170, 170, 0.35) 70%, transparent);
   pointer-events: none;
 }
 </style>

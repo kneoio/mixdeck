@@ -179,8 +179,21 @@ function goToBrands() {
   text-shadow: 0 0 5px #ffa500, 0 0 15px #ffa500, 0 0 20px #ffa500, 0 0 40px #ffa500, 0 0 60px #ff0000, 0 0 10px #ff8d00, 0 0 98px #ff0000;
   color: #fff6a9;
   text-align: left;
-  animation: blink 12s infinite;
-  -webkit-animation: blink 12s infinite;
+  animation: blink 12s infinite, motto-shake 1.8s ease-in-out infinite;
+}
+
+@keyframes motto-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(1px, -1px); }
+  40% { transform: translate(-1.5px, 0.5px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(-0.5px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-motto {
+    animation: blink 12s infinite;
+  }
 }
 
 .hero-ctas {
@@ -199,18 +212,19 @@ function goToBrands() {
 }
 
 .cta-hint {
-  color: #888;
+  color: #e0e0e0;
   font-size: 0.85rem;
   padding-left: 4px;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 12px #000;
 }
 
 .cta-button {
   --neon: #ff7a18;
   --neon-soft: rgba(255, 122, 24, 0.55);
   --neon-strong: rgba(255, 122, 24, 0.95);
-  border: 1px solid var(--neon) !important;
-  background: rgba(0, 0, 0, 0.55) !important;
-  color: var(--neon) !important;
+  border: 2px solid var(--neon) !important;
+  background: color-mix(in srgb, var(--neon) 30%, #000) !important;
+  color: #fff !important;
   font-weight: 700;
   letter-spacing: 0.08em;
   box-shadow:
