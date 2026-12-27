@@ -1,6 +1,8 @@
 <template>
   <n-config-provider :theme="darkTheme">
     <div class="welcome-page">
+      <MixBackground @unsupported="showCity = true" />
+
       <header class="nav">
         <div class="logo">MIXPLA</div>
       </header>
@@ -26,7 +28,8 @@
             </div>
           </div>
         </div>
-        <img class="hero-city" src="/city.png" alt="" />
+        <img v-if="showCity" class="hero-city" src="/city.png" alt="" />
+        <div v-else class="hero-city hero-space" />
         <div class="hero-motto neon-motto">
           <span>{{ t('welcome.motto_line1') }}</span>
           <span>{{ t('welcome.motto_line2') }}</span>
@@ -43,12 +46,15 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { NButton, NConfigProvider, darkTheme } from 'naive-ui'
+import MixBackground from '../components/MixBackground.vue'
 
 const { t } = useI18n()
 const router = useRouter()
+const showCity = ref(false)
 
 function randomPulseStyle() {
   const duration = 1.6 + Math.random() * 2.4
@@ -99,6 +105,12 @@ function goToBrands() {
   padding: 24px clamp(16px, 4vw, 48px);
 }
 
+.nav,
+.hero,
+.footer {
+  position: relative;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -142,6 +154,11 @@ function goToBrands() {
   width: auto;
   object-fit: contain;
   display: block;
+}
+
+.hero-space {
+  width: 594px;
+  flex-shrink: 1;
 }
 
 .hero-motto {
