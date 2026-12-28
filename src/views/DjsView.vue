@@ -18,7 +18,6 @@ const retry = ref(0)
 const search = ref('')
 const language = ref('')
 const label = ref('')
-const visible = ref(12)
 const languageNames = computed(() => new Intl.DisplayNames([locale.value], { type: 'language' }))
 function languageName(tag: string) {
   try { return languageNames.value.of(tag.replace(/_/g, '-')) || tag } catch { return tag }
@@ -32,7 +31,6 @@ const results = computed(() => {
     && (!label.value || d.labels.includes(label.value))
     && [d.name, d.slugName, d.description, ...d.labels].some(text => text.toLowerCase().includes(term)))
 })
-watch([search, language, label], () => { visible.value = 12 })
 const expanded = ref('')
 const missing = ref(false)
 watch([slug, directory], async ([key, rows]) => {
@@ -41,7 +39,6 @@ watch([slug, directory], async ([key, rows]) => {
   missing.value = !!key && index < 0
   expanded.value = index < 0 ? '' : key
   if (index >= 0) {
-    visible.value = Math.max(visible.value, index + 1)
     await nextTick()
     document.getElementById('dj-' + key)?.scrollIntoView({ block: 'center' })
   }
@@ -144,16 +141,13 @@ async function copyName(dj: PublicDj) {
       </div>
       <template v-else>
         <div class="wall">
-          <article v-for="dj in results.slice(0, visible)" :key="dj.slugName" :id="'dj-' + dj.slugName"
+          <article v-for="dj in results" :key="dj.slugName" :id="'dj-' + dj.slugName"
             ref="cards" :data-slug="dj.slugName" class="card"
             :class="{ expanded: expanded === dj.slugName, lit: active?.slugName === dj.slugName }"
             :style="{ '--accent': accent(dj), '--len': Math.max(6, dj.name.length) }"
             @pointerenter="$event.pointerType === 'mouse' && (hovered = dj.slugName)"
             @pointerleave="hovered = ''">
             <h2><DjName :key="String(expanded === dj.slugName)" :name="dj.name" v-bind="dj.look || {}" :color="accent(dj)" /></h2>
-            <div class="equalizer" aria-hidden="true">
-              <i v-for="n in 16" :key="n" :style="{ animationDuration: `${0.7 + (n * 7 % 11) / 12}s`, animationDelay: `${-(n * 5 % 13) / 7}s` }" />
-            </div>
             <div class="tags">{{ dj.languages.map(languageName).join(' · ') }}</div>
             <p v-if="expanded !== dj.slugName && dj.description" class="excerpt">{{ dj.description }}</p>
             <div :id="'profile-' + dj.slugName" v-show="expanded === dj.slugName" class="details">
@@ -165,7 +159,6 @@ async function copyName(dj: PublicDj) {
             </button>
           </article>
         </div>
-        <button v-if="visible < results.length" class="neon more" @click="visible += 12">{{ t('djs.more') }}</button>
       </template>
     </main>
   </div>
@@ -173,28 +166,27 @@ async function copyName(dj: PublicDj) {
 
 <style scoped>
 :global(html:has(.directory)), :global(body:has(.directory)) { background: #050505; }
-.directory { background: #050505; color: #f5f5f5; min-height: 100dvh; padding: 0 clamp(12px, 4vw, 48px) 64px; overflow-wrap: anywhere; }
+.directory { background: #050505; color: #f5f5f5; min-height: 100dvh; padding: 0 clamp(8px, 3vw, 48px) 24px; overflow-wrap: anywhere; }
 nav, main { position: relative; max-width: 1200px; margin: auto; }
-nav { display: flex; justify-content: center; align-items: center; padding: 24px 0 8px; }
+nav { display: flex; justify-content: center; align-items: center; padding: 12px 0 4px; }
 a { color: inherit; text-decoration: none; }
 .logo { font: 700 clamp(1.1rem, 2vw, 1.6rem) Kaylon, sans-serif; letter-spacing: .24em; color: #c0c0c0; }
 .portal { position: absolute; inset-inline-end: 0; font: 600 14px Goldman, sans-serif; color: #70f4ea; }
-.hero { display: flex; align-items: center; justify-content: center; min-height: min(38vh, 340px); text-align: center; }
+.hero { text-align: center; padding: 6px 0 14px; }
 h1, h2 { font-family: Goldman, sans-serif; line-height: 1.1; margin: 0; }
-h1 { font-size: clamp(40px, 9vw, 112px); color: #fff; transition: text-shadow 1.2s;
-  text-shadow: 0 0 6px var(--glow), 0 0 18px var(--glow), 0 0 42px var(--glow), 0 0 90px var(--glow), 0 2px 3px #000; }
-.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 32px; }
+h1 { font-size: clamp(22px, 3vw, 34px); color: #fff; transition: text-shadow 1.2s;
+  text-shadow: 0 0 4px var(--glow), 0 0 12px var(--glow), 0 0 26px var(--glow), 0 2px 3px #000; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
 input, select, button { font: inherit; color: inherit; min-width: 0; }
-input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 3px; padding: 11px 18px; transition: border-color .6s, box-shadow .6s;
+input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 3px; padding: 6px 12px; transition: border-color .6s, box-shadow .6s;
   box-shadow: 0 0 10px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 0 8px color-mix(in srgb, var(--glow) 25%, transparent); }
 input { flex: 0 1 360px; }
 select { flex: 0 1 200px; }
 :focus-visible { outline: 2px solid var(--accent, var(--glow)); outline-offset: 2px; }
 .neon { cursor: pointer; font-weight: 700; letter-spacing: .08em; }
-.more { display: block; margin: 36px auto 0; padding: 14px 34px; }
 .notice { text-align: center; text-shadow: 0 0 6px #000; }
-.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); grid-auto-flow: dense; gap: 20px; }
-.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 24px 14px 14px; border-radius: 3px; scroll-margin: 16px;
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-flow: dense; gap: 8px; }
+.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 8px 6px; border-radius: 3px; scroll-margin: 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
   background: radial-gradient(120% 80% at 50% 0, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%), #07070ae0;
   box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
@@ -203,31 +195,23 @@ select { flex: 0 1 200px; }
   box-shadow: 0 0 10px var(--accent), 0 0 30px var(--accent), inset 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); }
 .card.lit, .card:focus-within { transform: translateY(-4px); }
 .card.lit::before, .card:focus-within::before, .card.expanded::before { opacity: 1; }
-h2 { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; white-space: nowrap; font-size: clamp(14px, 105cqi / var(--len), 38px); }
-.equalizer { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 30px; width: 100%; margin: 12px 0; }
-.equalizer i { flex: 0 1 6px; height: 100%; background: var(--accent); box-shadow: 0 0 6px var(--accent); transform-origin: bottom; transform: scaleY(.2); animation: bounce 1s ease-in-out infinite alternate; }
-.card:not(.lit, .expanded) .equalizer { opacity: .55; }
-@keyframes bounce { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
-.tags { color: #e0e0e0; font-size: .85rem; }
+h2 { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 30px; white-space: nowrap; font-size: clamp(11px, 95cqi / var(--len), 22px); }
+.tags { color: #e0e0e0; font-size: .68rem; line-height: 1.3; margin-top: 4px; }
 p { color: #cfced8; line-height: 1.6; }
 .excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: auto 0 0; padding: 12px 0; }
-.labels span { padding: 2px 10px; border-radius: 3px; font-size: .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-.copy { cursor: pointer; padding: 7px 16px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: #fff; border: 1px solid var(--accent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, #000); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
-.card.expanded { grid-column: 1 / -1; padding-block: 44px 24px; }
-.expanded h2 { min-height: 110px; font-size: clamp(24px, 105cqi / var(--len), 96px); }
-.expanded .equalizer { height: 64px; max-width: 520px; }
+.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: auto 0 0; padding: 6px 0; }
+.labels span { padding: 0 5px; border-radius: 3px; font-size: .62rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.copy { cursor: pointer; padding: 3px 8px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: #fff; border: 1px solid var(--accent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, #000); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
+.card.expanded { grid-column: 1 / -1; padding-block: 16px; }
+.expanded h2 { min-height: 56px; font-size: clamp(20px, 105cqi / var(--len), 44px); }
 .details { max-width: 60ch; }
 .details p { white-space: pre-line; }
 @media (max-width: 580px) {
-  .hero { min-height: 30vh; }
-  .filters { gap: 10px; }
   input { flex-basis: 100%; }
   select { flex: 1 1 40%; }
-  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .equalizer i { animation: none; transform: scaleY(.5); }
   .card, .card::before, h1 { transition: none; }
 }
 </style>

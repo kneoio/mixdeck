@@ -3,7 +3,7 @@ export default {
     title: 'Meet the DJs', search: 'Search DJs', languages: 'All languages', labels: 'All labels',
     empty: 'No DJs found.', clear: 'Clear filters', retry: 'Try again', loading: 'Loading DJs…',
     failed: 'Couldn’t load the DJ directory.', back: 'All DJs', missing: 'DJ unavailable',
-    copy: 'Copy name', copied: 'Copied', spoken: 'Languages', more: 'Show more', portal: 'Dashboard',
+    copy: 'Copy name', copied: 'Copied', spoken: 'Languages', portal: 'Dashboard',
   },
   app: {
     update_available: 'Update available',

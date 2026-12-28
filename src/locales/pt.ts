@@ -3,7 +3,7 @@ export default {
     title: 'Conheça os DJs', search: 'Procurar DJs', languages: 'Todos os idiomas', labels: 'Todas as etiquetas',
     empty: 'Nenhum DJ encontrado.', clear: 'Limpar filtros', retry: 'Tentar novamente', loading: 'A carregar DJs…',
     failed: 'Não foi possível carregar os DJs.', back: 'Todos os DJs', missing: 'DJ indisponível',
-    copy: 'Copiar nome', copied: 'Copiado', spoken: 'Idiomas', more: 'Mostrar mais', portal: 'Painel',
+    copy: 'Copiar nome', copied: 'Copiado', spoken: 'Idiomas', portal: 'Painel',
   },
   nav: {
     platform: 'Plataforma',
