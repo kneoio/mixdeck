@@ -1,6 +1,24 @@
 import { appConfig } from '@/config/appConfig'
 
+export interface DjAnimation {
+  from?: { x?: number; y?: number; scale?: number; rotate?: number; opacity?: number; blur?: number }
+  order?: string
+  stagger?: number
+  duration?: number
+  ease?: string
+  loop?: string
+  pen?: boolean
+}
+
+export interface DjLook {
+  font?: string | null
+  color?: string | null
+  speed?: number
+  animation?: DjAnimation
+}
+
 export interface PublicDj {
+  look?: DjLook | null
   slugName: string
   name: string
   description: string
@@ -11,14 +29,7 @@ export interface PublicDj {
 const endpoint = appConfig.datanestServer + '/public/djs'
 
 // Anonymous requests must never start the dashboard login flow.
-export async function fetchDjs(slug: string, signal: AbortSignal): Promise<PublicDj[]> {
-  if (slug) {
-    if (!/^[\p{L}\p{N}_-]+$/u.test(slug)) return []
-    const res = await fetch(endpoint + '/' + encodeURIComponent(slug), { signal, credentials: 'omit' })
-    if (res.status === 404) return []
-    if (!res.ok) throw new Error('DJ unavailable')
-    return [await res.json()]
-  }
+export async function fetchDjs(signal: AbortSignal): Promise<PublicDj[]> {
   const all: PublicDj[] = []
   for (let page = 1; ; page++) {
     const res = await fetch(endpoint + '?size=100&page=' + page, { signal, credentials: 'omit' })

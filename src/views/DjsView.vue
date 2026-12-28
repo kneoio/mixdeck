@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import DjName from '@/components/dj/DjName.vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { fetchDjs, type PublicDj } from '@/services/djsApi'
@@ -31,13 +32,26 @@ const results = computed(() => {
     && [d.name, d.slugName, d.description, ...d.labels].some(text => text.toLowerCase().includes(term)))
 })
 watch([search, language, label], () => { visible.value = 12 })
-watch([slug, retry], async ([key], _, cleanup) => {
+const expanded = ref('')
+const missing = ref(false)
+watch([slug, directory], async ([key, rows]) => {
+  if (loading.value || failed.value) return
+  const index = rows.findIndex(dj => dj.slugName === key)
+  missing.value = !!key && index < 0
+  expanded.value = index < 0 ? '' : key
+  if (index >= 0) {
+    visible.value = Math.max(visible.value, index + 1)
+    await nextTick()
+    document.getElementById('dj-' + key)?.scrollIntoView({ block: 'center' })
+  }
+})
+watch(retry, async (_, __, cleanup) => {
   const controller = new AbortController()
   cleanup(() => controller.abort())
   loading.value = true
   failed.value = false
   try {
-    const rows = await fetchDjs(key, controller.signal)
+    const rows = await fetchDjs(controller.signal)
     if (!controller.signal.aborted) directory.value = rows
   } catch {
     if (!controller.signal.aborted) failed.value = true
@@ -58,53 +72,54 @@ function accent(name: string) {
   <div class="directory">
     <nav>
       <RouterLink class="logo" to="/">MIXPLA</RouterLink>
-      <RouterLink v-if="slug" to="/djs">← {{ t('djs.back') }}</RouterLink>
-      <RouterLink v-else-if="auth.isAuthenticated" to="/mixdeck">{{ t('djs.portal') }} ↗</RouterLink>
+      <RouterLink v-if="auth.isAuthenticated" to="/mixdeck">{{ t('djs.portal') }} ↗</RouterLink>
     </nav>
     <main>
-      <template v-if="!slug">
-        <h1>{{ t('djs.title') }}</h1>
-        <div class="filters">
-          <input v-model="search" type="search" :placeholder="t('djs.search')" :aria-label="t('djs.search')" />
-          <select v-model="language" :aria-label="t('djs.languages')">
-            <option value="">{{ t('djs.languages') }}</option>
-            <option v-for="tag in languages" :key="tag" :value="tag">{{ languageName(tag) }}</option>
-          </select>
-          <select v-if="labels.length" v-model="label" :aria-label="t('djs.labels')">
-            <option value="">{{ t('djs.labels') }}</option>
-            <option v-for="tag in labels" :key="tag">{{ tag }}</option>
-          </select>
-        </div>
-      </template>
+      <h1>{{ t('djs.title') }}</h1>
+      <div class="filters">
+        <input v-model="search" type="search" :placeholder="t('djs.search')" :aria-label="t('djs.search')" />
+        <select v-model="language" :aria-label="t('djs.languages')">
+          <option value="">{{ t('djs.languages') }}</option>
+          <option v-for="tag in languages" :key="tag" :value="tag">{{ languageName(tag) }}</option>
+        </select>
+        <select v-if="labels.length" v-model="label" :aria-label="t('djs.labels')">
+          <option value="">{{ t('djs.labels') }}</option>
+          <option v-for="tag in labels" :key="tag">{{ tag }}</option>
+        </select>
+      </div>
+      <p v-if="missing" role="status">{{ t('djs.missing') }}</p>
       <p v-if="loading" role="status">{{ t('djs.loading') }}</p>
       <div v-else-if="failed" role="alert">
         <p>{{ t('djs.failed') }}</p>
         <button @click="retry++">{{ t('djs.retry') }}</button>
       </div>
-      <section v-else-if="slug" class="profile">
-        <template v-if="directory[0]">
-          <h1 :style="{color: accent(slug)}">{{ directory[0].name }}</h1>
-          <div class="tags">{{ directory[0].languages.map(languageName).join(' · ') }}</div>
-          <p>{{ directory[0].description }}</p>
-          <div class="tags">{{ directory[0].labels.join(' · ') }}</div>
-        </template>
-        <h1 v-else>{{ t('djs.missing') }}</h1>
-      </section>
       <div v-else-if="!results.length" role="status">
         <p>{{ t('djs.empty') }}</p>
         <button v-if="directory.length" @click="search = language = label = ''">{{ t('djs.clear') }}</button>
       </div>
       <template v-else>
         <div class="gallery">
-          <RouterLink v-for="dj in results.slice(0, visible)" :key="dj.slugName"
-            :to="{ name: 'djs', params: { slugName: dj.slugName } }"
-            :style="{ '--accent': accent(dj.slugName) }" class="card">
-            <div class="sleeve"><span aria-hidden="true" class="vinyl"></span><h2>{{ dj.name }}</h2></div>
+          <article v-for="dj in results.slice(0, visible)" :key="dj.slugName" :id="'dj-' + dj.slugName"
+            class="card" :class="{ expanded: expanded === dj.slugName }"
+            :style="{ '--accent': accent(dj.slugName) }">
+            <div class="sleeve">
+              <span aria-hidden="true" class="vinyl"></span>
+              <h2><DjName :key="String(expanded === dj.slugName)" :name="dj.name" v-bind="dj.look || {}" :color="dj.look?.color || accent(dj.slugName)" /></h2>
+            </div>
             <div class="tags">{{ dj.languages.map(languageName).join(' · ') }}</div>
-            <p>{{ dj.description }}</p>
+            <p v-if="expanded !== dj.slugName" class="excerpt">{{ dj.description }}</p>
+            <div :id="'profile-' + dj.slugName" v-show="expanded === dj.slugName" class="details">
+              <p v-if="dj.description">{{ dj.description }}</p>
+              <span v-if="dj.languages.length">{{ t('djs.spoken') }} · {{ dj.languages.join(', ') }}</span>
+            </div>
             <div class="labels"><span v-for="tag in dj.labels" :key="tag">{{ tag }}</span></div>
-            <strong>{{ t('djs.profile') }} ↗</strong>
-          </RouterLink>
+            <button type="button" class="toggle" :aria-expanded="expanded === dj.slugName"
+              :aria-controls="'profile-' + dj.slugName"
+              @click="expanded = expanded === dj.slugName ? '' : dj.slugName">
+              {{ expanded === dj.slugName ? t('djs.close') : t('djs.profile') }}
+              <span aria-hidden="true">{{ expanded === dj.slugName ? '−' : '+' }}</span>
+            </button>
+          </article>
         </div>
         <button v-if="visible < results.length" @click="visible += 12">{{ t('djs.more') }}</button>
       </template>
@@ -127,16 +142,18 @@ select { flex: 1 1 140px; }
 button { cursor: pointer; margin: 24px auto; display: block; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 22px; }
 .card { display: flex; flex-direction: column; padding: 20px; background: #16161f; border: 1px solid #ffffff1a; border-radius: 16px; overflow: hidden; }
-.card:hover, .card:focus-visible { border-color: var(--accent); }
+.card.expanded, .card:focus-within { border-color: var(--accent); }
 .sleeve { position: relative; display: flex; align-items: end; overflow: hidden; background: var(--accent); margin: -20px -20px 20px; min-height: 150px; }
 .vinyl { position: absolute; width: 220px; aspect-ratio: 1; border-radius: 50%; inset-inline-end: -50px; top: -64px; background: radial-gradient(circle, #12121a 2%, var(--accent) 2% 19%, transparent 20%), repeating-radial-gradient(#13121b 0 3px,#282637 4px 5px); }
-h2 { position: relative; font-size: 30px; background: var(--accent); color: #0c0c12; margin: 0 0 12px; padding: 6px 20px; }
-.tags, strong { color: var(--accent, #76eddf); font-weight: 600; }
+h2 { position: relative; font-size: 28px; background: #101010; margin: 0 0 12px; padding: 12px 20px; max-width: 100%; }
+.tags, .toggle { color: var(--accent, #76eddf); font-weight: 600; }
 p { color: #c2c1cf; line-height: 1.6; font-size: 16px; }
-.card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .labels { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 16px; }
 .labels span { padding: 3px 9px; border-radius: 6px; background: #282833; }
-.profile { max-width: 740px; }
-.profile p { white-space: pre-line; font-size: 19px; }
+.toggle { background: none; border: 0; border-top: 1px solid #ffffff24; border-radius: 0; display: flex; justify-content: space-between; margin: 0; padding: 14px 0 0; }
+.details { margin-bottom: 16px; }
+.details p { white-space: pre-line; }
+.details span { display: block; color: #cccbd9; }
 @media (max-width: 580px) { input { flex-basis: 100%; } .filters { gap: 8px; } }
 </style>

@@ -1,4 +1,10 @@
 export default {
+  djs: {
+    title: 'Conheça os DJs', search: 'Procurar DJs', languages: 'Todos os idiomas', labels: 'Todas as etiquetas',
+    empty: 'Nenhum DJ encontrado.', clear: 'Limpar filtros', retry: 'Tentar novamente', loading: 'A carregar DJs…',
+    failed: 'Não foi possível carregar os DJs.', back: 'Todos os DJs', missing: 'DJ indisponível',
+    profile: 'Ver perfil', close: 'Fechar perfil', spoken: 'Idiomas', more: 'Mostrar mais', portal: 'Painel',
+  },
   nav: {
     platform: 'Plataforma',
     broadcasters: 'Emissores',
