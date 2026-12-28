@@ -32,6 +32,12 @@ const router = createRouter({
       meta: { requiresAuth: false }
     },
     {
+      path: '/djs/:slugName?',
+      name: 'djs',
+      component: () => import('../views/DjsView.vue'),
+      meta: { requiresAuth: false }
+    },
+    {
       path: '/demo',
       name: 'demo',
       component: () => import('../views/DemoView.vue'),

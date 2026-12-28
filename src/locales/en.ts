@@ -1,4 +1,10 @@
 export default {
+  djs: {
+    title: 'Meet the DJs', search: 'Search DJs', languages: 'All languages', labels: 'All labels',
+    empty: 'No DJs found.', clear: 'Clear filters', retry: 'Try again', loading: 'Loading DJs…',
+    failed: 'Couldn’t load the DJ directory.', back: 'All DJs', missing: 'DJ unavailable',
+    profile: 'View profile', more: 'Show more', portal: 'Dashboard',
+  },
   app: {
     update_available: 'Update available',
     latest_version: 'Latest version',

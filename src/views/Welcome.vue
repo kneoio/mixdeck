@@ -5,6 +5,7 @@
 
       <header class="nav">
         <div class="logo">MIXPLA</div>
+        <router-link class="dj-link" to="/djs">DJs ↗</router-link>
       </header>
 
       <section class="hero" id="platform">
@@ -118,6 +119,16 @@ function goToBrands() {
   gap: 24px;
   padding-bottom: 16px;
 }
+
+.dj-link {
+  position: absolute;
+  inset-inline-end: 0;
+  color: #70f4ea;
+  font: 600 15px 'Goldman', sans-serif;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.dj-link:hover { text-decoration: underline; }
 
 .logo {
   font-family: 'Kaylon', 'Inter', sans-serif;
