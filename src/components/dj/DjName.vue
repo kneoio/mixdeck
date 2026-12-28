@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
 
 <template>
   <span ref="root" class="name" :class="{ shine: loop === 'shine', wave: loop === 'wave' }"
-    :style="{ fontFamily: font || (animation ? 'Doto' : 'Goldman'), color: ink }">
+    :style="{ fontFamily: `'${font || (animation ? 'Doto' : 'Goldman')}', Conthrax, sans-serif`, color: ink }">
     <span v-if="!animation" dir="auto">{{ name }}</span>
     <template v-else>
       <span class="sr-only">{{ name }}</span>

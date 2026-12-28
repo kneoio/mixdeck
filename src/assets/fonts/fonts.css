@@ -36,6 +36,8 @@
 @font-face {
   font-family: 'Airborne';
   src: url('./AIRBORNE GP.ttf') format('truetype');
+  /* Its Cyrillic letters are blank, so those fall back to the next font. */
+  unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF;
   font-display: swap;
 }
 

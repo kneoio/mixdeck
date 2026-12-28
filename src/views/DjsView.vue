@@ -167,9 +167,9 @@ async function copyName(dj: PublicDj) {
 <style scoped>
 :global(html:has(.directory)), :global(body:has(.directory)) { background: #050505; }
 .directory { background: #050505; color: #f5f5f5; min-height: 100dvh; overflow-wrap: anywhere; }
-main { position: relative; }
+main { position: relative; max-width: 1088px; margin: 0 auto; }
 a { color: inherit; text-decoration: none; }
-.portal { position: absolute; inset-inline-end: 0; font: 600 14px Goldman, sans-serif; color: #70f4ea; }
+.portal { position: absolute; inset-inline-end: max(0px, calc(50% - 544px)); font: 600 14px Goldman, sans-serif; color: #70f4ea; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 24px 0 14px; }
 h1, h2 { font-family: Goldman, sans-serif; line-height: 1.1; margin: 0; }
 h1 { font-size: clamp(22px, 3vw, 34px); color: #fff; transition: text-shadow 1.2s;
@@ -178,7 +178,7 @@ h1 { font-size: clamp(22px, 3vw, 34px); color: #fff; transition: text-shadow 1.2
 input, select, button { font: inherit; color: inherit; min-width: 0; }
 input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 3px; padding: 6px 12px; transition: border-color .6s, box-shadow .6s;
   box-shadow: 0 0 10px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 0 8px color-mix(in srgb, var(--glow) 25%, transparent); }
-input { flex: 0 1 360px; }
+input { flex: 1 1 200px; }
 select { flex: 0 1 200px; }
 :focus-visible { outline: 2px solid var(--accent, var(--glow)); outline-offset: 2px; }
 .neon { cursor: pointer; font-weight: 700; letter-spacing: .08em; }
