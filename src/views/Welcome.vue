@@ -1,11 +1,9 @@
 <template>
   <n-config-provider :theme="darkTheme">
-    <div class="welcome-page">
+    <div class="welcome-page mix-page">
       <MixBackground @unsupported="showCity = true" />
 
-      <header class="nav">
-        <div class="logo">MIXPLA</div>
-      </header>
+      <MixHeader />
 
       <section class="hero" id="platform">
         <div class="hero-text">
@@ -55,6 +53,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { NButton, NConfigProvider, darkTheme } from 'naive-ui'
 import MixBackground from '../components/MixBackground.vue'
+import MixHeader from '../components/MixHeader.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -84,14 +83,6 @@ function goToBrands() {
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import url("https://fonts.googleapis.com/css?family=Sacramento&display=swap");
 
-@font-face {
-  font-family: 'Kaylon';
-  src: url('/src/assets/fonts/kaylonbold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :global(html),
 :global(body),
 :global(#app) {
@@ -106,29 +97,11 @@ function goToBrands() {
   background: #050505;
   color: #f5f5f5;
   font-family: 'Inter', sans-serif;
-  padding: 24px clamp(16px, 4vw, 48px);
 }
 
-.nav,
 .hero,
 .footer {
   position: relative;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding-bottom: 16px;
-}
-
-.logo {
-  font-family: 'Kaylon', 'Inter', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  font-size: clamp(1.1rem, 2vw, 1.6rem);
-  color: #c0c0c0;
 }
 
 .hero {
@@ -366,10 +339,6 @@ function goToBrands() {
 }
 
 @media (max-width: 480px) {
-  .nav {
-    flex-direction: column;
-  }
-
   .hero {
     flex-direction: column;
     align-items: flex-start;

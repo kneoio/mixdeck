@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DjName from '@/components/dj/DjName.vue'
+import MixHeader from '@/components/MixHeader.vue'
 import DjsBackground from '@/components/dj/DjsBackground.vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -108,12 +109,11 @@ async function copyName(dj: PublicDj) {
 </script>
 
 <template>
-  <div class="directory" :style="{ '--glow': glow }">
+  <div class="directory mix-page" :style="{ '--glow': glow }">
     <DjsBackground :colors="colors" :focus="focus" />
-    <nav>
-      <RouterLink class="logo" to="/">MIXPLA</RouterLink>
+    <MixHeader to="/">
       <RouterLink v-if="auth.isAuthenticated" class="portal" to="/mixdeck">{{ t('djs.portal') }} ↗</RouterLink>
-    </nav>
+    </MixHeader>
     <main>
       <header class="bar">
         <h1>{{ t('djs.title') }}</h1>
@@ -166,13 +166,11 @@ async function copyName(dj: PublicDj) {
 
 <style scoped>
 :global(html:has(.directory)), :global(body:has(.directory)) { background: #050505; }
-.directory { background: #050505; color: #f5f5f5; min-height: 100dvh; padding: 0 clamp(8px, 3vw, 48px) 24px; overflow-wrap: anywhere; }
-nav, main { position: relative; max-width: 1200px; margin: auto; }
-nav { display: flex; justify-content: center; align-items: center; padding: 24px 0 28px; }
+.directory { background: #050505; color: #f5f5f5; min-height: 100dvh; overflow-wrap: anywhere; }
+main { position: relative; }
 a { color: inherit; text-decoration: none; }
-.logo { font: 700 clamp(1.1rem, 2vw, 1.6rem) Kaylon, sans-serif; letter-spacing: .24em; color: #c0c0c0; }
 .portal { position: absolute; inset-inline-end: 0; font: 600 14px Goldman, sans-serif; color: #70f4ea; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 6px 0 14px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 24px 0 14px; }
 h1, h2 { font-family: Goldman, sans-serif; line-height: 1.1; margin: 0; }
 h1 { font-size: clamp(22px, 3vw, 34px); color: #fff; transition: text-shadow 1.2s;
   text-shadow: 0 0 4px var(--glow), 0 0 12px var(--glow), 0 0 26px var(--glow), 0 2px 3px #000; }
