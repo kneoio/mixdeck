@@ -168,7 +168,7 @@ async function copyName(dj: PublicDj) {
 :global(html:has(.directory)), :global(body:has(.directory)) { background: #050505; }
 .directory { background: #050505; color: #f5f5f5; min-height: 100dvh; padding: 0 clamp(8px, 3vw, 48px) 24px; overflow-wrap: anywhere; }
 nav, main { position: relative; max-width: 1200px; margin: auto; }
-nav { display: flex; justify-content: flex-start; align-items: center; padding: 12px 0 4px; }
+nav { display: flex; justify-content: center; align-items: center; padding: 24px 0 28px; }
 a { color: inherit; text-decoration: none; }
 .logo { font: 700 clamp(1.1rem, 2vw, 1.6rem) Kaylon, sans-serif; letter-spacing: .24em; color: #c0c0c0; }
 .portal { position: absolute; inset-inline-end: 0; font: 600 14px Goldman, sans-serif; color: #70f4ea; }
