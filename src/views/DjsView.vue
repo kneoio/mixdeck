@@ -115,20 +115,20 @@ async function copyName(dj: PublicDj) {
       <RouterLink v-if="auth.isAuthenticated" class="portal" to="/mixdeck">{{ t('djs.portal') }} ↗</RouterLink>
     </nav>
     <main>
-      <header class="hero">
+      <header class="bar">
         <h1>{{ t('djs.title') }}</h1>
+        <div class="filters">
+          <input v-model="search" type="search" :placeholder="t('djs.search')" :aria-label="t('djs.search')" />
+          <select v-model="language" :aria-label="t('djs.languages')">
+            <option value="">{{ t('djs.languages') }}</option>
+            <option v-for="tag in languages" :key="tag" :value="tag">{{ languageName(tag) }}</option>
+          </select>
+          <select v-if="labels.length" v-model="label" :aria-label="t('djs.labels')">
+            <option value="">{{ t('djs.labels') }}</option>
+            <option v-for="tag in labels" :key="tag">{{ tag }}</option>
+          </select>
+        </div>
       </header>
-      <div class="filters">
-        <input v-model="search" type="search" :placeholder="t('djs.search')" :aria-label="t('djs.search')" />
-        <select v-model="language" :aria-label="t('djs.languages')">
-          <option value="">{{ t('djs.languages') }}</option>
-          <option v-for="tag in languages" :key="tag" :value="tag">{{ languageName(tag) }}</option>
-        </select>
-        <select v-if="labels.length" v-model="label" :aria-label="t('djs.labels')">
-          <option value="">{{ t('djs.labels') }}</option>
-          <option v-for="tag in labels" :key="tag">{{ tag }}</option>
-        </select>
-      </div>
       <p v-if="missing" class="notice" role="status">{{ t('djs.missing') }}</p>
       <p v-if="loading" class="notice" role="status">{{ t('djs.loading') }}</p>
       <div v-else-if="failed" class="notice" role="alert">
@@ -168,15 +168,15 @@ async function copyName(dj: PublicDj) {
 :global(html:has(.directory)), :global(body:has(.directory)) { background: #050505; }
 .directory { background: #050505; color: #f5f5f5; min-height: 100dvh; padding: 0 clamp(8px, 3vw, 48px) 24px; overflow-wrap: anywhere; }
 nav, main { position: relative; max-width: 1200px; margin: auto; }
-nav { display: flex; justify-content: center; align-items: center; padding: 12px 0 4px; }
+nav { display: flex; justify-content: flex-start; align-items: center; padding: 12px 0 4px; }
 a { color: inherit; text-decoration: none; }
 .logo { font: 700 clamp(1.1rem, 2vw, 1.6rem) Kaylon, sans-serif; letter-spacing: .24em; color: #c0c0c0; }
 .portal { position: absolute; inset-inline-end: 0; font: 600 14px Goldman, sans-serif; color: #70f4ea; }
-.hero { text-align: center; padding: 6px 0 14px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 6px 0 14px; }
 h1, h2 { font-family: Goldman, sans-serif; line-height: 1.1; margin: 0; }
 h1 { font-size: clamp(22px, 3vw, 34px); color: #fff; transition: text-shadow 1.2s;
   text-shadow: 0 0 4px var(--glow), 0 0 12px var(--glow), 0 0 26px var(--glow), 0 2px 3px #000; }
-.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.filters { flex: 1 1 460px; display: flex; flex-wrap: wrap; gap: 8px; }
 input, select, button { font: inherit; color: inherit; min-width: 0; }
 input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 3px; padding: 6px 12px; transition: border-color .6s, box-shadow .6s;
   box-shadow: 0 0 10px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 0 8px color-mix(in srgb, var(--glow) 25%, transparent); }
@@ -184,9 +184,9 @@ input { flex: 0 1 360px; }
 select { flex: 0 1 200px; }
 :focus-visible { outline: 2px solid var(--accent, var(--glow)); outline-offset: 2px; }
 .neon { cursor: pointer; font-weight: 700; letter-spacing: .08em; }
-.notice { text-align: center; text-shadow: 0 0 6px #000; }
+.notice { text-shadow: 0 0 6px #000; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-flow: dense; gap: 8px; }
-.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 8px 6px; border-radius: 3px; scroll-margin: 16px;
+.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-width: 0; padding: 8px 6px; border-radius: 3px; scroll-margin: 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
   background: radial-gradient(120% 80% at 50% 0, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%), #07070ae0;
   box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
@@ -195,11 +195,11 @@ select { flex: 0 1 200px; }
   box-shadow: 0 0 10px var(--accent), 0 0 30px var(--accent), inset 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); }
 .card.lit, .card:focus-within { transform: translateY(-4px); }
 .card.lit::before, .card:focus-within::before, .card.expanded::before { opacity: 1; }
-h2 { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 30px; white-space: nowrap; font-size: clamp(11px, 95cqi / var(--len), 22px); }
+h2 { display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 30px; white-space: nowrap; font-size: clamp(11px, 95cqi / var(--len), 22px); }
 .tags { color: #e0e0e0; font-size: .68rem; line-height: 1.3; margin-top: 4px; }
 p { color: #cfced8; line-height: 1.6; }
 .excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: auto 0 0; padding: 6px 0; }
+.labels { display: flex; flex-wrap: wrap; gap: 4px; margin: auto 0 0; padding: 6px 0; }
 .labels span { padding: 0 5px; border-radius: 3px; font-size: .62rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .copy { cursor: pointer; padding: 3px 8px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: #fff; border: 1px solid var(--accent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, #000); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
 .card.expanded { grid-column: 1 / -1; padding-block: 16px; }
@@ -207,6 +207,7 @@ p { color: #cfced8; line-height: 1.6; }
 .details { max-width: 60ch; }
 .details p { white-space: pre-line; }
 @media (max-width: 580px) {
+  .filters { flex-basis: 100%; }
   input { flex-basis: 100%; }
   select { flex: 1 1 40%; }
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
