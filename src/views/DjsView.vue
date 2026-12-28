@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DjName from '@/components/dj/DjName.vue'
+import DjsBackground from '@/components/dj/DjsBackground.vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { fetchDjs, type PublicDj } from '@/services/djsApi'
@@ -60,22 +61,62 @@ watch(retry, async (_, __, cleanup) => {
   }
 }, { immediate: true })
 
-// Decorative record sleeves, with a stable accent for each DJ.
-function accent(name: string) {
-  const palette = ['#76eddf', '#ff96cd', '#ffa477', '#b9a2ff', '#d2f977']
-  const hash = [...name].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0)
-  return palette[hash % palette.length]
+function accent(dj?: PublicDj) {
+  const color = dj?.look?.color || ''
+  return /^#[0-9a-f]{6}$/i.test(color) ? color : '#76eddf'
+}
+const colors = computed(() => directory.value.map(accent))
+
+// The page takes the color of the DJ in hand: hovered, opened, or mid-screen on a touch device.
+const hovered = ref('')
+const centered = ref('')
+const turn = ref(0)
+const active = computed(() => directory.value.find(d => d.slugName === (hovered.value || expanded.value || centered.value)))
+const focus = computed(() => active.value ? accent(active.value) : '')
+const glow = computed(() => focus.value || colors.value[turn.value % (colors.value.length || 1)] || '#76eddf')
+
+const cards = ref<HTMLElement[]>([])
+let observer: IntersectionObserver | undefined
+let timer = 0
+watch(cards, (list) => {
+  observer?.disconnect()
+  list.forEach(el => observer?.observe(el))
+}, { deep: true, flush: 'post' })
+onMounted(() => {
+  timer = window.setInterval(() => turn.value++, 2600)
+  if (!window.matchMedia('(hover: none)').matches) return
+  observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const key = (entry.target as HTMLElement).dataset.slug || ''
+      if (entry.isIntersecting) centered.value = key
+      else if (centered.value === key) centered.value = ''
+    }
+  }, { rootMargin: '-40% 0px -56% 0px' })
+  cards.value.forEach(el => observer!.observe(el))
+})
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  observer?.disconnect()
+})
+
+async function toggle(key: string) {
+  expanded.value = expanded.value === key ? '' : key
+  await nextTick()
+  if (expanded.value) document.getElementById('dj-' + key)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
 }
 </script>
 
 <template>
-  <div class="directory">
+  <div class="directory" :style="{ '--glow': glow }">
+    <DjsBackground :colors="colors" :focus="focus" />
     <nav>
       <RouterLink class="logo" to="/">MIXPLA</RouterLink>
-      <RouterLink v-if="auth.isAuthenticated" to="/mixdeck">{{ t('djs.portal') }} ↗</RouterLink>
+      <RouterLink v-if="auth.isAuthenticated" class="portal" to="/mixdeck">{{ t('djs.portal') }} ↗</RouterLink>
     </nav>
     <main>
-      <h1>{{ t('djs.title') }}</h1>
+      <header class="hero">
+        <h1>{{ t('djs.title') }}</h1>
+      </header>
       <div class="filters">
         <input v-model="search" type="search" :placeholder="t('djs.search')" :aria-label="t('djs.search')" />
         <select v-model="language" :aria-label="t('djs.languages')">
@@ -87,73 +128,105 @@ function accent(name: string) {
           <option v-for="tag in labels" :key="tag">{{ tag }}</option>
         </select>
       </div>
-      <p v-if="missing" role="status">{{ t('djs.missing') }}</p>
-      <p v-if="loading" role="status">{{ t('djs.loading') }}</p>
-      <div v-else-if="failed" role="alert">
+      <p v-if="missing" class="notice" role="status">{{ t('djs.missing') }}</p>
+      <p v-if="loading" class="notice" role="status">{{ t('djs.loading') }}</p>
+      <div v-else-if="failed" class="notice" role="alert">
         <p>{{ t('djs.failed') }}</p>
-        <button @click="retry++">{{ t('djs.retry') }}</button>
+        <button class="neon" @click="retry++">{{ t('djs.retry') }}</button>
       </div>
-      <div v-else-if="!results.length" role="status">
+      <div v-else-if="!results.length" class="notice" role="status">
         <p>{{ t('djs.empty') }}</p>
-        <button v-if="directory.length" @click="search = language = label = ''">{{ t('djs.clear') }}</button>
+        <button v-if="directory.length" class="neon" @click="search = language = label = ''">{{ t('djs.clear') }}</button>
       </div>
       <template v-else>
-        <div class="gallery">
+        <div class="wall">
           <article v-for="dj in results.slice(0, visible)" :key="dj.slugName" :id="'dj-' + dj.slugName"
-            class="card" :class="{ expanded: expanded === dj.slugName }"
-            :style="{ '--accent': accent(dj.slugName) }">
-            <div class="sleeve">
-              <span aria-hidden="true" class="vinyl"></span>
-              <h2><DjName :key="String(expanded === dj.slugName)" :name="dj.name" v-bind="dj.look || {}" :color="dj.look?.color || accent(dj.slugName)" /></h2>
+            ref="cards" :data-slug="dj.slugName" class="card"
+            :class="{ expanded: expanded === dj.slugName, lit: active?.slugName === dj.slugName }"
+            :style="{ '--accent': accent(dj), '--len': Math.max(6, dj.name.length) }"
+            @pointerenter="$event.pointerType === 'mouse' && (hovered = dj.slugName)"
+            @pointerleave="hovered = ''">
+            <h2><DjName :key="String(expanded === dj.slugName)" :name="dj.name" v-bind="dj.look || {}" :color="accent(dj)" /></h2>
+            <div class="equalizer" aria-hidden="true">
+              <i v-for="n in 16" :key="n" :style="{ animationDuration: `${0.7 + (n * 7 % 11) / 12}s`, animationDelay: `${-(n * 5 % 13) / 7}s` }" />
             </div>
             <div class="tags">{{ dj.languages.map(languageName).join(' · ') }}</div>
-            <p v-if="expanded !== dj.slugName" class="excerpt">{{ dj.description }}</p>
+            <p v-if="expanded !== dj.slugName && dj.description" class="excerpt">{{ dj.description }}</p>
             <div :id="'profile-' + dj.slugName" v-show="expanded === dj.slugName" class="details">
               <p v-if="dj.description">{{ dj.description }}</p>
-              <span v-if="dj.languages.length">{{ t('djs.spoken') }} · {{ dj.languages.join(', ') }}</span>
             </div>
             <div class="labels"><span v-for="tag in dj.labels" :key="tag">{{ tag }}</span></div>
             <button type="button" class="toggle" :aria-expanded="expanded === dj.slugName"
-              :aria-controls="'profile-' + dj.slugName"
-              @click="expanded = expanded === dj.slugName ? '' : dj.slugName">
+              :aria-controls="'profile-' + dj.slugName" @click="toggle(dj.slugName)">
               {{ expanded === dj.slugName ? t('djs.close') : t('djs.profile') }}
               <span aria-hidden="true">{{ expanded === dj.slugName ? '−' : '+' }}</span>
             </button>
           </article>
         </div>
-        <button v-if="visible < results.length" @click="visible += 12">{{ t('djs.more') }}</button>
+        <button v-if="visible < results.length" class="neon more" @click="visible += 12">{{ t('djs.more') }}</button>
       </template>
     </main>
   </div>
 </template>
 
 <style scoped>
-.directory { background: #0c0c12; color: #faf9ff; min-height: 100dvh; padding: 0 6vw 64px; overflow-wrap: anywhere; }
-nav, main { max-width: 1152px; margin: auto; }
-nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; border-bottom: 1px solid #ffffff24; }
+:global(html:has(.directory)), :global(body:has(.directory)) { background: #050505; }
+.directory { background: #050505; color: #f5f5f5; min-height: 100dvh; padding: 0 clamp(12px, 4vw, 48px) 64px; overflow-wrap: anywhere; }
+nav, main { position: relative; max-width: 1200px; margin: auto; }
+nav { display: flex; justify-content: center; align-items: center; padding: 24px 0 8px; }
 a { color: inherit; text-decoration: none; }
-.logo { font: bold 20px Kaylon, sans-serif; letter-spacing: .24em; }
-h1, h2 { font-family: Goldman, sans-serif; line-height: 1.1; }
-h1 { margin: 52px 0 28px; font-size: clamp(36px, 6vw, 72px); }
-.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-input, select, button { background: #191921; color: inherit; border: 1px solid #ffffff35; border-radius: 9px; padding: 12px 16px; font: inherit; min-width: 0; }
-input { flex: 3 1 270px; }
-select { flex: 1 1 140px; }
-button { cursor: pointer; margin: 24px auto; display: block; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 22px; }
-.card { display: flex; flex-direction: column; padding: 20px; background: #16161f; border: 1px solid #ffffff1a; border-radius: 16px; overflow: hidden; }
-.card.expanded, .card:focus-within { border-color: var(--accent); }
-.sleeve { position: relative; display: flex; align-items: end; overflow: hidden; background: var(--accent); margin: -20px -20px 20px; min-height: 150px; }
-.vinyl { position: absolute; width: 220px; aspect-ratio: 1; border-radius: 50%; inset-inline-end: -50px; top: -64px; background: radial-gradient(circle, #12121a 2%, var(--accent) 2% 19%, transparent 20%), repeating-radial-gradient(#13121b 0 3px,#282637 4px 5px); }
-h2 { position: relative; font-size: 28px; background: #101010; margin: 0 0 12px; padding: 12px 20px; max-width: 100%; }
-.tags, .toggle { color: var(--accent, #76eddf); font-weight: 600; }
-p { color: #c2c1cf; line-height: 1.6; font-size: 16px; }
+.logo { font: 700 clamp(1.1rem, 2vw, 1.6rem) Kaylon, sans-serif; letter-spacing: .24em; color: #c0c0c0; }
+.portal { position: absolute; inset-inline-end: 0; font: 600 14px Goldman, sans-serif; color: #70f4ea; }
+.hero { display: flex; align-items: center; justify-content: center; min-height: min(38vh, 340px); text-align: center; }
+h1, h2 { font-family: Goldman, sans-serif; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(40px, 9vw, 112px); color: #fff; transition: text-shadow 1.2s;
+  text-shadow: 0 0 6px var(--glow), 0 0 18px var(--glow), 0 0 42px var(--glow), 0 0 90px var(--glow), 0 2px 3px #000; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 32px; }
+input, select, button { font: inherit; color: inherit; min-width: 0; }
+input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 999px; padding: 11px 18px; transition: border-color .6s, box-shadow .6s;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 0 8px color-mix(in srgb, var(--glow) 25%, transparent); }
+input { flex: 0 1 360px; }
+select { flex: 0 1 200px; }
+:focus-visible { outline: 2px solid var(--accent, var(--glow)); outline-offset: 2px; }
+.neon { cursor: pointer; font-weight: 700; letter-spacing: .08em; }
+.more { display: block; margin: 36px auto 0; padding: 14px 34px; }
+.notice { text-align: center; text-shadow: 0 0 6px #000; }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); grid-auto-flow: dense; gap: 20px; }
+.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 24px 14px 14px; border-radius: 18px; scroll-margin: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
+  background: radial-gradient(120% 80% at 50% 0, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%), #07070ae0;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: transform .25s ease; }
+.card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--accent); opacity: 0; pointer-events: none; transition: opacity .25s;
+  box-shadow: 0 0 10px var(--accent), 0 0 30px var(--accent), inset 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent); }
+.card.lit, .card:focus-within { transform: translateY(-4px); }
+.card.lit::before, .card:focus-within::before, .card.expanded::before { opacity: 1; }
+h2 { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; white-space: nowrap; font-size: clamp(14px, 105cqi / var(--len), 38px); }
+.equalizer { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 30px; width: 100%; margin: 12px 0; }
+.equalizer i { flex: 0 1 6px; height: 100%; border-radius: 3px; background: var(--accent); box-shadow: 0 0 6px var(--accent); transform-origin: bottom; transform: scaleY(.2); animation: bounce 1s ease-in-out infinite alternate; }
+.card:not(.lit, .expanded) .equalizer { opacity: .55; }
+@keyframes bounce { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
+.tags { color: #e0e0e0; font-size: .85rem; }
+p { color: #cfced8; line-height: 1.6; }
 .excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.labels { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 16px; }
-.labels span { padding: 3px 9px; border-radius: 6px; background: #282833; }
-.toggle { background: none; border: 0; border-top: 1px solid #ffffff24; border-radius: 0; display: flex; justify-content: space-between; margin: 0; padding: 14px 0 0; }
-.details { margin-bottom: 16px; }
+.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: auto 0 0; padding: 12px 0; }
+.labels span { padding: 2px 10px; border-radius: 999px; font-size: .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.toggle { cursor: pointer; background: none; border: 0; padding: 4px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: color-mix(in srgb, var(--accent) 75%, #fff); }
+.card:not(.expanded) .toggle::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.card.expanded { grid-column: 1 / -1; padding-block: 44px 24px; }
+.expanded h2 { min-height: 110px; font-size: clamp(24px, 105cqi / var(--len), 96px); }
+.expanded .equalizer { height: 64px; max-width: 520px; }
+.details { max-width: 60ch; }
 .details p { white-space: pre-line; }
-.details span { display: block; color: #cccbd9; }
-@media (max-width: 580px) { input { flex-basis: 100%; } .filters { gap: 8px; } }
+@media (max-width: 580px) {
+  .hero { min-height: 30vh; }
+  .filters { gap: 10px; }
+  input { flex-basis: 100%; }
+  select { flex: 1 1 40%; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .equalizer i { animation: none; transform: scaleY(.5); }
+  .card, .card::before, h1 { transition: none; }
+}
 </style>
