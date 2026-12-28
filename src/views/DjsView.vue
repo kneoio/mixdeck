@@ -183,7 +183,7 @@ h1 { font-size: clamp(40px, 9vw, 112px); color: #fff; transition: text-shadow 1.
   text-shadow: 0 0 6px var(--glow), 0 0 18px var(--glow), 0 0 42px var(--glow), 0 0 90px var(--glow), 0 2px 3px #000; }
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 32px; }
 input, select, button { font: inherit; color: inherit; min-width: 0; }
-input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 999px; padding: 11px 18px; transition: border-color .6s, box-shadow .6s;
+input, select, .neon { background: #050505d9; border: 1px solid color-mix(in srgb, var(--glow) 70%, #000); border-radius: 3px; padding: 11px 18px; transition: border-color .6s, box-shadow .6s;
   box-shadow: 0 0 10px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 0 8px color-mix(in srgb, var(--glow) 25%, transparent); }
 input { flex: 0 1 360px; }
 select { flex: 0 1 200px; }
@@ -192,7 +192,7 @@ select { flex: 0 1 200px; }
 .more { display: block; margin: 36px auto 0; padding: 14px 34px; }
 .notice { text-align: center; text-shadow: 0 0 6px #000; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); grid-auto-flow: dense; gap: 20px; }
-.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 24px 14px 14px; border-radius: 18px; scroll-margin: 16px;
+.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 24px 14px 14px; border-radius: 3px; scroll-margin: 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, #000);
   background: radial-gradient(120% 80% at 50% 0, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%), #07070ae0;
   box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
@@ -203,16 +203,16 @@ select { flex: 0 1 200px; }
 .card.lit::before, .card:focus-within::before, .card.expanded::before { opacity: 1; }
 h2 { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; white-space: nowrap; font-size: clamp(14px, 105cqi / var(--len), 38px); }
 .equalizer { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 30px; width: 100%; margin: 12px 0; }
-.equalizer i { flex: 0 1 6px; height: 100%; border-radius: 3px; background: var(--accent); box-shadow: 0 0 6px var(--accent); transform-origin: bottom; transform: scaleY(.2); animation: bounce 1s ease-in-out infinite alternate; }
+.equalizer i { flex: 0 1 6px; height: 100%; background: var(--accent); box-shadow: 0 0 6px var(--accent); transform-origin: bottom; transform: scaleY(.2); animation: bounce 1s ease-in-out infinite alternate; }
 .card:not(.lit, .expanded) .equalizer { opacity: .55; }
 @keyframes bounce { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
 .tags { color: #e0e0e0; font-size: .85rem; }
 p { color: #cfced8; line-height: 1.6; }
 .excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: auto 0 0; padding: 12px 0; }
-.labels span { padding: 2px 10px; border-radius: 999px; font-size: .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.labels span { padding: 2px 10px; border-radius: 3px; font-size: .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .toggle { cursor: pointer; background: none; border: 0; padding: 4px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: color-mix(in srgb, var(--accent) 75%, #fff); }
-.card:not(.expanded) .toggle::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+.card:not(.expanded) .toggle::after { content: ''; position: absolute; inset: 0; border-radius: 3px; }
 .card.expanded { grid-column: 1 / -1; padding-block: 44px 24px; }
 .expanded h2 { min-height: 110px; font-size: clamp(24px, 105cqi / var(--len), 96px); }
 .expanded .equalizer { height: 64px; max-width: 520px; }
