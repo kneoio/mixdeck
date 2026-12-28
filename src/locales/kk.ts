@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: 'Таратушы болу',
     cta_portal: 'Mixdeck-ке кіру',
     cta_submit: 'Submit a Track',
+    cta_djs: 'Диджейлер',
+    cta_djs_hint: 'Эфирдегі дауыстармен танысыңыз',
     cta_help: 'Көмек',
     cta_help_hint: 'Mixpla деген не және қалай жұмыс істейтінін біліңіз',
     footer_status: '● Эфирде — 24/7 жұмыс істейді',

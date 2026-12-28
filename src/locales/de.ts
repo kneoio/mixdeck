@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: 'Sender werden',
     cta_portal: 'Mixdeck öffnen',
     cta_submit: 'Submit a Track',
+    cta_djs: 'DJs',
+    cta_djs_hint: 'Lerne die Stimmen auf Sendung kennen',
     cta_help: 'Hilfe',
     cta_help_hint: 'Erfahren Sie, was Mixpla ist und wie es funktioniert',
     footer_status: '● Live — Läuft 24/7',

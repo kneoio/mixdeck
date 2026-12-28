@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: 'प्रसारक बनें',
     cta_portal: 'Mixdeck एक्सेस करें',
     cta_submit: 'Submit a Track',
+    cta_djs: 'डीजे',
+    cta_djs_hint: 'ऑन एयर आवाज़ों से मिलें',
     cta_help: 'सहायता',
     cta_help_hint: 'जानें Mixpla क्या है और कैसे काम करता है',
     footer_status: '● लाइव — 24/7 चल रहा है',

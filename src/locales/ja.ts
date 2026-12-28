@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: 'ブロードキャスターになる',
     cta_portal: 'Mixdeckにアクセス',
     cta_submit: 'Submit a Track',
+    cta_djs: 'DJ',
+    cta_djs_hint: 'オンエア中の声を知る',
     cta_help: 'ヘルプ',
     cta_help_hint: 'Mixplaとは何か、使い方を学ぶ',
     footer_status: '● ライブ — 24時間365日稼働',

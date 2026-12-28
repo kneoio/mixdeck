@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: 'Convertirse en emisor',
     cta_portal: 'Acceder a Mixdeck',
     cta_submit: 'Submit a Track',
+    cta_djs: 'DJs',
+    cta_djs_hint: 'Conoce las voces en el aire',
     cta_help: 'Ayuda',
     cta_help_hint: 'Aprende qué es Mixpla y cómo funciona',
     footer_status: '● En vivo — 24/7',

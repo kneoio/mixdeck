@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: '방송인 되기',
     cta_portal: 'Mixdeck 접속',
     cta_submit: 'Submit a Track',
+    cta_djs: 'DJ',
+    cta_djs_hint: '방송 속 목소리를 만나 보세요',
     cta_help: '도움말',
     cta_help_hint: 'Mixpla가 무엇인지, 어떻게 쓰는지 알아보기',
     footer_status: '● 라이브 — 24/7 운영 중',

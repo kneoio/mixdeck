@@ -27,6 +27,8 @@ export default {
     cta_portal_hint: 'Manage your stream',
     cta_submit: 'Submit a Track',
     cta_submit_hint: 'So others can hear your piece',
+    cta_djs: 'DJs',
+    cta_djs_hint: 'Meet the voices on air',
     cta_help: 'Get help',
     cta_help_hint: 'Learn what Mixpla is and how it works',
     footer_status: '● Live — Running 24/7',

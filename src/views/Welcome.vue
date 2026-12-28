@@ -5,7 +5,6 @@
 
       <header class="nav">
         <div class="logo">MIXPLA</div>
-        <router-link class="dj-link" to="/djs">DJs ↗</router-link>
       </header>
 
       <section class="hero" id="platform">
@@ -22,6 +21,10 @@
             <div class="cta-item">
               <n-button size="large" class="cta-button neon-magenta" :style="neonPulseStyles[2]" @click="router.push('/submission')">{{ t('welcome.cta_submit') }}</n-button>
               <span class="cta-hint">{{ t('welcome.cta_submit_hint') }}</span>
+            </div>
+            <div class="cta-item">
+              <n-button size="large" class="cta-button neon-lime" :style="neonPulseStyles[3]" @click="router.push('/djs')">{{ t('welcome.cta_djs') }}</n-button>
+              <span class="cta-hint">{{ t('welcome.cta_djs_hint') }}</span>
             </div>
             <div class="cta-item">
               <n-button size="large" class="cta-button neon-violet" :style="neonPulseStyles[4]" @click="router.push('/help')">{{ t('welcome.cta_help') }}</n-button>
@@ -119,16 +122,6 @@ function goToBrands() {
   gap: 24px;
   padding-bottom: 16px;
 }
-
-.dj-link {
-  position: absolute;
-  inset-inline-end: 0;
-  color: #70f4ea;
-  font: 600 15px 'Goldman', sans-serif;
-  text-decoration: none;
-  padding: 10px 0;
-}
-.dj-link:hover { text-decoration: underline; }
 
 .logo {
   font-family: 'Kaylon', 'Inter', sans-serif;

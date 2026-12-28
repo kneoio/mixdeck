@@ -14,6 +14,8 @@ export default {
     cta_broadcaster: 'Стати вещателем',
     cta_portal: 'Увійти в Mixdeck',
     cta_submit: 'Submit a Track',
+    cta_djs: 'Діджеї',
+    cta_djs_hint: 'Познайомтеся з голосами ефіру',
     cta_help: 'Довідка',
     cta_help_hint: 'Дізнайтеся, що таке Mixpla і як це працює',
     footer_status: '● В ефірі — працює 24/7',
