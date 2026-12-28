@@ -96,13 +96,17 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   clearInterval(timer)
+  clearTimeout(copiedTimer)
   observer?.disconnect()
 })
 
-async function toggle(key: string) {
-  expanded.value = expanded.value === key ? '' : key
-  await nextTick()
-  if (expanded.value) document.getElementById('dj-' + key)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+const copied = ref('')
+let copiedTimer = 0
+async function copyName(dj: PublicDj) {
+  await navigator.clipboard.writeText(dj.name)
+  copied.value = dj.slugName + dj.name
+  clearTimeout(copiedTimer)
+  copiedTimer = window.setTimeout(() => (copied.value = ''), 1600)
 }
 </script>
 
@@ -156,10 +160,8 @@ async function toggle(key: string) {
               <p v-if="dj.description">{{ dj.description }}</p>
             </div>
             <div class="labels"><span v-for="tag in dj.labels" :key="tag">{{ tag }}</span></div>
-            <button type="button" class="toggle" :aria-expanded="expanded === dj.slugName"
-              :aria-controls="'profile-' + dj.slugName" @click="toggle(dj.slugName)">
-              {{ expanded === dj.slugName ? t('djs.close') : t('djs.profile') }}
-              <span aria-hidden="true">{{ expanded === dj.slugName ? '−' : '+' }}</span>
+            <button type="button" class="copy" @click="copyName(dj)">
+              <span aria-live="polite">{{ copied === dj.slugName + dj.name ? t('djs.copied') : t('djs.copy') }}</span>
             </button>
           </article>
         </div>
@@ -211,8 +213,7 @@ p { color: #cfced8; line-height: 1.6; }
 .excerpt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: auto 0 0; padding: 12px 0; }
 .labels span { padding: 2px 10px; border-radius: 3px; font-size: .75rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-.toggle { cursor: pointer; background: none; border: 0; padding: 4px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: color-mix(in srgb, var(--accent) 75%, #fff); }
-.card:not(.expanded) .toggle::after { content: ''; position: absolute; inset: 0; border-radius: 3px; }
+.copy { cursor: pointer; padding: 7px 16px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: #fff; border: 1px solid var(--accent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, #000); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
 .card.expanded { grid-column: 1 / -1; padding-block: 44px 24px; }
 .expanded h2 { min-height: 110px; font-size: clamp(24px, 105cqi / var(--len), 96px); }
 .expanded .equalizer { height: 64px; max-width: 520px; }
