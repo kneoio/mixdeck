@@ -1,5 +1,5 @@
 import authService from './auth'
-import { ApiValidationError, ApiNotEnoughSongsError, ApiPaymentActionRequiredError, ApiEntitlementLimitError, entitlementLimitFromBody, type ValidationError } from '@/utils/errorHandler'
+import { ApiValidationError, ApiNotEnoughSongsError, ApiEntitlementLimitError, entitlementLimitFromBody, type ValidationError } from '@/utils/errorHandler'
 import { parseActions, type EntitlementAction } from '@/utils/entitlements'
 import { LOCALE_KEY } from '@/i18n'
 
@@ -68,10 +68,6 @@ export class ApiClient {
           throw new ApiNotEnoughSongsError((data as any).current, (data as any).required)
         }
 
-        if (response.status === 402 && (data as any).requiresAction) {
-          throw new ApiPaymentActionRequiredError((data as any).clientSecret)
-        }
-
         const entitlement = entitlementLimitFromBody(data)
         if (entitlement) throw entitlement
 
@@ -81,7 +77,7 @@ export class ApiClient {
           errorMessage = (data as any).message
         }
       } catch (error) {
-        if (error instanceof ApiValidationError || error instanceof ApiNotEnoughSongsError || error instanceof ApiPaymentActionRequiredError || error instanceof ApiEntitlementLimitError) {
+        if (error instanceof ApiValidationError || error instanceof ApiNotEnoughSongsError || error instanceof ApiEntitlementLimitError) {
           throw error
         }
       }

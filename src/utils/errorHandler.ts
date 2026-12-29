@@ -17,13 +17,6 @@ export class ApiNotEnoughSongsError extends Error {
   }
 }
 
-export class ApiPaymentActionRequiredError extends Error {
-  constructor(public readonly clientSecret: string) {
-    super('payment_action_required')
-    this.name = 'ApiPaymentActionRequiredError'
-  }
-}
-
 const ENTITLEMENT_LIMIT_CODES = ['STATION_LIMIT_REACHED', 'SONG_LIMIT_REACHED'] as const
 
 export class ApiEntitlementLimitError extends Error {

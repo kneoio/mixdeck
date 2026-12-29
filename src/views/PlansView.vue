@@ -26,8 +26,17 @@
               €{{ card.price }} <span style="font-size: 14px; font-weight: 400; opacity: 0.5;">/ mo</span>
             </div>
             <div style="font-size: 13px; opacity: 0.55;">{{ card.description }}</div>
+            <NAlert v-if="card.subscribed && overdue" type="error" :show-icon="false" style="margin-top: 12px; font-size: 13px;">
+              {{ t('plans.payment_overdue') }}
+              <div style="margin-top: 8px;">
+                <GsapButton type="primary" size="small" :disabled="openingBilling" @click="openBilling(true)"><span>{{ t('plans.pay_now') }}</span></GsapButton>
+              </div>
+            </NAlert>
             <NAlert v-if="card.subscribed && cancelDate" type="warning" :show-icon="false" style="margin-top: 12px; font-size: 13px;">
               {{ t('plans.cancel_scheduled', { date: cancelDate }) }}
+              <div style="margin-top: 8px;">
+                <GsapButton type="primary" size="small" :disabled="resuming" @click="resume"><span>{{ t('plans.keep_plan') }}</span></GsapButton>
+              </div>
             </NAlert>
           </div>
           <NDivider style="margin: 0 0 16px;" />
@@ -40,6 +49,9 @@
               <span>{{ redeeming ? t('plans.processing') : t('plans.promo_apply') }}</span>
             </GsapButton>
           </div>
+          <GsapButton v-if="card.subscribed && hasStripeCustomer" block :disabled="openingBilling" style="margin-bottom: 8px;" @click="openBilling(false)">
+            <span>{{ t('plans.update_card') }}</span>
+          </GsapButton>
           <GsapButton
             block
             :disabled="card.subscribed || !!cancelDate || subscribing === card.identifier"
@@ -67,8 +79,7 @@ import ActionBar from '@/components/ActionBar.vue'
 import { useSubscriptionProductsStore } from '@/stores/subscriptionProducts'
 import { useUserSubscriptionStore } from '@/stores/userSubscription'
 import nivaroApiService from '@/services/nivaroApi'
-import { confirmSubscriptionPayment } from '@/services/stripe'
-import { ApiPaymentActionRequiredError, getErrorMessage } from '@/utils/errorHandler'
+import { getErrorMessage } from '@/utils/errorHandler'
 
 interface SubscriptionProductViewEntry {
   id: string
@@ -93,6 +104,8 @@ const userSubscriptionStore = useUserSubscriptionStore()
 const subscribing = ref<string | null>(null)
 const justUpgradedId = ref<string | null>(null)
 const redeeming = ref(false)
+const resuming = ref(false)
+const openingBilling = ref(false)
 const PRO_IDENTIFIER = 'mixpla_pro'
 const PLUS_IDENTIFIER = 'mixpla_plus'
 const promoCodes = reactive<Record<string, string>>({
@@ -116,6 +129,10 @@ const cancelDate = computed(() => {
   if (!cancelAt) return null
   return new Date(cancelAt).toLocaleDateString(locale.value, { year: 'numeric', month: 'long', day: 'numeric' })
 })
+
+const overdue = computed(() => userSubscriptionStore.subscriptionStatus === 'past_due')
+// Promo and hand-granted plans have no Stripe customer, so they have no card to manage.
+const hasStripeCustomer = computed(() => !!userSubscriptionStore.subscription?.stripeCustomerId?.startsWith('cus_'))
 
 const cards = computed(() => {
   const subscriptionType = userSubscriptionStore.subscriptionType
@@ -176,8 +193,9 @@ async function subscribe(planIdentifier: string, price: number) {
       userSubscriptionStore.setSubscription(subscription)
     } else {
       const result = await nivaroApiService.changePlan(planIdentifier)
-      if (result.checkoutUrl) {
-        window.location.href = result.checkoutUrl
+      const redirectUrl = result.checkoutUrl ?? result.paymentUrl
+      if (redirectUrl) {
+        window.location.href = redirectUrl
         return
       }
       await userSubscriptionStore.refresh()
@@ -185,20 +203,33 @@ async function subscribe(planIdentifier: string, price: number) {
     await subscriptionProductsStore.loadProducts()
     message.success(cancelDate.value ? t('plans.cancel_success', { date: cancelDate.value }) : t('plans.subscribe_success'))
   } catch (error) {
-    if (error instanceof ApiPaymentActionRequiredError) {
-      try {
-        await confirmSubscriptionPayment(error.clientSecret)
-        await userSubscriptionStore.refresh()
-        await subscriptionProductsStore.loadProducts()
-        message.success(t('plans.subscribe_success'))
-      } catch (confirmError) {
-        message.error(getErrorMessage(confirmError))
-      }
-    } else {
-      message.error(getErrorMessage(error))
-    }
+    message.error(getErrorMessage(error))
   } finally {
     subscribing.value = null
+  }
+}
+
+async function resume() {
+  resuming.value = true
+  try {
+    userSubscriptionStore.setSubscription(await nivaroApiService.resumeSubscription())
+    message.success(t('plans.subscribe_success'))
+  } catch (error) {
+    message.error(getErrorMessage(error))
+  } finally {
+    resuming.value = false
+  }
+}
+
+async function openBilling(payInvoice: boolean) {
+  openingBilling.value = true
+  try {
+    const links = await nivaroApiService.getBillingLinks()
+    window.location.href = (payInvoice && links.invoiceUrl) || links.portalUrl
+  } catch (error) {
+    message.error(getErrorMessage(error))
+  } finally {
+    openingBilling.value = false
   }
 }
 

@@ -5,6 +5,13 @@ import type { SubscriptionProductEntry, UserSubscriptionDTO } from './coreApi'
 export interface ChangePlanResult {
   checkoutUrl?: string
   changed?: boolean
+  /** The charge did not go through: pay on this page and the plan changes. */
+  paymentUrl?: string
+}
+
+export interface BillingLinks {
+  portalUrl: string
+  invoiceUrl?: string
 }
 
 class NivaroApiService extends ApiClient {
@@ -29,8 +36,8 @@ class NivaroApiService extends ApiClient {
     }
   }
 
-  // Free -> Pro returns a checkoutUrl to redirect to; paid -> paid switches directly (may throw
-  // ApiPaymentActionRequiredError if Stripe needs 3-D Secure re-authentication).
+  // Free -> paid returns a checkoutUrl to redirect to; paid -> paid switches directly, or returns a
+  // paymentUrl when the card was declined or needs authentication.
   async changePlan(planIdentifier: string): Promise<ChangePlanResult> {
     return this.request<ChangePlanResult>('/subscriptions/current', {
       method: 'PATCH',
@@ -40,6 +47,14 @@ class NivaroApiService extends ApiClient {
 
   async cancelSubscription(): Promise<UserSubscriptionDTO> {
     return this.request<UserSubscriptionDTO>('/subscriptions/current', { method: 'DELETE' })
+  }
+
+  async resumeSubscription(): Promise<UserSubscriptionDTO> {
+    return this.request<UserSubscriptionDTO>('/subscriptions/current/resume', { method: 'POST' })
+  }
+
+  async getBillingLinks(): Promise<BillingLinks> {
+    return this.request<BillingLinks>('/subscriptions/current/portal', { method: 'POST' })
   }
 
   async redeemPromoCode(code: string): Promise<UserSubscriptionDTO> {
