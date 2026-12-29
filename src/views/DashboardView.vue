@@ -213,6 +213,7 @@ const menuOptions = computed<MenuOption[]>(() => [
       {
         label: t('menu.sound_assets'),
         key: 'sound-library-assets',
+        disabled: userSubscriptionStore.hasLoaded && !userSubscriptionStore.subscriptionType?.toUpperCase().endsWith('PRO'),
       },
     ],
   },
@@ -227,6 +228,7 @@ const menuOptions = computed<MenuOption[]>(() => [
       {
         label: t('menu.my_brands'),
         key: 'brands',
+        disabled: userSubscriptionStore.hasLoaded && !userSubscriptionStore.subscriptionType?.toUpperCase().endsWith('PRO'),
       },
     ],
   },
