@@ -326,7 +326,7 @@ const columns = computed<DataTableColumns<any>>(() => {
     }
   },
   {
-    title: t('fragmentForm.add_info_vibe'), key: 'vibe', width: 170,
+    title: t('fragmentForm.add_info_vibe'), key: 'vibe', width: 300,
     render: (row) => {
       const tags = vibeTagsFromAddInfo(row.addInfo)
       if (!tags.length) return '-'

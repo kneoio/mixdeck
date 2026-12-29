@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import datanestApiService from '@/services/datanestApi'
 
 /** null = no AI check data available */
@@ -44,6 +44,9 @@ export function formatKeyFromAddInfo(addInfo: Record<string, unknown> | null | u
 }
 
 const MOOD_THRESHOLD = 0.5
+
+/** The player bar closes by itself after this long without playback. */
+const IDLE_CLOSE_MS = 15 * 60 * 1000
 
 function formatMoodsFromAddInfo(addInfo: Record<string, unknown>): string {
   const moods = addInfo.moods
@@ -289,6 +292,12 @@ export const useAudioPlayerStore = defineStore('audioPlayer', () => {
     currentTime.value = 0
     duration.value = 0
   }
+
+  let idleCloseTimer: ReturnType<typeof setTimeout> | undefined
+  watch([isPlaying, trackId], ([playing, id]) => {
+    clearTimeout(idleCloseTimer)
+    if (!playing && id) idleCloseTimer = setTimeout(stop, IDLE_CLOSE_MS)
+  })
 
   function isTrackPlaying(id: string) {
     return isPlaying.value && trackId.value === id
