@@ -5,6 +5,7 @@ import MixHeader from '@/components/MixHeader.vue'
 import DjsBackground from '@/components/dj/DjsBackground.vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { CheckmarkOutline, CopyOutline } from '@vicons/ionicons5'
 import { fetchDjs, type PublicDj } from '@/services/djsApi'
 import { useAuthStore } from '@/stores/auth'
 
@@ -154,8 +155,8 @@ async function copyName(dj: PublicDj) {
               <p v-if="dj.description">{{ dj.description }}</p>
             </div>
             <div class="labels"><span v-for="tag in dj.labels" :key="tag">{{ tag }}</span></div>
-            <button type="button" class="copy" @click="copyName(dj)">
-              <span aria-live="polite">{{ copied === dj.slugName + dj.name ? t('djs.copied') : t('djs.copy') }}</span>
+            <button type="button" class="copy" :aria-label="copied === dj.slugName + dj.name ? t('djs.copied') : t('djs.copy')" @click="copyName(dj)">
+              <component :is="copied === dj.slugName + dj.name ? CheckmarkOutline : CopyOutline" aria-hidden="true" />
             </button>
           </article>
         </div>
@@ -200,6 +201,7 @@ p { color: #cfced8; line-height: 1.6; }
 .labels { display: flex; flex-wrap: wrap; gap: 4px; margin: auto 0 0; padding: 6px 0; }
 .labels span { padding: 0 5px; border-radius: 3px; font-size: .62rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .copy { cursor: pointer; padding: 3px 8px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: #fff; border: 1px solid var(--accent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, #000); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
+.copy svg { display: block; width: 14px; height: 14px; }
 .card.expanded { grid-column: 1 / -1; padding-block: 16px; }
 .expanded h2 { min-height: 56px; font-size: clamp(20px, 105cqi / var(--len), 44px); }
 .details { max-width: 60ch; }

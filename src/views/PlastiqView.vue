@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { CheckmarkOutline, CopyOutline } from '@vicons/ionicons5'
 import MixHeader from '@/components/MixHeader.vue'
 import DjsBackground from '@/components/dj/DjsBackground.vue'
 import goldenHour from '@/assets/skins/golden-hour.json'
@@ -34,17 +35,17 @@ function download(skin: (typeof skins)[number]) {
 }
 
 const open = ref(false)
-const copied = ref('')
+const copied = ref(false)
 let copiedTimer = 0
 async function copySkill() {
   try {
     await navigator.clipboard.writeText(skillText)
-    copied.value = t('help.copied')
+    copied.value = true
   } catch {
-    copied.value = t('help.copy_failed')
+    return
   }
   clearTimeout(copiedTimer)
-  copiedTimer = window.setTimeout(() => (copied.value = ''), 1600)
+  copiedTimer = window.setTimeout(() => (copied.value = false), 1600)
 }
 </script>
 
@@ -70,8 +71,8 @@ async function copySkill() {
             {{ open ? '▾' : '▸' }} {{ t('plastiq.build') }}
           </button>
           <pre v-if="open" dir="ltr">{{ skillText }}</pre>
-          <button type="button" class="copy" @click="copySkill">
-            <span aria-live="polite">{{ copied || t('help.copy_code') }}</span>
+          <button type="button" class="copy" :aria-label="copied ? t('help.copied') : t('help.copy_code')" @click="copySkill">
+            <component :is="copied ? CheckmarkOutline : CopyOutline" aria-hidden="true" />
           </button>
         </article>
       </div>
@@ -100,6 +101,8 @@ button { font: inherit; color: inherit; min-width: 0; }
 .skin:hover::before, .skin:focus-within::before { opacity: 1; }
 h2 { display: flex; align-items: center; width: 100%; min-height: 30px; white-space: nowrap; font-size: clamp(11px, 95cqi / var(--len), 22px); }
 .copy { cursor: pointer; padding: 3px 8px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: #fff; border: 1px solid var(--accent); border-radius: 3px; background: color-mix(in srgb, var(--accent) 22%, #000); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent); }
+
+.copy svg { display: block; width: 14px; height: 14px; }
 
 /* A skin's card is painted in the skin's own colors. */
 .skin { background: var(--bg); color: var(--text); }
