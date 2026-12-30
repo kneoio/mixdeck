@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-// The homepage's "Mix" for the directory: one stream of light per DJ, in that DJ's color.
+// The homepage's "Mix" for the directory: one stream of light per DJ, in black and white.
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const props = defineProps<{ colors: string[]; focus?: string }>()
@@ -30,7 +30,7 @@ void main(){
  va=(.22+.35*r2)*smoothstep(1.2,.95,abs(x));
 }`
 const FS = `precision mediump float;varying vec3 vc;varying float va;
-void main(){float d=length(gl_PointCoord-.5)*2.;float g=max(0.,1.-d);gl_FragColor=vec4((vc*g+vec3(pow(g,5.))*.35)*va,1.);}`
+void main(){float d=length(gl_PointCoord-.5)*2.;float g=max(0.,1.-d);gl_FragColor=vec4((vec3(dot(vc,vec3(.299,.587,.114)))*g+vec3(pow(g,5.))*.35)*va,1.);}`
 const rgb = (h: string) => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255)
 
 function start(c: HTMLCanvasElement) {
