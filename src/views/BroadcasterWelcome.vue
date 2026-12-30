@@ -1,6 +1,6 @@
 <template>
   <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; gap: 24px; text-align: center; padding: 32px;">
-    <img src="/logo.svg" alt="Mixdeck" :style="logoStyle" />
+    <img src="/logo.svg" alt="Mixpla" :style="logoStyle" />
     <h2 style="margin: 0;">{{ t('broadcasterWelcome.heading') }}</h2>
     <p style="color: #888; max-width: 480px; margin: 0;">
       {{ t('broadcasterWelcome.body') }}

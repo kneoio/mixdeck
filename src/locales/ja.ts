@@ -12,7 +12,7 @@ export default {
     subline: '眠らないストリーム。パーソナライズ。インタラクティブ。ライブ。',
     cta_mixplay: 'Mixplay ミュージック',
     cta_broadcaster: 'ブロードキャスターになる',
-    cta_portal: 'Mixdeckにアクセス',
+    cta_portal: 'Mixplaにアクセス',
     cta_submit: 'Submit a Track',
     cta_djs: 'DJ',
     cta_djs_hint: 'オンエア中の声を知る',
@@ -29,7 +29,7 @@ export default {
     eyebrow: 'Mixpla ヘルプ',
     title_name: 'Mixplaclone',
     subtitle: 'your assitant in Mixpla',
-    empty_welcome: 'Mixplaについて何でも聞いてください — ストリーム、Mixdeck、投稿など。',
+    empty_welcome: 'Mixplaについて何でも聞いてください — ストリーム、Mixpla、投稿など。',
     placeholder: 'Mixplaへのメッセージ…',
     send: '送信',
     connecting: '接続中…',
@@ -42,7 +42,7 @@ export default {
     back_home: 'ホームに戻る',
     suggestion_1: 'Mixplaとは？',
     suggestion_2: 'トラックの投稿方法は？',
-    suggestion_3: 'Mixdeckへのアクセス方法は？',
+    suggestion_3: 'Mixplaへのアクセス方法は？',
   },
   menu: {
     my_sounds: 'マイサウンド',
@@ -142,7 +142,7 @@ export default {
     enable_tfa: '二段階認証を有効化',
     language: '言語',
     language_subtitle: 'インターフェース言語',
-    about_title: 'Mixdeckについて',
+    about_title: 'Mixplaについて',
     version: 'バージョン',
     plan: 'プラン',
     status: 'ステータス',
@@ -401,14 +401,14 @@ export default {
     shared_by: 'シェア者',
   },
   broadcasterWelcome: {
-    heading: 'Mixdeckへようこそ',
+    heading: 'Mixplaへようこそ',
     body: 'ブロードキャスタープロフィールがまだありません。AIストリームを始めるために最初のブランドを作成してください。',
     cta: '最初のブランドを作成',
   },
   notFound: {
     heading: 'ページが見つかりません',
     body: 'お探しのページは存在しないか、移動された可能性があります。',
-    cta: 'Mixdeckに戻る',
+    cta: 'Mixplaに戻る',
   },
   submission: {
     title: 'トラックを投稿',
@@ -435,7 +435,7 @@ export default {
     start_over: 'やり直す',
   },
   auth: {
-    email_title: 'Mixdeckにサインイン',
+    email_title: 'Mixplaにサインイン',
     email_subtitle: 'メールアドレスを入力すると、ワンタイムコードを送信します。',
     email_placeholder: "you{'@'}example.com",
     code_title: 'メールを確認してください',
@@ -463,10 +463,10 @@ export default {
     title: 'プライバシーポリシー',
     updated: '最終更新: 2026年12月14日',
     intro:
-      '本ポリシーは、Mixpla（「当社」）が Mixpla リスナーアプリ、mixpla.online、Mixdeck、mixpla.io、および関連 Mixpla サービスを利用する際に情報をどのように扱うかを説明します。',
+      '本ポリシーは、Mixpla（「当社」）が Mixpla リスナーアプリ、mixpla.online、Mixpla、mixpla.io、および関連 Mixpla サービスを利用する際に情報をどのように扱うかを説明します。',
     who_title: '私たちについて',
     who_p1:
-      'Mixpla は AI ラジオ／ストリーミングのプラットフォームです。Mixdeck は局・プレイリスト・関連ツールを管理するブロードキャスター向けポータルです。Mixpla アプリではライブストリームの聴取、局チャット、曲の評価、希望すればアーティストとしてログインができます。',
+      'Mixpla は AI ラジオ／ストリーミングのプラットフォームです。Mixpla は局・プレイリスト・関連ツールを管理するブロードキャスター向けポータルです。Mixpla アプリではライブストリームの聴取、局チャット、曲の評価、希望すればアーティストとしてログインができます。',
     who_plastiq:
       '本ポリシーは Plastiq にも適用されます。Plastiq は、ライブ局、お客様の Mixpla の楽曲、端末内の音楽ファイルを、ミックスしたつなぎで再生するプレーヤーです。',
     collect_title: '収集する情報',
@@ -474,7 +474,7 @@ export default {
     collect_anon:
       '匿名リスナー ID。チャットと評価がアカウントなしで動くよう、端末にランダムな ID を保存します。',
     collect_account:
-      'サインインした場合のアカウントデータ（Mixdeck やアーティストログインなど）: 認証に使うメールや電話などの識別子、およびあなたが設定する表示名。',
+      'サインインした場合のアカウントデータ（Mixpla やアーティストログインなど）: 認証に使うメールや電話などの識別子、およびあなたが設定する表示名。',
     collect_chat:
       'チャットとアップロード。局チャットで送るメッセージと、添付するファイル（例: 楽曲投稿用の音声）。',
     collect_voice:
@@ -484,7 +484,7 @@ export default {
     collect_listen:
       '聴取アクティビティ。再生する局、曲の評価、ライブストリーム配信に必要な技術リクエスト。',
     collect_broadcaster:
-      'Mixdeck で作成するブロードキャスターコンテンツ: ブランド、プレイリスト、スクリプト、アセットなど局データ。',
+      'Mixpla で作成するブロードキャスターコンテンツ: ブランド、プレイリスト、スクリプト、アセットなど局データ。',
     collect_device:
       'サービス運用に必要な端末・ネットワークデータ: IP アドレス、アプリバージョン、同様のログ。',
     collect_notify:
@@ -492,13 +492,13 @@ export default {
     collect_no_sell:
       '個人データを販売しません。Mixpla リスナーアプリに第三者の広告 SDK は使いません。精確な位置情報は収集しません。',
     use_title: '利用目的',
-    use_1: 'ライブストリーム、チャット、評価、Mixdeck の運営。',
+    use_1: 'ライブストリーム、チャット、評価、Mixpla の運営。',
     use_2: '選択した端末でのログイン維持。',
     use_3: 'サービスの保護、不正防止、障害対応。',
     use_4: '必要に応じたアカウントまたはサービスに関する連絡。',
     share_title: '共有',
     share_p:
-      'Mixpla をホストするインフラ提供者（サーバー、認証、ストレージ、購読している Mixdeck プランの決済）とデータを共有します。局チャットに送った内容は、その局の運営者と他のリスナーに見える場合があります。法令で求められる場合は情報を開示します。',
+      'Mixpla をホストするインフラ提供者（サーバー、認証、ストレージ、購読している Mixpla プランの決済）とデータを共有します。局チャットに送った内容は、その局の運営者と他のリスナーに見える場合があります。法令で求められる場合は情報を開示します。',
     share_ai:
       '局チャットの運営と音声メッセージのテキスト変換のため、言語・音声 AI サービスの外部提供者を利用します。提供者は、そのために必要なメッセージと録音を受け取ります。',
     retain_title: '保存期間',

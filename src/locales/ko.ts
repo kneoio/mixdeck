@@ -12,7 +12,7 @@ export default {
     subline: '절대 멈추지 않는 스트림. 개인화된. 인터랙티브. 생동감 있는.',
     cta_mixplay: 'Mixplay 음악',
     cta_broadcaster: '방송인 되기',
-    cta_portal: 'Mixdeck 접속',
+    cta_portal: 'Mixpla 접속',
     cta_submit: 'Submit a Track',
     cta_djs: 'DJ',
     cta_djs_hint: '방송 속 목소리를 만나 보세요',
@@ -29,7 +29,7 @@ export default {
     eyebrow: 'Mixpla 도움말',
     title_name: 'Mixplaclone',
     subtitle: 'your assitant in Mixpla',
-    empty_welcome: 'Mixpla에 대해 무엇이든 물어보세요 — 스트림, Mixdeck, 제출 등.',
+    empty_welcome: 'Mixpla에 대해 무엇이든 물어보세요 — 스트림, Mixpla, 제출 등.',
     placeholder: 'Mixpla에게 메시지…',
     send: '보내기',
     connecting: '연결 중…',
@@ -42,7 +42,7 @@ export default {
     back_home: '홈으로',
     suggestion_1: 'Mixpla란?',
     suggestion_2: '트랙은 어떻게 제출하나요?',
-    suggestion_3: 'Mixdeck에는 어떻게 접속하나요?',
+    suggestion_3: 'Mixpla에는 어떻게 접속하나요?',
   },
   menu: {
     my_sounds: '사운드 라이브러리',
@@ -143,7 +143,7 @@ export default {
     enable_tfa: '2단계 인증 활성화',
     language: '언어',
     language_subtitle: '인터페이스 언어',
-    about_title: 'Mixdeck 소개',
+    about_title: 'Mixpla 소개',
     version: '버전',
     plan: '플랜',
     status: '상태',
@@ -451,14 +451,14 @@ export default {
     },
   },
   broadcasterWelcome: {
-    heading: 'Mixdeck에 오신 것을 환영합니다',
+    heading: 'Mixpla에 오신 것을 환영합니다',
     body: '아직 방송인 프로필이 없습니다. 첫 번째 브랜드를 만들어 AI 기반 스트림을 시작하세요.',
     cta: '첫 번째 브랜드 만들기',
   },
   notFound: {
     heading: '페이지를 찾을 수 없습니다',
     body: '찾으시는 페이지가 존재하지 않거나 이동되었을 수 있습니다.',
-    cta: 'Mixdeck으로 돌아가기',
+    cta: 'Mixpla으로 돌아가기',
   },
   submission: {
     title: '트랙 제출',
@@ -485,7 +485,7 @@ export default {
     start_over: '다시 시작',
   },
   auth: {
-    email_title: 'Mixdeck 로그인',
+    email_title: 'Mixpla 로그인',
     email_subtitle: '이메일을 입력하면 일회용 코드를 보내드립니다.',
     email_placeholder: "you{'@'}example.com",
     code_title: '이메일을 확인하세요',
@@ -515,10 +515,10 @@ export default {
     title: '개인정보 처리방침',
     updated: '최종 업데이트: 2026년 12월 14일',
     intro:
-      '이 방침은 Mixpla(「당사」)가 Mixpla 청취 앱, mixpla.online, Mixdeck, mixpla.io 및 관련 Mixpla 서비스를 이용할 때 정보를 어떻게 다루는지 설명합니다.',
+      '이 방침은 Mixpla(「당사」)가 Mixpla 청취 앱, mixpla.online, Mixpla, mixpla.io 및 관련 Mixpla 서비스를 이용할 때 정보를 어떻게 다루는지 설명합니다.',
     who_title: '당사 소개',
     who_p1:
-      'Mixpla는 AI 라디오·스트리밍 플랫폼입니다. Mixdeck은 스테이션, 플레이리스트 및 관련 도구를 관리하는 방송인 포털입니다. Mixpla 앱에서는 라이브 스트림 청취, 스테이션 채팅, 트랙 평가, 원하면 아티스트로 로그인할 수 있습니다.',
+      'Mixpla는 AI 라디오·스트리밍 플랫폼입니다. Mixpla은 스테이션, 플레이리스트 및 관련 도구를 관리하는 방송인 포털입니다. Mixpla 앱에서는 라이브 스트림 청취, 스테이션 채팅, 트랙 평가, 원하면 아티스트로 로그인할 수 있습니다.',
     who_plastiq:
       '이 방침은 Plastiq에도 적용됩니다. Plastiq은 라이브 스테이션, 내 Mixpla 곡, 기기의 음악 파일을 믹스된 전환으로 재생하는 플레이어입니다.',
     collect_title: '수집하는 정보',
@@ -526,7 +526,7 @@ export default {
     collect_anon:
       '익명 청취자 ID. 계정 없이도 채팅과 평가가 동작하도록 기기에 무작위 ID를 저장합니다.',
     collect_account:
-      '로그인하는 경우의 계정 데이터(예: Mixdeck 또는 아티스트 로그인): 인증에 쓰는 이메일·전화 등 식별자와 직접 입력한 표시 이름.',
+      '로그인하는 경우의 계정 데이터(예: Mixpla 또는 아티스트 로그인): 인증에 쓰는 이메일·전화 등 식별자와 직접 입력한 표시 이름.',
     collect_chat:
       '채팅 및 업로드. 스테이션 채팅에 보내는 메시지와 첨부하는 파일(예: 트랙 제출용 오디오).',
     collect_voice:
@@ -536,7 +536,7 @@ export default {
     collect_listen:
       '청취 활동. 재생하는 스테이션, 트랙 평가, 라이브 스트림 전달에 필요한 기술 요청.',
     collect_broadcaster:
-      'Mixdeck에서 만드는 방송인 콘텐츠: 브랜드, 플레이리스트, 스크립트, 에셋 및 유사 스테이션 데이터.',
+      'Mixpla에서 만드는 방송인 콘텐츠: 브랜드, 플레이리스트, 스크립트, 에셋 및 유사 스테이션 데이터.',
     collect_device:
       '서비스 운영에 필요한 기기·네트워크 데이터: IP 주소, 앱 버전 및 유사 로그.',
     collect_notify:
@@ -544,13 +544,13 @@ export default {
     collect_no_sell:
       '개인 데이터를 판매하지 않습니다. Mixpla 청취 앱에 제3자 광고 SDK를 쓰지 않습니다. 정확한 위치를 수집하지 않습니다.',
     use_title: '이용 목적',
-    use_1: '라이브 스트림, 채팅, 평가 및 Mixdeck 운영.',
+    use_1: '라이브 스트림, 채팅, 평가 및 Mixpla 운영.',
     use_2: '선택한 기기에서 로그인 유지.',
     use_3: '서비스 보안, 남용 방지, 문제 수정.',
     use_4: '필요할 때 계정 또는 서비스에 관한 연락.',
     share_title: '공유',
     share_p:
-      'Mixpla를 호스팅하는 인프라 제공자(서버, 인증, 저장소, 구독 시 Mixdeck 요금제 결제)와 데이터를 공유합니다. 스테이션 채팅에 보낸 내용은 해당 스테이션 운영자와 그 채팅의 다른 청취자에게 보일 수 있습니다. 법령이 요구하면 정보를 공개합니다.',
+      'Mixpla를 호스팅하는 인프라 제공자(서버, 인증, 저장소, 구독 시 Mixpla 요금제 결제)와 데이터를 공유합니다. 스테이션 채팅에 보낸 내용은 해당 스테이션 운영자와 그 채팅의 다른 청취자에게 보일 수 있습니다. 법령이 요구하면 정보를 공개합니다.',
     share_ai:
       '스테이션 채팅을 운영하고 음성 메시지를 텍스트로 변환하기 위해 언어·음성 AI 서비스의 외부 제공자를 이용합니다. 제공자는 이에 필요한 메시지와 녹음을 받습니다.',
     retain_title: '보관',

@@ -476,7 +476,7 @@ html.dark .update-pill--glow {
     >
       <NDrawerContent :native-scrollbar="false">
         <template #header>
-          <span style="font-weight: 600;">Mixdeck</span>
+          <span style="font-weight: 600;">Mixpla</span>
         </template>
         <NMenu
           :options="menuOptions"

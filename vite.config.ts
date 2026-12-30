@@ -31,8 +31,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
       manifest: {
-        name: 'Mixdeck',
-        short_name: 'Mixdeck',
+        name: 'Mixpla',
+        short_name: 'Mixpla',
         theme_color: '#7C3AED',
         background_color: '#0a0a0a',
         display: 'standalone',

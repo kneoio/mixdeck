@@ -12,7 +12,7 @@ export default {
     subline: 'Strømmer som aldri sover. Personlige. Interaktive. Levende.',
     cta_mixplay: 'Mixplay Musikk',
     cta_broadcaster: 'Bli kringkaster',
-    cta_portal: 'Gå til Mixdeck',
+    cta_portal: 'Gå til Mixpla',
     cta_submit: 'Submit a Track',
     cta_djs: 'DJ-er',
     cta_djs_hint: 'Møt stemmene på lufta',
@@ -29,7 +29,7 @@ export default {
     eyebrow: 'Mixpla Hjelp',
     title_name: 'Mixplaclone',
     subtitle: 'your assitant in Mixpla',
-    empty_welcome: 'Spør om hva som helst om Mixpla — strømmer, Mixdeck, innsendinger og mer.',
+    empty_welcome: 'Spør om hva som helst om Mixpla — strømmer, Mixpla, innsendinger og mer.',
     placeholder: 'Melding til Mixpla…',
     send: 'Send',
     connecting: 'Kobler til…',
@@ -42,7 +42,7 @@ export default {
     back_home: 'Tilbake til forsiden',
     suggestion_1: 'Hva er Mixpla?',
     suggestion_2: 'Hvordan sender jeg inn et spor?',
-    suggestion_3: 'Hvordan åpner jeg Mixdeck?',
+    suggestion_3: 'Hvordan åpner jeg Mixpla?',
   },
   menu: {
     my_sounds: 'Lydbibliotek',
@@ -143,7 +143,7 @@ export default {
     enable_tfa: 'Aktiver 2FA',
     language: 'Språk',
     language_subtitle: 'Grensesnittspråk',
-    about_title: 'Om Mixdeck',
+    about_title: 'Om Mixpla',
     version: 'Versjon',
     plan: 'Plan',
     status: 'Status',
@@ -451,14 +451,14 @@ export default {
     },
   },
   broadcasterWelcome: {
-    heading: 'Velkommen til Mixdeck',
+    heading: 'Velkommen til Mixpla',
     body: 'Du har ingen kringkasterprofiler ennå. Opprett din første merkevare for å komme i gang med AI-drevne strømmer.',
     cta: 'Opprett din første merkevare',
   },
   notFound: {
     heading: 'Siden ble ikke funnet',
     body: 'Siden du leter etter finnes ikke, eller den kan ha blitt flyttet.',
-    cta: 'Tilbake til Mixdeck',
+    cta: 'Tilbake til Mixpla',
   },
   submission: {
     title: 'Send inn et spor',
@@ -485,7 +485,7 @@ export default {
     start_over: 'Start på nytt',
   },
   auth: {
-    email_title: 'Logg inn på Mixdeck',
+    email_title: 'Logg inn på Mixpla',
     email_subtitle: 'Skriv inn e-posten din — vi sender deg en engangskode.',
     email_placeholder: "you{'@'}example.com",
     code_title: 'Sjekk e-posten din',
@@ -515,10 +515,10 @@ export default {
     title: 'Personvernerklæring',
     updated: 'Sist oppdatert: 14. desember 2026',
     intro:
-      'Denne erklæringen forklarer hvordan Mixpla («vi») behandler informasjon når du bruker Mixpla-lytteappene, mixpla.online, Mixdeck, mixpla.io og relaterte Mixpla-tjenester.',
+      'Denne erklæringen forklarer hvordan Mixpla («vi») behandler informasjon når du bruker Mixpla-lytteappene, mixpla.online, Mixpla, mixpla.io og relaterte Mixpla-tjenester.',
     who_title: 'Hvem vi er',
     who_p1:
-      'Mixpla er en AI-radio- og strømmeplattform. Mixdeck er kringkasterportalen for å administrere stasjoner, spillelister og relaterte verktøy. Mixpla-appen lar deg høre live-strømmer, chatte med en stasjon, vurdere spor og (hvis du vil) logge inn som artist.',
+      'Mixpla er en AI-radio- og strømmeplattform. Mixpla er kringkasterportalen for å administrere stasjoner, spillelister og relaterte verktøy. Mixpla-appen lar deg høre live-strømmer, chatte med en stasjon, vurdere spor og (hvis du vil) logge inn som artist.',
     who_plastiq:
       'Denne erklæringen gjelder også Plastiq, spilleren vår for direktesendte stasjoner, Mixpla-låtene dine og musikkfiler på enheten din, med miksede overganger.',
     collect_title: 'Hva vi samler inn',
@@ -526,7 +526,7 @@ export default {
     collect_anon:
       'Anonym lytter-id. Appen lagrer en tilfeldig id på enheten din slik at chat og vurderinger virker uten konto.',
     collect_account:
-      'Kontodata hvis du logger inn (for eksempel Mixdeck eller artistinnlogging): identifikatorer som e-post eller telefon for autentisering, pluss et visningsnavn du oppgir.',
+      'Kontodata hvis du logger inn (for eksempel Mixpla eller artistinnlogging): identifikatorer som e-post eller telefon for autentisering, pluss et visningsnavn du oppgir.',
     collect_chat:
       'Chat og opplastinger. Meldinger du sender i stasjonschatten, og filer du legger ved (for eksempel lyd for innsending av et spor).',
     collect_voice:
@@ -536,7 +536,7 @@ export default {
     collect_listen:
       'Lytteaktivitet. Stasjon du spiller, sporvurderinger og tekniske forespørsler som trengs for å levere livestrømmen.',
     collect_broadcaster:
-      'Kringkasterinnhold du lager i Mixdeck: merkevarer, spillelister, skript, ressurser og lignende stasjonsdata.',
+      'Kringkasterinnhold du lager i Mixpla: merkevarer, spillelister, skript, ressurser og lignende stasjonsdata.',
     collect_device:
       'Enhets- og nettverksdata som trengs for tjenesten: IP-adresse, appversjon og lignende logger.',
     collect_notify:
@@ -544,13 +544,13 @@ export default {
     collect_no_sell:
       'Vi selger ikke personopplysningene dine. Vi bruker ikke tredjeparts annonse-SDK-er i Mixpla-lytteappen. Vi samler ikke inn nøyaktig posisjon.',
     use_title: 'Hvordan vi bruker det',
-    use_1: 'Drive livestrømmer, chat, vurderinger og Mixdeck.',
+    use_1: 'Drive livestrømmer, chat, vurderinger og Mixpla.',
     use_2: 'Holde deg innlogget på en enhet du velger.',
     use_3: 'Sikre tjenesten, hindre misbruk og rette feil.',
     use_4: 'Kommunisere om kontoen din eller tjenesten når det trengs.',
     share_title: 'Deling',
     share_p:
-      'Vi deler data med infrastrukturleverandører som drifter Mixpla (servere, autentisering, lagring, betalinger for Mixdeck-planer hvis du abonnerer). Chat du sender på en stasjon kan være synlig for den stasjonens operatører og andre lyttere i den chatten. Vi utleverer informasjon hvis loven krever det.',
+      'Vi deler data med infrastrukturleverandører som drifter Mixpla (servere, autentisering, lagring, betalinger for Mixpla-planer hvis du abonnerer). Chat du sender på en stasjon kan være synlig for den stasjonens operatører og andre lyttere i den chatten. Vi utleverer informasjon hvis loven krever det.',
     share_ai:
       'Vi bruker eksterne leverandører av KI-tjenester for språk og tale til å drive stasjonschatten og gjøre talemeldinger om til tekst. De mottar meldingene og opptakene som trengs til dette.',
     retain_title: 'Lagring',

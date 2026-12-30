@@ -23,7 +23,7 @@ export default {
     cta_mixplay: 'Listen to Music',
     cta_mixplay_hint: 'Jump into a live AI stream',
     cta_broadcaster: 'Become a Broadcaster',
-    cta_portal: 'Access Mixdeck',
+    cta_portal: 'Access Mixpla',
     cta_portal_hint: 'Manage your stream',
     cta_submit: 'Submit a Track',
     cta_submit_hint: 'So others can hear your piece',
@@ -42,7 +42,7 @@ export default {
     eyebrow: 'Mixpla Help',
     title_name: 'Mixplaclone',
     subtitle: 'your assitant in Mixpla',
-    empty_welcome: 'Ask anything about Mixpla — streams, Mixdeck, submissions, and more.',
+    empty_welcome: 'Ask anything about Mixpla — streams, Mixpla, submissions, and more.',
     placeholder: 'Message Mixpla…',
     send: 'Send',
     connecting: 'Connecting…',
@@ -55,7 +55,7 @@ export default {
     download_json: 'Download .json',
     suggestion_1: 'What is Mixpla?',
     suggestion_2: 'How do I submit a track?',
-    suggestion_3: 'How do I access Mixdeck?',
+    suggestion_3: 'How do I access Mixpla?',
   },
   menu: {
     my_sounds: 'Sound Library',
@@ -302,7 +302,7 @@ export default {
     enable_tfa: 'Enable 2FA',
     language: 'Language',
     language_subtitle: 'Interface language',
-    about_title: 'About Mixdeck',
+    about_title: 'About Mixpla',
     version: 'Version',
     plan: 'Plan',
     status: 'Status',
@@ -643,14 +643,14 @@ export default {
     },
   },
   broadcasterWelcome: {
-    heading: 'Welcome to Mixdeck',
+    heading: 'Welcome to Mixpla',
     body: "You don't have any broadcaster profiles yet. Create your first brand to get started with AI-powered streams.",
     cta: 'Create Your First Brand',
   },
   notFound: {
     heading: 'Page not found',
     body: "The page you're looking for doesn't exist or may have been moved.",
-    cta: 'Back to Mixdeck',
+    cta: 'Back to Mixpla',
   },
   submission: {
     title: 'Submit a Track',
@@ -704,7 +704,7 @@ export default {
     unavailable_body: 'Track submissions are not available yet. Check back soon.',
   },
   auth: {
-    email_title: 'Sign in to Mixdeck',
+    email_title: 'Sign in to Mixpla',
     email_subtitle: 'Enter your email and we’ll send you a one-time code.',
     email_placeholder: "you{'@'}example.com",
     code_title: 'Check your email',
@@ -749,10 +749,10 @@ export default {
     title: 'Privacy policy',
     updated: 'Last updated: 14 December 2026',
     intro:
-      'This policy explains how Mixpla (“we”, “us”) treats information when you use the Mixpla listener apps, mixpla.online, Mixdeck, mixpla.io, and related Mixpla services.',
+      'This policy explains how Mixpla (“we”, “us”) treats information when you use the Mixpla listener apps, mixpla.online, Mixpla, mixpla.io, and related Mixpla services.',
     who_title: 'Who we are',
     who_p1:
-      'Mixpla is an AI radio and streaming platform. Mixdeck is the broadcaster portal for managing stations, playlists, and related tools. The Mixpla mobile app lets you listen to live streams, chat with a station, rate tracks, and (if you choose) sign in as an artist.',
+      'Mixpla is an AI radio and streaming platform. Mixpla is the broadcaster portal for managing stations, playlists, and related tools. The Mixpla mobile app lets you listen to live streams, chat with a station, rate tracks, and (if you choose) sign in as an artist.',
     who_plastiq:
       'This policy also covers Plastiq, our player for live stations, your Mixpla songs, and music files on your device, with mixed transitions.',
     collect_title: 'What we collect',
@@ -760,7 +760,7 @@ export default {
     collect_anon:
       'Anonymous listener id. The app stores a random id on your device so chat and ratings can work without an account.',
     collect_account:
-      'Account data if you sign in (for example Mixdeck or an artist login): identifiers such as email or phone used to authenticate, plus a display name you provide.',
+      'Account data if you sign in (for example Mixpla or an artist login): identifiers such as email or phone used to authenticate, plus a display name you provide.',
     collect_chat:
       'Chat and uploads. Messages you send in station chat, and files you choose to attach (for example audio for a track submission).',
     collect_voice:
@@ -770,7 +770,7 @@ export default {
     collect_listen:
       'Listening activity. Station you play, track ratings, and technical requests needed to deliver the live stream.',
     collect_broadcaster:
-      'Broadcaster content you create in Mixdeck: brands, playlists, scripts, assets, and similar station data.',
+      'Broadcaster content you create in Mixpla: brands, playlists, scripts, assets, and similar station data.',
     collect_device:
       'Device and network data needed to run the service: IP address, app version, and similar logs.',
     collect_notify:
@@ -778,13 +778,13 @@ export default {
     collect_no_sell:
       'We do not sell your personal data. We do not use third-party advertising SDKs in the Mixpla listener app. We do not collect precise location.',
     use_title: 'How we use it',
-    use_1: 'Operate live streams, chat, ratings, and Mixdeck.',
+    use_1: 'Operate live streams, chat, ratings, and Mixpla.',
     use_2: 'Keep you signed in on a device you choose.',
     use_3: 'Secure the service, prevent abuse, and fix problems.',
     use_4: 'Communicate about your account or the service when needed.',
     share_title: 'Sharing',
     share_p:
-      'We share data with infrastructure providers that host Mixpla (servers, authentication, storage, payments for Mixdeck plans where you subscribe). Chat you send on a station may be visible to that station’s operators and to other listeners in that chat. We disclose information if required by law.',
+      'We share data with infrastructure providers that host Mixpla (servers, authentication, storage, payments for Mixpla plans where you subscribe). Chat you send on a station may be visible to that station’s operators and to other listeners in that chat. We disclose information if required by law.',
     share_ai:
       'We use outside providers of AI language and speech services to run station chat and to turn voice messages into text. They receive the messages and recordings needed for this.',
     retain_title: 'Retention',

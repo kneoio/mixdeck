@@ -12,7 +12,7 @@ export default {
     subline: 'Streams, die niemals schlafen. Personalisiert. Interaktiv. Lebendig.',
     cta_mixplay: 'Mixplay Musik',
     cta_broadcaster: 'Sender werden',
-    cta_portal: 'Mixdeck öffnen',
+    cta_portal: 'Mixpla öffnen',
     cta_submit: 'Submit a Track',
     cta_djs: 'DJs',
     cta_djs_hint: 'Lerne die Stimmen auf Sendung kennen',
@@ -29,7 +29,7 @@ export default {
     eyebrow: 'Mixpla Hilfe',
     title_name: 'Mixplaclone',
     subtitle: 'your assitant in Mixpla',
-    empty_welcome: 'Frag alles über Mixpla — Streams, Mixdeck, Einreichungen und mehr.',
+    empty_welcome: 'Frag alles über Mixpla — Streams, Mixpla, Einreichungen und mehr.',
     placeholder: 'Nachricht an Mixpla…',
     send: 'Senden',
     connecting: 'Verbinden…',
@@ -42,7 +42,7 @@ export default {
     back_home: 'Zurück zur Startseite',
     suggestion_1: 'Was ist Mixpla?',
     suggestion_2: 'Wie reiche ich einen Track ein?',
-    suggestion_3: 'Wie greife ich auf Mixdeck zu?',
+    suggestion_3: 'Wie greife ich auf Mixpla zu?',
   },
   menu: {
     my_sounds: 'Meine Sounds',
@@ -143,7 +143,7 @@ export default {
     enable_tfa: '2FA aktivieren',
     language: 'Sprache',
     language_subtitle: 'Oberflächensprache',
-    about_title: 'Über Mixdeck',
+    about_title: 'Über Mixpla',
     version: 'Version',
     plan: 'Plan',
     status: 'Status',
@@ -450,14 +450,14 @@ export default {
     },
   },
   broadcasterWelcome: {
-    heading: 'Willkommen bei Mixdeck',
+    heading: 'Willkommen bei Mixpla',
     body: 'Du hast noch keine Sender-Profile. Erstelle deine erste Marke, um mit KI-gesteuerten Streams zu beginnen.',
     cta: 'Erste Marke erstellen',
   },
   notFound: {
     heading: 'Seite nicht gefunden',
     body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.',
-    cta: 'Zurück zu Mixdeck',
+    cta: 'Zurück zu Mixpla',
   },
   submission: {
     title: 'Track einreichen',
@@ -484,7 +484,7 @@ export default {
     start_over: 'Von vorne beginnen',
   },
   auth: {
-    email_title: 'Bei Mixdeck anmelden',
+    email_title: 'Bei Mixpla anmelden',
     email_subtitle: 'Gib deine E-Mail ein — wir senden dir einen Einmalcode.',
     email_placeholder: "you{'@'}example.com",
     code_title: 'Prüfe deine E-Mails',
@@ -514,10 +514,10 @@ export default {
     title: 'Datenschutzerklärung',
     updated: 'Zuletzt aktualisiert: 14. Dezember 2026',
     intro:
-      'Diese Erklärung beschreibt, wie Mixpla („wir“) Informationen behandelt, wenn Sie die Mixpla-Listener-Apps, mixpla.online, Mixdeck, mixpla.io und verwandte Mixpla-Dienste nutzen.',
+      'Diese Erklärung beschreibt, wie Mixpla („wir“) Informationen behandelt, wenn Sie die Mixpla-Listener-Apps, mixpla.online, Mixpla, mixpla.io und verwandte Mixpla-Dienste nutzen.',
     who_title: 'Wer wir sind',
     who_p1:
-      'Mixpla ist eine KI-Radio- und Streaming-Plattform. Mixdeck ist das Portal für Sender zur Verwaltung von Stationen, Playlists und zugehörigen Werkzeugen. Die Mixpla-App ermöglicht Live-Streams, Chat mit einer Station, Bewertungen von Titeln und optional die Anmeldung als Artist.',
+      'Mixpla ist eine KI-Radio- und Streaming-Plattform. Mixpla ist das Portal für Sender zur Verwaltung von Stationen, Playlists und zugehörigen Werkzeugen. Die Mixpla-App ermöglicht Live-Streams, Chat mit einer Station, Bewertungen von Titeln und optional die Anmeldung als Artist.',
     who_plastiq:
       'Diese Erklärung gilt auch für Plastiq, unseren Player für Live-Stationen, Ihre Mixpla-Songs und Musikdateien auf Ihrem Gerät, mit gemixten Übergängen.',
     collect_title: 'Welche Daten wir erheben',
@@ -525,7 +525,7 @@ export default {
     collect_anon:
       'Anonyme Hörer-ID. Die App speichert eine zufällige ID auf Ihrem Gerät, damit Chat und Bewertungen ohne Konto funktionieren.',
     collect_account:
-      'Kontodaten, wenn Sie sich anmelden (z. B. Mixdeck oder Artist-Login): Kennungen wie E-Mail oder Telefon zur Authentifizierung sowie ein Anzeigename, den Sie angeben.',
+      'Kontodaten, wenn Sie sich anmelden (z. B. Mixpla oder Artist-Login): Kennungen wie E-Mail oder Telefon zur Authentifizierung sowie ein Anzeigename, den Sie angeben.',
     collect_chat:
       'Chat und Uploads. Nachrichten im Stationschat und Dateien, die Sie anhängen (z. B. Audio für eine Track-Einreichung).',
     collect_voice:
@@ -535,7 +535,7 @@ export default {
     collect_listen:
       'Hörverhalten. Gespielte Station, Titelbewertungen und technische Anfragen für den Live-Stream.',
     collect_broadcaster:
-      'Senderinhalte, die Sie in Mixdeck anlegen: Marken, Playlists, Skripte, Assets und ähnliche Stationsdaten.',
+      'Senderinhalte, die Sie in Mixpla anlegen: Marken, Playlists, Skripte, Assets und ähnliche Stationsdaten.',
     collect_device:
       'Geräte- und Netzdaten für den Betrieb: IP-Adresse, App-Version und ähnliche Protokolle.',
     collect_notify:
@@ -543,13 +543,13 @@ export default {
     collect_no_sell:
       'Wir verkaufen Ihre personenbezogenen Daten nicht. In der Mixpla-Listener-App nutzen wir keine Werbe-SDKs Dritter. Wir erheben keine genaue Standortdaten.',
     use_title: 'Wofür wir sie nutzen',
-    use_1: 'Betrieb von Live-Streams, Chat, Bewertungen und Mixdeck.',
+    use_1: 'Betrieb von Live-Streams, Chat, Bewertungen und Mixpla.',
     use_2: 'Anmeldung auf einem Gerät Ihrer Wahl aufrechterhalten.',
     use_3: 'Dienst absichern, Missbrauch verhindern und Probleme beheben.',
     use_4: 'Bei Bedarf zu Ihrem Konto oder dem Dienst kommunizieren.',
     share_title: 'Weitergabe',
     share_p:
-      'Wir geben Daten an Infrastrukturanbieter weiter, die Mixpla hosten (Server, Authentifizierung, Speicher, Zahlungen für Mixdeck-Pläne, wenn Sie abonnieren). Chat auf einer Station kann für deren Betreiber und andere Hörer in diesem Chat sichtbar sein. Wir geben Informationen weiter, wenn das Gesetz es verlangt.',
+      'Wir geben Daten an Infrastrukturanbieter weiter, die Mixpla hosten (Server, Authentifizierung, Speicher, Zahlungen für Mixpla-Pläne, wenn Sie abonnieren). Chat auf einer Station kann für deren Betreiber und andere Hörer in diesem Chat sichtbar sein. Wir geben Informationen weiter, wenn das Gesetz es verlangt.',
     share_ai:
       'Wir nutzen externe Anbieter von KI-Sprach- und Textdiensten, um den Stationschat zu betreiben und Sprachnachrichten in Text umzuwandeln. Sie erhalten die dafür nötigen Nachrichten und Aufnahmen.',
     retain_title: 'Speicherdauer',

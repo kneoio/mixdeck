@@ -7,11 +7,11 @@
 
       <article class="privacy-body">
         <h1>Delete your Mixpla account and data</h1>
-        <p class="updated">Mixpla listener app, Plastiq and Mixdeck</p>
+        <p class="updated">Mixpla listener app, Plastiq and Mixpla web</p>
 
         <p>
           Use this page to ask Mixpla to delete your account and the data linked to it. It covers the
-          Mixpla and Plastiq apps on Google Play, and Mixdeck.
+          Mixpla and Plastiq apps on Google Play, and Mixpla web.
         </p>
         <ul>
           <li>
@@ -38,14 +38,14 @@
           </li>
         </ol>
         <p>
-          Say which of these you use (the Mixpla listener app, Plastiq, Mixdeck), and the email you
+          Say which of these you use (the Mixpla listener app, Plastiq, Mixpla web), and the email you
           sign in with.
         </p>
 
         <h2>What we delete</h2>
         <ul>
           <li>Account login and profile data (name, email or phone used to sign in).</li>
-          <li>Artist or Mixdeck account records tied to that login.</li>
+          <li>Artist or Mixpla web account records tied to that login.</li>
           <li>Chat history, voice messages and uploads we can still identify as yours.</li>
         </ul>
         <p>

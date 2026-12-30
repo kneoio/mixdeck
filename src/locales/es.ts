@@ -12,7 +12,7 @@ export default {
     subline: 'Streams que nunca duermen. Personalizados. Interactivos. Vivos.',
     cta_mixplay: 'Mixplay Música',
     cta_broadcaster: 'Convertirse en emisor',
-    cta_portal: 'Acceder a Mixdeck',
+    cta_portal: 'Acceder a Mixpla',
     cta_submit: 'Submit a Track',
     cta_djs: 'DJs',
     cta_djs_hint: 'Conoce las voces en el aire',
@@ -29,7 +29,7 @@ export default {
     eyebrow: 'Ayuda Mixpla',
     title_name: 'Mixplaclone',
     subtitle: 'your assitant in Mixpla',
-    empty_welcome: 'Pregunta lo que quieras sobre Mixpla: streams, Mixdeck, envíos y más.',
+    empty_welcome: 'Pregunta lo que quieras sobre Mixpla: streams, Mixpla, envíos y más.',
     placeholder: 'Mensaje a Mixpla…',
     send: 'Enviar',
     connecting: 'Conectando…',
@@ -42,7 +42,7 @@ export default {
     back_home: 'Volver al inicio',
     suggestion_1: '¿Qué es Mixpla?',
     suggestion_2: '¿Cómo envío una pista?',
-    suggestion_3: '¿Cómo accedo a Mixdeck?',
+    suggestion_3: '¿Cómo accedo a Mixpla?',
   },
   menu: {
     my_sounds: 'Mis sonidos',
@@ -142,7 +142,7 @@ export default {
     enable_tfa: 'Activar 2FA',
     language: 'Idioma',
     language_subtitle: 'Idioma de la interfaz',
-    about_title: 'Acerca de Mixdeck',
+    about_title: 'Acerca de Mixpla',
     version: 'Versión',
     plan: 'Plan',
     status: 'Estado',
@@ -401,14 +401,14 @@ export default {
     shared_by: 'Compartido por',
   },
   broadcasterWelcome: {
-    heading: 'Bienvenido a Mixdeck',
+    heading: 'Bienvenido a Mixpla',
     body: 'Aún no tienes perfiles de emisor. Crea tu primera marca para comenzar con streams impulsados por IA.',
     cta: 'Crear tu primera marca',
   },
   notFound: {
     heading: 'Página no encontrada',
     body: 'La página que buscas no existe o pudo haber sido movida.',
-    cta: 'Volver a Mixdeck',
+    cta: 'Volver a Mixpla',
   },
   submission: {
     title: 'Enviar una pista',
@@ -435,7 +435,7 @@ export default {
     start_over: 'Empezar de nuevo',
   },
   auth: {
-    email_title: 'Iniciar sesión en Mixdeck',
+    email_title: 'Iniciar sesión en Mixpla',
     email_subtitle: 'Introduce tu email y te enviaremos un código de un solo uso.',
     email_placeholder: "you{'@'}example.com",
     code_title: 'Revisa tu email',
@@ -463,10 +463,10 @@ export default {
     title: 'Política de privacidad',
     updated: 'Última actualización: 14 de diciembre de 2026',
     intro:
-      'Esta política explica cómo Mixpla («nosotros») trata la información cuando usas las apps de escucha Mixpla, mixpla.online, Mixdeck, mixpla.io y servicios Mixpla relacionados.',
+      'Esta política explica cómo Mixpla («nosotros») trata la información cuando usas las apps de escucha Mixpla, mixpla.online, Mixpla, mixpla.io y servicios Mixpla relacionados.',
     who_title: 'Quiénes somos',
     who_p1:
-      'Mixpla es una plataforma de radio y streaming con IA. Mixdeck es el portal para emisores que gestiona emisoras, listas y herramientas relacionadas. La app Mixpla permite escuchar streams en directo, chatear con una emisora, valorar temas y, si quieres, iniciar sesión como artista.',
+      'Mixpla es una plataforma de radio y streaming con IA. Mixpla es el portal para emisores que gestiona emisoras, listas y herramientas relacionadas. La app Mixpla permite escuchar streams en directo, chatear con una emisora, valorar temas y, si quieres, iniciar sesión como artista.',
     who_plastiq:
       'Esta política también cubre Plastiq, nuestro reproductor de emisoras en directo, tus canciones de Mixpla y los archivos de música de tu dispositivo, con transiciones mezcladas.',
     collect_title: 'Qué recopilamos',
@@ -474,7 +474,7 @@ export default {
     collect_anon:
       'Id. anónimo de oyente. La app guarda un id. aleatorio en tu dispositivo para que el chat y las valoraciones funcionen sin cuenta.',
     collect_account:
-      'Datos de cuenta si inicias sesión (por ejemplo Mixdeck o un acceso de artista): identificadores como correo o teléfono para autenticarte, más un nombre visible que indiques.',
+      'Datos de cuenta si inicias sesión (por ejemplo Mixpla o un acceso de artista): identificadores como correo o teléfono para autenticarte, más un nombre visible que indiques.',
     collect_chat:
       'Chat y subidas. Mensajes que envías en el chat de la emisora y archivos que adjuntas (por ejemplo audio para enviar un tema).',
     collect_voice:
@@ -484,7 +484,7 @@ export default {
     collect_listen:
       'Actividad de escucha. Emisora que reproduces, valoraciones de temas y peticiones técnicas para entregar el stream en directo.',
     collect_broadcaster:
-      'Contenido de emisor que creas en Mixdeck: marcas, listas, guiones, recursos y datos similares de la emisora.',
+      'Contenido de emisor que creas en Mixpla: marcas, listas, guiones, recursos y datos similares de la emisora.',
     collect_device:
       'Datos de dispositivo y red necesarios para el servicio: dirección IP, versión de la app y registros similares.',
     collect_notify:
@@ -492,13 +492,13 @@ export default {
     collect_no_sell:
       'No vendemos tus datos personales. No usamos SDK publicitarios de terceros en la app de escucha Mixpla. No recopilamos ubicación precisa.',
     use_title: 'Cómo lo usamos',
-    use_1: 'Operar streams en directo, chat, valoraciones y Mixdeck.',
+    use_1: 'Operar streams en directo, chat, valoraciones y Mixpla.',
     use_2: 'Mantenerte conectado en un dispositivo que elijas.',
     use_3: 'Proteger el servicio, prevenir abusos y corregir problemas.',
     use_4: 'Comunicarnos sobre tu cuenta o el servicio cuando haga falta.',
     share_title: 'Compartir',
     share_p:
-      'Compartimos datos con proveedores de infraestructura que alojan Mixpla (servidores, autenticación, almacenamiento, pagos de planes Mixdeck si te suscribes). El chat que envías en una emisora puede ser visible para sus operadores y para otros oyentes de ese chat. Divulgamos información si la ley lo exige.',
+      'Compartimos datos con proveedores de infraestructura que alojan Mixpla (servidores, autenticación, almacenamiento, pagos de planes Mixpla si te suscribes). El chat que envías en una emisora puede ser visible para sus operadores y para otros oyentes de ese chat. Divulgamos información si la ley lo exige.',
     share_ai:
       'Usamos proveedores externos de servicios de IA de lenguaje y voz para el chat de la emisora y para convertir los mensajes de voz en texto. Reciben los mensajes y las grabaciones necesarios para ello.',
     retain_title: 'Conservación',
