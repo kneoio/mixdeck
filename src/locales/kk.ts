@@ -21,6 +21,9 @@ export default {
     footer_status: '● Эфирде — 24/7 жұмыс істейді',
     footer_privacy: 'Құпиялылық',
   },
+  plastiq: {
+    build: 'Өз AI көмегімен жеке скин жасаңыз',
+  },
   help: {
     eyebrow: 'Mixpla Көмек',
     title_name: 'Mixplaclone',

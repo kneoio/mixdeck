@@ -21,6 +21,9 @@ export default {
     footer_status: '● ライブ — 24時間365日稼働',
     footer_privacy: 'プライバシー',
   },
+  plastiq: {
+    build: '自分のAIでオリジナルスキンを作る',
+  },
   help: {
     eyebrow: 'Mixpla ヘルプ',
     title_name: 'Mixplaclone',

@@ -27,6 +27,9 @@ export default {
     footer_status: '● Em directo — 24/7',
     footer_privacy: 'Privacidade',
   },
+  plastiq: {
+    build: 'Crie sua própria skin com a sua IA',
+  },
   help: {
     eyebrow: 'Ajuda Mixpla',
     title_name: 'Mixplaclone',

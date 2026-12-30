@@ -38,6 +38,12 @@ const router = createRouter({
       meta: { requiresAuth: false }
     },
     {
+      path: '/plastiq',
+      name: 'plastiq',
+      component: () => import('../views/PlastiqView.vue'),
+      meta: { requiresAuth: false }
+    },
+    {
       path: '/demo',
       name: 'demo',
       component: () => import('../views/DemoView.vue'),

@@ -21,6 +21,9 @@ export default {
     footer_status: '● Live — Kjører 24/7',
     footer_privacy: 'Personvern',
   },
+  plastiq: {
+    build: 'Lag ditt eget skin med din AI',
+  },
   help: {
     eyebrow: 'Mixpla Hjelp',
     title_name: 'Mixplaclone',

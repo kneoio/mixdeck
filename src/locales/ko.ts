@@ -21,6 +21,9 @@ export default {
     footer_status: '● 라이브 — 24/7 운영 중',
     footer_privacy: '개인정보',
   },
+  plastiq: {
+    build: '내 AI로 나만의 스킨 만들기',
+  },
   help: {
     eyebrow: 'Mixpla 도움말',
     title_name: 'Mixplaclone',

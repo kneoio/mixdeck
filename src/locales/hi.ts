@@ -21,6 +21,9 @@ export default {
     footer_status: '● लाइव — 24/7 चल रहा है',
     footer_privacy: 'गोपनीयता',
   },
+  plastiq: {
+    build: 'अपने AI से अपनी स्किन बनाएँ',
+  },
   help: {
     eyebrow: 'Mixpla सहायता',
     title_name: 'Mixplaclone',

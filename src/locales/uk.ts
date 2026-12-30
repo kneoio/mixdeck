@@ -21,6 +21,9 @@ export default {
     footer_status: '● В ефірі — працює 24/7',
     footer_privacy: 'Конфіденційність',
   },
+  plastiq: {
+    build: 'Створіть власний скін за допомогою свого ШІ',
+  },
   help: {
     eyebrow: 'Довідка Mixpla',
     title_name: 'Mixplaclone',

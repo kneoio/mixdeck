@@ -21,6 +21,9 @@ export default {
     footer_status: '● مباشر — يعمل 24/7',
     footer_privacy: 'الخصوصية',
   },
+  plastiq: {
+    build: 'أنشئ مظهرك الخاص باستخدام ذكائك الاصطناعي',
+  },
   help: {
     eyebrow: 'مساعدة Mixpla',
     title_name: 'Mixplaclone',

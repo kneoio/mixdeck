@@ -34,6 +34,9 @@ export default {
     footer_status: '● Live — Running 24/7',
     footer_privacy: 'Privacy',
   },
+  plastiq: {
+    build: 'Build your own skin with your AI',
+  },
   help: {
     eyebrow: 'Mixpla Help',
     title_name: 'Mixplaclone',

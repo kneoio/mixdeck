@@ -21,6 +21,9 @@ export default {
     footer_status: '● Работает — 24/7',
     footer_privacy: 'Конфиденциальность',
   },
+  plastiq: {
+    build: 'Создайте свой скин с помощью своего ИИ',
+  },
   help: {
     eyebrow: 'Справка Mixpla',
     title_name: 'Mixplaclone',

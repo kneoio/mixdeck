@@ -21,6 +21,9 @@ export default {
     footer_status: '● ეთერშია — მუშაობს 24/7',
     footer_privacy: 'კონფიდენციალურობა',
   },
+  plastiq: {
+    build: 'შექმენი საკუთარი სკინი შენი AI-ით',
+  },
   help: {
     eyebrow: 'Mixpla დახმარება',
     title_name: 'Mixplaclone',
