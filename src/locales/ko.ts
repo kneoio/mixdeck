@@ -458,7 +458,7 @@ export default {
   notFound: {
     heading: '페이지를 찾을 수 없습니다',
     body: '찾으시는 페이지가 존재하지 않거나 이동되었을 수 있습니다.',
-    cta: 'Mixpla으로 돌아가기',
+    cta: 'Mixpla로 돌아가기',
   },
   submission: {
     title: '트랙 제출',
@@ -518,7 +518,7 @@ export default {
       '이 방침은 Mixpla(「당사」)가 Mixpla 청취 앱, mixpla.online, Mixpla, mixpla.io 및 관련 Mixpla 서비스를 이용할 때 정보를 어떻게 다루는지 설명합니다.',
     who_title: '당사 소개',
     who_p1:
-      'Mixpla는 AI 라디오·스트리밍 플랫폼입니다. Mixpla은 스테이션, 플레이리스트 및 관련 도구를 관리하는 방송인 포털입니다. Mixpla 앱에서는 라이브 스트림 청취, 스테이션 채팅, 트랙 평가, 원하면 아티스트로 로그인할 수 있습니다.',
+      'Mixpla는 AI 라디오·스트리밍 플랫폼입니다. Mixpla는 스테이션, 플레이리스트 및 관련 도구를 관리하는 방송인 포털입니다. Mixpla 앱에서는 라이브 스트림 청취, 스테이션 채팅, 트랙 평가, 원하면 아티스트로 로그인할 수 있습니다.',
     who_plastiq:
       '이 방침은 Plastiq에도 적용됩니다. Plastiq은 라이브 스테이션, 내 Mixpla 곡, 기기의 음악 파일을 믹스된 전환으로 재생하는 플레이어입니다.',
     collect_title: '수집하는 정보',
