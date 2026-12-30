@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'Көшіру',
+    download_json: '.json жүктеп алу',
     back_home: 'Басты бетке',
     suggestion_1: 'Mixpla деген не?',
     suggestion_2: 'Трек қалай жіберуге болады?',

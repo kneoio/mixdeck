@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'Копіювати',
+    download_json: 'Завантажити .json',
     back_home: 'На головну',
     suggestion_1: 'Що таке Mixpla?',
     suggestion_2: 'Як надіслати трек?',

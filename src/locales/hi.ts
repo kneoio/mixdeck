@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'कॉपी करें',
+    download_json: '.json डाउनलोड करें',
     back_home: 'होम पर वापस',
     suggestion_1: 'Mixpla क्या है?',
     suggestion_2: 'ट्रैक कैसे जमा करें?',

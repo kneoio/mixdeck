@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'نسخ',
+    download_json: 'تنزيل ‎.json',
     back_home: 'العودة للرئيسية',
     suggestion_1: 'ما هو Mixpla؟',
     suggestion_2: 'كيف أرسل مقطوعة؟',

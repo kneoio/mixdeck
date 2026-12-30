@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: '복사',
+    download_json: '.json 다운로드',
     back_home: '홈으로',
     suggestion_1: 'Mixpla란?',
     suggestion_2: '트랙은 어떻게 제출하나요?',

@@ -33,7 +33,7 @@
         </button>
       </div>
 
-      <div ref="messagesEl" class="help-messages" role="log" aria-live="polite">
+      <div ref="messagesEl" class="help-messages" role="log" aria-live="polite" @click="onCodeAction">
         <div v-if="messages.length === 0 && !processing" class="help-empty">
           <p class="empty-welcome">{{ t('help.empty_welcome') }}</p>
           <div class="suggestions">
@@ -119,6 +119,48 @@ const { messages, connected, processing, isBusy } = storeToRefs(helpStore)
 const messageApi = useMessage()
 
 const md = new MarkdownIt({ linkify: true, breaks: true })
+
+/** A JSON block gets Copy, and Download once it is whole — a skin is loaded from a file. */
+const renderFence = md.renderer.rules.fence!
+md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+  const block = renderFence(tokens, idx, options, env, self)
+  const token = tokens[idx]!
+  if (token.info.trim() !== 'json') return block
+  const button = (action: string, label: string) =>
+    `<button type="button" class="help-code-btn" data-action="${action}">${escapeHtml(label)}</button>`
+  const download = parseJson(token.content) ? button('download', t('help.download_json')) : ''
+  return `<div class="help-code">${block}<div class="help-code-actions">${button('copy', t('help.copy_code'))}${download}</div></div>`
+}
+
+function parseJson(text: string): { name?: unknown } | null {
+  try {
+    return JSON.parse(text)
+  } catch {
+    return null
+  }
+}
+
+async function onCodeAction(e: MouseEvent) {
+  const button = (e.target as HTMLElement).closest<HTMLButtonElement>('.help-code-btn')
+  const code = button?.closest('.help-code')?.querySelector('code')?.textContent
+  if (!button || !code) return
+  if (button.dataset.action === 'download') {
+    const name = parseJson(code)?.name
+    const url = URL.createObjectURL(new Blob([code], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${typeof name === 'string' && name ? name : 'mixpla'}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+    return
+  }
+  try {
+    await navigator.clipboard.writeText(code)
+    messageApi.success(t('help.copied'))
+  } catch {
+    messageApi.error(t('help.copy_failed'))
+  }
+}
 const draft = ref('')
 const messagesEl = ref<HTMLElement | null>(null)
 const composerRef = ref<InputInst | null>(null)
@@ -584,6 +626,44 @@ onBeforeUnmount(() => {
   background: rgba(0, 0, 0, 0.35);
   padding: 1px 4px;
   border-radius: 3px;
+}
+
+.help-msg-bubble :deep(pre) {
+  max-height: 220px;
+  overflow: auto;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.help-msg-bubble :deep(pre code) {
+  padding: 0;
+  background: none;
+}
+
+.help-msg-bubble :deep(.help-code-actions) {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.help-msg-bubble :deep(.help-code-btn) {
+  padding: 6px 12px;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  background: #141414;
+  color: #ddd;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.help-msg-bubble :deep(.help-code-btn:hover) {
+  border-color: #ff7a18;
+  background: #1a1210;
 }
 
 .help-msg-bubble :deep(a) {

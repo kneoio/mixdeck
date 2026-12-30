@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'Copier',
+    download_json: 'Télécharger .json',
     back_home: 'Retour à l’accueil',
     suggestion_1: 'Qu’est-ce que Mixpla ?',
     suggestion_2: 'Comment soumettre un titre ?',

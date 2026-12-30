@@ -47,6 +47,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'Copy',
+    download_json: 'Download .json',
     suggestion_1: 'What is Mixpla?',
     suggestion_2: 'How do I submit a track?',
     suggestion_3: 'How do I access Mixdeck?',

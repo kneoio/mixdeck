@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'Kopier',
+    download_json: 'Last ned .json',
     back_home: 'Tilbake til forsiden',
     suggestion_1: 'Hva er Mixpla?',
     suggestion_2: 'Hvordan sender jeg inn et spor?',

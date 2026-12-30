@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'კოპირება',
+    download_json: '.json ჩამოტვირთვა',
     back_home: 'მთავარზე დაბრუნება',
     suggestion_1: 'რა არის Mixpla?',
     suggestion_2: 'როგორ ავტვირთო ტრეკი?',

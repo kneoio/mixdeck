@@ -33,6 +33,8 @@ export default {
     copy_last_json: 'Copy last 5 messages as JSON',
     copied: 'Copied',
     copy_failed: 'Could not copy to clipboard',
+    copy_code: 'コピー',
+    download_json: '.json をダウンロード',
     back_home: 'ホームに戻る',
     suggestion_1: 'Mixplaとは？',
     suggestion_2: 'トラックの投稿方法は？',
