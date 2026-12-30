@@ -193,7 +193,6 @@ const menuOptions = computed<MenuOption[]>(() => [
     key: 'overview',
     icon: () => h(AnimatedBoxesIcon, { size: 18, color: '#FF2D95' }),
   },
-  { label: 'DJs', key: 'djs' },
   {
     label: () => h('span', { style: 'font-weight: 700;' }, t('menu.my_sounds')),
     key: 'sound-library-root',
@@ -243,8 +242,6 @@ const handleMenuSelect = async (key: string) => {
 
   if (key === 'overview') {
     router.push('/mixdeck')
-  } else if (key === 'djs') {
-    router.push('/djs')
   } else if (key === 'playlist') {
     router.push('/playlist')
   } else if (key === 'listeners') {
