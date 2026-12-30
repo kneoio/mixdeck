@@ -219,7 +219,7 @@ const menuOptions = computed<MenuOption[]>(() => [
   {
     label: () => h('span', { style: 'font-weight: 700;' }, t('menu.broadcast')),
     key: 'broadcast-root',
-    show: !(userSubscriptionStore.hasLoaded && !userSubscriptionStore.subscriptionType?.toUpperCase().endsWith('PRO')),
+    show: !!userSubscriptionStore.subscriptionType?.toUpperCase().endsWith('PRO'),
     children: [
       {
         label: t('menu.listeners'),
