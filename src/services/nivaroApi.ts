@@ -2,6 +2,17 @@ import { ApiClient, type PagedResult } from './base'
 import { appConfig } from '@/config/appConfig'
 import type { SubscriptionProductEntry, UserSubscriptionDTO } from './coreApi'
 
+export interface PlanChangePreview {
+  /** No paid subscription yet: Stripe's payment page shows the price. */
+  checkout: boolean
+  /** Charged to the saved card now, in cents. */
+  amountDue?: number
+  /** Value of the change in cents; negative is credit towards later payments. */
+  total?: number
+  currency?: string
+  prorationDate?: number
+}
+
 export interface ChangePlanResult {
   checkoutUrl?: string
   changed?: boolean
@@ -38,10 +49,18 @@ class NivaroApiService extends ApiClient {
 
   // Free -> paid returns a checkoutUrl to redirect to; paid -> paid switches directly, or returns a
   // paymentUrl when the card was declined or needs authentication.
-  async changePlan(planIdentifier: string): Promise<ChangePlanResult> {
+  async previewPlanChange(planIdentifier: string): Promise<PlanChangePreview> {
+    return this.request<PlanChangePreview>('/subscriptions/current/preview', {
+      method: 'POST',
+      body: JSON.stringify({ plan: planIdentifier }),
+    })
+  }
+
+  // prorationDate comes from the preview, so the charge matches the amount that was shown.
+  async changePlan(planIdentifier: string, prorationDate?: number): Promise<ChangePlanResult> {
     return this.request<ChangePlanResult>('/subscriptions/current', {
       method: 'PATCH',
-      body: JSON.stringify({ plan: planIdentifier }),
+      body: JSON.stringify({ plan: planIdentifier, prorationDate }),
     })
   }
 

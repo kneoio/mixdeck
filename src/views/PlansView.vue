@@ -56,7 +56,7 @@
             block
             :disabled="card.subscribed || !!cancelDate || subscribing === card.identifier"
             :type="card.action === 'upgrade' ? 'primary' : 'default'"
-            @click="subscribe(card.identifier, card.price)"
+            @click="subscribe(card)"
           >
             <span>{{ subscribing === card.identifier ? t('plans.processing') : card.subscribed ? t('plans.current') : card.action === 'upgrade' ? t('plans.upgrade') : t('plans.downgrade') }}</span>
           </GsapButton>
@@ -64,6 +64,21 @@
       </div>
       <NEmpty v-else :description="t('common.no_data')" />
     </GsapSpin>
+
+    <NModal
+      :show="!!pendingChange"
+      preset="card"
+      class="plan-confirm"
+      :title="pendingChange ? t('plans.confirm_title', { plan: pendingChange.planName }) : ''"
+      style="width: min(440px, 92vw); border-radius: 0;"
+      @update:show="pendingChange = null"
+    >
+      <p v-for="line in pendingChange?.lines" :key="line" style="margin: 0 0 10px;">{{ line }}</p>
+      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+        <GsapButton class="square" @click="pendingChange = null"><span>{{ t('plans.confirm_back') }}</span></GsapButton>
+        <GsapButton class="square" type="primary" @click="confirmChange"><span>{{ t('plans.confirm_yes') }}</span></GsapButton>
+      </div>
+    </NModal>
   </div>
 </template>
 
@@ -71,14 +86,14 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { NAlert, NCard, NDivider, NEmpty, NInput, NTag, useMessage } from 'naive-ui'
+import { NAlert, NCard, NDivider, NEmpty, NInput, NModal, NTag, useMessage } from 'naive-ui'
 import GsapButton from '@/components/GsapButton.vue'
 import GsapSpin from '@/components/GsapSpin.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import ActionBar from '@/components/ActionBar.vue'
 import { useSubscriptionProductsStore } from '@/stores/subscriptionProducts'
 import { useUserSubscriptionStore } from '@/stores/userSubscription'
-import nivaroApiService from '@/services/nivaroApi'
+import nivaroApiService, { type PlanChangePreview } from '@/services/nivaroApi'
 import { getErrorMessage } from '@/utils/errorHandler'
 
 interface SubscriptionProductViewEntry {
@@ -102,6 +117,7 @@ const message = useMessage()
 const subscriptionProductsStore = useSubscriptionProductsStore()
 const userSubscriptionStore = useUserSubscriptionStore()
 const subscribing = ref<string | null>(null)
+const pendingChange = ref<{ identifier: string; planName: string; price: number; lines: string[]; prorationDate?: number } | null>(null)
 const justUpgradedId = ref<string | null>(null)
 const redeeming = ref(false)
 const resuming = ref(false)
@@ -185,14 +201,67 @@ onMounted(async () => {
   }
 })
 
-async function subscribe(planIdentifier: string, price: number) {
+function money(amount: number, currency = 'eur'): string {
+  return new Intl.NumberFormat(locale.value, { style: 'currency', currency }).format(amount)
+}
+
+function changeLines(preview: PlanChangePreview, price: number): string[] {
+  const currency = preview.currency
+  const due = preview.amountDue ?? 0
+  const total = preview.total ?? 0
+  const lines = [due > 0 ? t('plans.confirm_charge', { amount: money(due / 100, currency) }) : t('plans.confirm_no_charge')]
+  if (total < 0) lines.push(t('plans.confirm_credit', { amount: money(-total / 100, currency) }))
+  else if (total > due) lines.push(t('plans.confirm_credit_used', { amount: money((total - due) / 100, currency) }))
+  lines.push(t('plans.confirm_monthly', { price: money(price, currency) }))
+  return lines
+}
+
+// Going to Free keeps the paid period, except for promo plans and overdue payments, which end at once.
+function freeLines(): string[] {
+  const periodEnd = userSubscriptionStore.subscription?.currentPeriodEnd
+  if (!periodEnd || !hasStripeCustomer.value || userSubscriptionStore.redeemed || overdue.value) {
+    return [t('plans.confirm_free_now')]
+  }
+  const date = new Date(periodEnd).toLocaleDateString(locale.value, { year: 'numeric', month: 'long', day: 'numeric' })
+  return [t('plans.confirm_free_later', { date })]
+}
+
+async function subscribe(card: { identifier: string; name: string; price: number }) {
+  const change = { identifier: card.identifier, planName: card.name, price: card.price }
+  if (card.price === 0) {
+    pendingChange.value = { ...change, lines: freeLines() }
+    return
+  }
+  subscribing.value = card.identifier
+  try {
+    const preview = await nivaroApiService.previewPlanChange(card.identifier)
+    if (preview.checkout) {
+      await applyChange(card.identifier, card.price)
+      return
+    }
+    pendingChange.value = { ...change, lines: changeLines(preview, card.price), prorationDate: preview.prorationDate }
+    subscribing.value = null
+  } catch (error) {
+    message.error(getErrorMessage(error))
+    subscribing.value = null
+  }
+}
+
+async function confirmChange() {
+  const change = pendingChange.value
+  if (!change) return
+  pendingChange.value = null
+  await applyChange(change.identifier, change.price, change.prorationDate)
+}
+
+async function applyChange(planIdentifier: string, price: number, prorationDate?: number) {
   subscribing.value = planIdentifier
   try {
     if (price === 0) {
       const subscription = await nivaroApiService.cancelSubscription()
       userSubscriptionStore.setSubscription(subscription)
     } else {
-      const result = await nivaroApiService.changePlan(planIdentifier)
+      const result = await nivaroApiService.changePlan(planIdentifier, prorationDate)
       const redirectUrl = result.checkoutUrl ?? result.paymentUrl
       if (redirectUrl) {
         window.location.href = redirectUrl
@@ -252,6 +321,11 @@ async function redeemPromo(planIdentifier: string) {
 </script>
 
 <style scoped>
+.square,
+.square :deep(*) {
+  border-radius: 0 !important;
+}
+
 @keyframes plan-glow-pulse {
   0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
   30% { box-shadow: 0 0 22px 4px rgba(124, 58, 237, 0.55); }
