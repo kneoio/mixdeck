@@ -137,7 +137,8 @@ onUnmounted(() => {
 })
 
 function openWithoutStation(path: string) {
-  return path === '/broadcaster-welcome' || path === '/playlist'
+  // The account pages too: Stripe sends users back to them with a fresh page load.
+  return path === '/broadcaster-welcome' || path === '/playlist' || path === '/profile' || path === '/plans'
     || path.startsWith('/sound-library/received') || path.startsWith('/sound-library/archived')
 }
 
