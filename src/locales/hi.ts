@@ -16,6 +16,7 @@ export default {
     cta_submit: 'Submit a Track',
     cta_djs: 'डीजे',
     cta_djs_hint: 'ऑन एयर आवाज़ों से मिलें',
+    cta_plastiq_hint: 'हमारे प्लेयर के लिए स्किन',
     cta_help: 'सहायता',
     cta_help_hint: 'जानें Mixpla क्या है और कैसे काम करता है',
     footer_status: '● लाइव — 24/7 चल रहा है',

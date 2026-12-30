@@ -16,6 +16,7 @@ export default {
     cta_submit: 'Submit a Track',
     cta_djs: 'DJ-er',
     cta_djs_hint: 'Møt stemmene på lufta',
+    cta_plastiq_hint: 'Skins til spilleren vår',
     cta_help: 'Hjelp',
     cta_help_hint: 'Lær hva Mixpla er og hvordan det fungerer',
     footer_status: '● Live — Kjører 24/7',

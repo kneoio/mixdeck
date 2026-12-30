@@ -16,6 +16,7 @@ export default {
     cta_submit: 'Submit a Track',
     cta_djs: 'დიჯეები',
     cta_djs_hint: 'გაიცანი ეთერის ხმები',
+    cta_plastiq_hint: 'სკინები ჩვენი ფლეერისთვის',
     cta_help: 'დახმარება',
     cta_help_hint: 'გაიგე რა არის Mixpla და როგორ მუშაობს',
     footer_status: '● ეთერშია — მუშაობს 24/7',

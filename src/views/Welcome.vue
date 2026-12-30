@@ -25,6 +25,10 @@
               <span class="cta-hint">{{ t('welcome.cta_djs_hint') }}</span>
             </div>
             <div class="cta-item">
+              <n-button size="large" class="cta-button neon-yellow" :style="neonPulseStyles[5]" @click="router.push('/plastiq')">Plastiq</n-button>
+              <span class="cta-hint">{{ t('welcome.cta_plastiq_hint') }}</span>
+            </div>
+            <div class="cta-item">
               <n-button size="large" class="cta-button neon-violet" :style="neonPulseStyles[4]" @click="router.push('/help')">{{ t('welcome.cta_help') }}</n-button>
               <span class="cta-hint">{{ t('welcome.cta_help_hint') }}</span>
             </div>
@@ -68,7 +72,7 @@ function randomPulseStyle() {
   }
 }
 
-const neonPulseStyles = Array.from({ length: 5 }, randomPulseStyle)
+const neonPulseStyles = Array.from({ length: 6 }, randomPulseStyle)
 
 function goToMixpla() {
   window.open('https://mixpla.online', '_blank', 'noopener,noreferrer')
@@ -240,6 +244,12 @@ function goToBrands() {
   --neon: #ff2ea6;
   --neon-soft: rgba(255, 46, 166, 0.5);
   --neon-strong: rgba(255, 46, 166, 0.95);
+}
+
+.neon-yellow {
+  --neon: #ffd60a;
+  --neon-soft: rgba(255, 214, 10, 0.5);
+  --neon-strong: rgba(255, 214, 10, 0.95);
 }
 
 .neon-lime {

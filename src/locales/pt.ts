@@ -22,6 +22,7 @@ export default {
     cta_submit: 'Submit a Track',
     cta_djs: 'DJs',
     cta_djs_hint: 'Conheça as vozes no ar',
+    cta_plastiq_hint: 'Skins para o nosso player',
     cta_help: 'Ajuda',
     cta_help_hint: 'Saiba o que é o Mixpla e como funciona',
     footer_status: '● Em directo — 24/7',

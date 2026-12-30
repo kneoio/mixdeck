@@ -29,6 +29,7 @@ export default {
     cta_submit_hint: 'So others can hear your piece',
     cta_djs: 'DJs',
     cta_djs_hint: 'Meet the voices on air',
+    cta_plastiq_hint: 'Skins for our player',
     cta_help: 'Get help',
     cta_help_hint: 'Learn what Mixpla is and how it works',
     footer_status: '● Live — Running 24/7',

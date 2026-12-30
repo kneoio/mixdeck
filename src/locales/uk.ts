@@ -16,6 +16,7 @@ export default {
     cta_submit: 'Submit a Track',
     cta_djs: 'Діджеї',
     cta_djs_hint: 'Познайомтеся з голосами ефіру',
+    cta_plastiq_hint: 'Скіни для нашого плеєра',
     cta_help: 'Довідка',
     cta_help_hint: 'Дізнайтеся, що таке Mixpla і як це працює',
     footer_status: '● В ефірі — працює 24/7',

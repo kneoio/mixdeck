@@ -16,6 +16,7 @@ export default {
     cta_submit: 'Submit a Track',
     cta_djs: 'DJ',
     cta_djs_hint: '방송 속 목소리를 만나 보세요',
+    cta_plastiq_hint: '플레이어용 스킨',
     cta_help: '도움말',
     cta_help_hint: 'Mixpla가 무엇인지, 어떻게 쓰는지 알아보기',
     footer_status: '● 라이브 — 24/7 운영 중',
