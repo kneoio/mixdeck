@@ -152,6 +152,7 @@ export default {
     no: 'नहीं',
   },
   plans: {
+    support_hint: 'भुगतान से जुड़े सवाल:',
     title: 'योजनाएं और मूल्य',
     subtitle: 'अपनी आवश्यकताओं के अनुसार योजना चुनें',
     current: 'वर्तमान योजना',
@@ -445,6 +446,7 @@ export default {
     start_over: 'फिर से शुरू करें',
   },
   auth: {
+    support_hint: 'कोड नहीं मिला? यहाँ लिखें:',
     email_title: 'Mixpla में साइन इन करें',
     email_subtitle: 'अपना ईमेल दर्ज करें — हम आपको एक वन-टाइम कोड भेजेंगे।',
     email_placeholder: "you{'@'}example.com",

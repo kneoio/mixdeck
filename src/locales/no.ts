@@ -153,6 +153,7 @@ export default {
     no: 'Nei',
   },
   plans: {
+    support_hint: 'Spørsmål om betaling:',
     title: 'Planer og priser',
     subtitle: 'Velg planen som passer dine behov',
     current: 'Gjeldende plan',
@@ -495,6 +496,7 @@ export default {
     start_over: 'Start på nytt',
   },
   auth: {
+    support_hint: 'Ingen kode? Skriv til',
     email_title: 'Logg inn på Mixpla',
     email_subtitle: 'Skriv inn e-posten din — vi sender deg en engangskode.',
     email_placeholder: "you{'@'}example.com",

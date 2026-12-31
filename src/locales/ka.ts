@@ -152,6 +152,7 @@ export default {
     no: 'არა',
   },
   plans: {
+    support_hint: 'კითხვები გადახდაზე:',
     title: 'გეგმები და ფასები',
     subtitle: 'აირჩიეთ თქვენთვის შესაფერისი გეგმა',
     current: 'მიმდინარე გეგმა',
@@ -446,6 +447,7 @@ export default {
     start_over: 'თავიდან დაწყება',
   },
   auth: {
+    support_hint: 'კოდი არ მოვიდა? მოგვწერეთ:',
     email_title: 'Mixpla-ში შესვლა',
     email_subtitle: 'შეიყვანეთ ელფოსტა — გამოგიგზავნით ერთჯერად კოდს.',
     email_placeholder: "you{'@'}example.com",

@@ -77,6 +77,7 @@
             {{ t('auth.back_home') }}
           </button>
         </div>
+        <p class="login-support">{{ t('auth.support_hint') }} <a class="support-link" href="mailto:support@mixpla.io">support@mixpla.io</a></p>
       </form>
     </div>
   </n-layout>
@@ -264,6 +265,17 @@ function goHome() {
 </script>
 
 <style scoped>
+.login-support {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.login-support .support-link {
+  color: inherit;
+}
+
 .login-page {
   min-height: 100vh;
   width: 100%;

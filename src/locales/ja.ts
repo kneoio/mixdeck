@@ -152,6 +152,7 @@ export default {
     no: 'いいえ',
   },
   plans: {
+    support_hint: 'お支払いに関するお問い合わせ:',
     title: 'プランと料金',
     subtitle: 'ニーズに合ったプランをお選びください',
     current: '現在のプラン',
@@ -445,6 +446,7 @@ export default {
     start_over: 'やり直す',
   },
   auth: {
+    support_hint: 'コードが届かない場合:',
     email_title: 'Mixplaにサインイン',
     email_subtitle: 'メールアドレスを入力すると、ワンタイムコードを送信します。',
     email_placeholder: "you{'@'}example.com",

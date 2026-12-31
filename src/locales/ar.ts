@@ -152,6 +152,7 @@ export default {
     no: 'لا',
   },
   plans: {
+    support_hint: 'أسئلة حول الدفع:',
     title: 'الخطط والأسعار',
     subtitle: 'اختر الخطة المناسبة لاحتياجاتك',
     current: 'الخطة الحالية',
@@ -445,6 +446,7 @@ export default {
     start_over: 'البدء من جديد',
   },
   auth: {
+    support_hint: 'لم يصلك الرمز؟ راسلنا على',
     email_title: 'تسجيل الدخول إلى Mixpla',
     email_subtitle: 'أدخل بريدك الإلكتروني وسنرسل لك رمزاً لمرة واحدة.',
     email_placeholder: "you{'@'}example.com",

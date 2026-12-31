@@ -63,6 +63,7 @@
           {{ t('privacy.contact_before') }}
           <router-link to="/help">{{ t('privacy.contact_help') }}</router-link>.
         </p>
+        <p><a href="mailto:support@mixpla.io">support@mixpla.io</a></p>
         <p>
           To delete an account:
           <router-link to="/delete-account">mixpla.io/delete-account</router-link>

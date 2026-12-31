@@ -65,6 +65,8 @@
       <NEmpty v-else :description="t('common.no_data')" />
     </GsapSpin>
 
+    <p class="support-line">{{ t('plans.support_hint') }} <a class="support-link" href="mailto:support@mixpla.io">support@mixpla.io</a></p>
+
     <NModal
       :show="!!pendingChange"
       preset="card"
@@ -321,6 +323,16 @@ async function redeemPromo(planIdentifier: string) {
 </script>
 
 <style scoped>
+.support-line {
+  margin-top: 24px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.support-link {
+  color: inherit;
+}
+
 .square,
 .square :deep(*) {
   border-radius: 0 !important;

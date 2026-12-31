@@ -153,6 +153,7 @@ export default {
     no: 'Nein',
   },
   plans: {
+    support_hint: 'Fragen zur Zahlung:',
     title: 'Pläne & Preise',
     subtitle: 'Wähle den Plan, der zu dir passt',
     current: 'Aktueller Plan',
@@ -494,6 +495,7 @@ export default {
     start_over: 'Von vorne beginnen',
   },
   auth: {
+    support_hint: 'Kein Code? Schreib an',
     email_title: 'Bei Mixpla anmelden',
     email_subtitle: 'Gib deine E-Mail ein — wir senden dir einen Einmalcode.',
     email_placeholder: "you{'@'}example.com",

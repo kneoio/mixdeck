@@ -153,6 +153,7 @@ export default {
     no: '아니요',
   },
   plans: {
+    support_hint: '결제 문의:',
     title: '플랜 및 요금',
     subtitle: '필요에 맞는 플랜을 선택하세요',
     current: '현재 플랜',
@@ -495,6 +496,7 @@ export default {
     start_over: '다시 시작',
   },
   auth: {
+    support_hint: '코드가 오지 않나요? 문의:',
     email_title: 'Mixpla 로그인',
     email_subtitle: '이메일을 입력하면 일회용 코드를 보내드립니다.',
     email_placeholder: "you{'@'}example.com",

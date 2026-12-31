@@ -46,6 +46,7 @@
         <div class="status">{{ t('welcome.footer_status') }}</div>
         <div class="copyright">© Mixpla</div>
         <router-link class="privacy-link" to="/privacy">{{ t('welcome.footer_privacy') }}</router-link>
+        <a class="privacy-link" href="mailto:support@mixpla.io">support@mixpla.io</a>
       </footer>
     </div>
   </n-config-provider>

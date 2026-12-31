@@ -312,6 +312,7 @@ export default {
     no: 'No',
   },
   plans: {
+    support_hint: 'Payment questions:',
     title: 'Plans & Pricing',
     subtitle: 'Choose the plan that fits your needs',
     current: 'Current plan',
@@ -714,6 +715,7 @@ export default {
     unavailable_body: 'Track submissions are not available yet. Check back soon.',
   },
   auth: {
+    support_hint: 'No code? Write to',
     email_title: 'Sign in to Mixpla',
     email_subtitle: 'Enter your email and we’ll send you a one-time code.',
     email_placeholder: "you{'@'}example.com",

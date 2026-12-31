@@ -152,6 +152,7 @@ export default {
     no: 'Ні',
   },
   plans: {
+    support_hint: 'Питання щодо оплати:',
     title: 'Тарифи та ціни',
     subtitle: 'Оберіть відповідний тариф',
     current: 'Поточний план',
@@ -446,6 +447,7 @@ export default {
     start_over: 'Почати знову',
   },
   auth: {
+    support_hint: 'Не прийшов код? Напишіть на',
     email_title: 'Вхід у Mixpla',
     email_subtitle: 'Введіть email — ми надішлемо одноразовий код.',
     email_placeholder: "you{'@'}example.com",

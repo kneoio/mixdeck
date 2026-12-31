@@ -152,6 +152,7 @@ export default {
     no: 'Жоқ',
   },
   plans: {
+    support_hint: 'Төлем бойынша сұрақтар:',
     title: 'Жоспарлар мен бағалар',
     subtitle: 'Қажеттілігіңізге сай жоспарды таңдаңыз',
     current: 'Ағымдағы жоспар',
@@ -446,6 +447,7 @@ export default {
     start_over: 'Қайтадан бастау',
   },
   auth: {
+    support_hint: 'Код келмеді ме? Мына мекенжайға жазыңыз:',
     email_title: 'Mixpla-ға кіру',
     email_subtitle: 'Email енгізіңіз — біз бір реттік код жібереміз.',
     email_placeholder: "you{'@'}example.com",
