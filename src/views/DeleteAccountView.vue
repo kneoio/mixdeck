@@ -28,7 +28,7 @@
         <ol>
           <li>
             Email
-            <a href="mailto:justaidajam@gmail.com">justaidajam@gmail.com</a>
+            <a href="mailto:support@mixpla.io">support@mixpla.io</a>
             from the address you used with Mixpla, with the subject “Delete Mixpla account”.
           </li>
           <li>
