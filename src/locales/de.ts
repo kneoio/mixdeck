@@ -271,6 +271,7 @@ export default {
     co_owners: 'Mitinhaber',
     owner_name: 'Inhabername',
     owner_email: 'Inhaber-E-Mail',
+    invalid_email: 'Gib eine gültige E-Mail-Adresse ein',
     saved: 'Marke erfolgreich gespeichert',
     load_failed: 'Fehler beim Laden',
     danger_zone: 'Gefahrenzone',

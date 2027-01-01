@@ -233,6 +233,7 @@ export default {
     co_owners: 'Бірлескен иелер',
     owner_name: 'Иесінің аты',
     owner_email: 'Иесінің email-ы',
+    invalid_email: 'Жарамды email мекенжайын енгізіңіз',
     saved: 'Бренд сәтті сақталды',
     load_failed: 'Жүктеу сәтсіз аяқталды',
     danger_zone: 'Қауіпті аймақ',

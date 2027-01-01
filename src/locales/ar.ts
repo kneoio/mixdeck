@@ -233,6 +233,7 @@ export default {
     co_owners: 'المشاركون في الملكية',
     owner_name: 'اسم المالك',
     owner_email: 'بريد المالك الإلكتروني',
+    invalid_email: 'أدخل عنوان بريد إلكتروني صالحًا',
     saved: 'تم حفظ العلامة التجارية بنجاح',
     load_failed: 'فشل التحميل',
     danger_zone: 'المنطقة الخطرة',

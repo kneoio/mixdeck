@@ -233,6 +233,7 @@ export default {
     co_owners: 'Совладельцы',
     owner_name: 'Имя владельца',
     owner_email: 'Email владельца',
+    invalid_email: 'Введите корректный email',
     saved: 'Бренд успешно сохранён',
     load_failed: 'Ошибка загрузки',
     danger_zone: 'Опасная зона',

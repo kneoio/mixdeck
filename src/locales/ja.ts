@@ -233,6 +233,7 @@ export default {
     co_owners: '共同オーナー',
     owner_name: 'オーナー名',
     owner_email: 'オーナーのメール',
+    invalid_email: '有効なメールアドレスを入力してください',
     saved: 'ブランドを保存しました',
     load_failed: '読み込み失敗',
     danger_zone: '危険ゾーン',

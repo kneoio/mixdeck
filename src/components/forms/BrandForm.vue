@@ -73,8 +73,10 @@ const timeZoneFieldRef = ref<HTMLElement | null>(null)
 const aiAgentFieldRef = ref<HTMLElement | null>(null)
 const scriptFieldRef = ref<HTMLElement | null>(null)
 const genresFieldRef = ref<HTMLElement | null>(null)
+const ownerEmailFieldRef = ref<HTMLElement | null>(null)
+const coOwnersFieldRef = ref<HTMLElement | null>(null)
 
-type ValidationField = 'localizedNames' | 'country' | 'timeZone' | 'genres' | 'aiAgentSlug' | 'scriptId'
+type ValidationField = 'localizedNames' | 'country' | 'timeZone' | 'genres' | 'aiAgentSlug' | 'scriptId' | 'ownerEmail' | 'coOwners'
 
 const fieldErrors = ref<Record<ValidationField, string>>({
   localizedNames: '',
@@ -83,6 +85,8 @@ const fieldErrors = ref<Record<ValidationField, string>>({
   genres: '',
   aiAgentSlug: '',
   scriptId: '',
+  ownerEmail: '',
+  coOwners: '',
 })
 
 const localizedNames = ref<{ lang: string; name: string }[]>([{ lang: 'en', name: '' }])
@@ -578,6 +582,8 @@ function getFieldRef(field: ValidationField) {
   if (field === 'timeZone') return timeZoneFieldRef.value
   if (field === 'genres') return genresFieldRef.value
   if (field === 'aiAgentSlug') return aiAgentFieldRef.value
+  if (field === 'ownerEmail') return ownerEmailFieldRef.value
+  if (field === 'coOwners') return coOwnersFieldRef.value
   return scriptFieldRef.value
 }
 
@@ -587,12 +593,15 @@ function getFieldLabel(field: ValidationField) {
   if (field === 'timeZone') return t('brandForm.time_zone')
   if (field === 'genres') return t('fragmentForm.genres')
   if (field === 'aiAgentSlug') return t('brandForm.ai_agent')
+  if (field === 'ownerEmail') return t('brandForm.owner_email')
+  if (field === 'coOwners') return t('brandForm.co_owners')
   return t('brandForm.script')
 }
 
 function getFieldTab(field: ValidationField) {
   if (field === 'localizedNames' || field === 'country' || field === 'timeZone' || field === 'genres') return 'properties'
   if (field === 'aiAgentSlug') return 'onAir'
+  if (field === 'ownerEmail' || field === 'coOwners') return 'owner'
   return 'script'
 }
 
@@ -610,7 +619,7 @@ function clearFieldError(field: ValidationField) {
 }
 
 function clearAllFieldErrors() {
-  const allFields: ValidationField[] = ['localizedNames', 'country', 'timeZone', 'genres', 'aiAgentSlug', 'scriptId']
+  const allFields: ValidationField[] = ['localizedNames', 'country', 'timeZone', 'genres', 'aiAgentSlug', 'scriptId', 'ownerEmail', 'coOwners']
   for (const field of allFields) {
     clearFieldError(field)
   }
@@ -639,10 +648,11 @@ async function handleServerValidation(error: any): Promise<boolean> {
     genres: 'genres',
     aiAgentSlug: 'aiAgentSlug',
     scripts: 'scriptId',
+    'owner.email': 'ownerEmail',
   }
   const toShow: { field: ValidationField; msg: string }[] = []
   for (const [key, messages] of Object.entries(error.validationError.errors)) {
-    const field = fieldMap[key]
+    const field = key.startsWith('owner.coOwners') ? 'coOwners' : fieldMap[key]
     if (field) toShow.push({ field, msg: (messages as string[])[0] })
   }
   if (!toShow.length) return false
@@ -652,6 +662,11 @@ async function handleServerValidation(error: any): Promise<boolean> {
   isTabChangeFromValidation.value = false
   await Promise.all(toShow.map(({ field, msg }) => showFieldError(field, msg)))
   return true
+}
+
+function isBadEmail(value: string | undefined | null) {
+  const email = (value || '').trim()
+  return email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
 
 async function validateBeforeSave() {
@@ -672,7 +687,10 @@ async function validateBeforeSave() {
     invalidFields.push('scriptId')
   }
 
-  const allFields: ValidationField[] = ['localizedNames', 'country', 'timeZone', 'genres', 'aiAgentSlug', 'scriptId']
+  if (isBadEmail(formData.value.owner.email)) invalidFields.push('ownerEmail')
+  if (coOwners.value.some(o => isBadEmail(o.email))) invalidFields.push('coOwners')
+
+  const allFields: ValidationField[] = ['localizedNames', 'country', 'timeZone', 'genres', 'aiAgentSlug', 'scriptId', 'ownerEmail', 'coOwners']
   for (const field of allFields) {
     if (!invalidFields.includes(field)) clearFieldError(field)
   }
@@ -683,7 +701,10 @@ async function validateBeforeSave() {
   activeTab.value = getFieldTab(invalidFields[0])
   await nextTick()
   isTabChangeFromValidation.value = false
-  await Promise.all(invalidFields.map(field => showFieldError(field)))
+  await Promise.all(invalidFields.map(field => showFieldError(
+    field,
+    field === 'ownerEmail' || field === 'coOwners' ? t('brandForm.invalid_email') : undefined
+  )))
   return false
 }
 
@@ -803,7 +824,11 @@ async function handleSave() {
         ? formData.value.profileOverriding
         : undefined,
       owner: (formData.value.owner.name || formData.value.owner.email || coOwners.value.length)
-        ? { ...formData.value.owner, coOwners: coOwners.value.filter(o => o.email).map(o => ({ email: o.email })) }
+        ? {
+            ...formData.value.owner,
+            email: formData.value.owner.email?.trim(),
+            coOwners: coOwners.value.map(o => ({ email: (o.email || '').trim() })).filter(o => o.email)
+          }
         : undefined,
       genres: formData.value.genres,
       labels: formData.value.labels,
@@ -1776,16 +1801,26 @@ watch(activeTab, async (tab) => {
           </NFormItem>
           <NFormItem :label="t('brandForm.owner_email')">
             <div class="field-stack">
-              <div class="field-error-shell">
+              <div
+                ref="ownerEmailFieldRef"
+                class="field-error-shell"
+                :class="{ 'field-error-shell--active': !!fieldErrors.ownerEmail }"
+              >
                 <NInput v-model:value="formData.owner.email"
                   placeholder="owner@example.com" style="width: 100%; max-width: 400px" />
               </div>
-              <div class="field-error-label"></div>
+              <div class="field-error-label" :class="{ 'field-error-label--visible': !!fieldErrors.ownerEmail }">
+                {{ fieldErrors.ownerEmail || '\u00A0' }}
+              </div>
             </div>
           </NFormItem>
           <NFormItem :label="t('brandForm.co_owners')">
             <div class="field-stack">
-              <div class="field-error-shell">
+              <div
+                ref="coOwnersFieldRef"
+                class="field-error-shell"
+                :class="{ 'field-error-shell--active': !!fieldErrors.coOwners }"
+              >
                 <NDynamicInput v-model:value="coOwners" :on-create="createCoOwner" style="width:100%">
                   <template #default="{ index }">
                     <div class="co-owner-row">
@@ -1797,7 +1832,9 @@ watch(activeTab, async (tab) => {
                   </template>
                 </NDynamicInput>
               </div>
-              <div class="field-error-label"></div>
+              <div class="field-error-label" :class="{ 'field-error-label--visible': !!fieldErrors.coOwners }">
+                {{ fieldErrors.coOwners || '\u00A0' }}
+              </div>
             </div>
           </NFormItem>
           <NFormItem :label="t('brandForm.expose_while_sharing')">

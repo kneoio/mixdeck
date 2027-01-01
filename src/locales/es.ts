@@ -233,6 +233,7 @@ export default {
     co_owners: 'Co-propietarios',
     owner_name: 'Nombre del propietario',
     owner_email: 'Correo del propietario',
+    invalid_email: 'Introduce un correo electrónico válido',
     saved: 'Marca guardada correctamente',
     load_failed: 'Error al cargar',
     danger_zone: 'Zona peligrosa',

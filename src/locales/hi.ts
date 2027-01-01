@@ -233,6 +233,7 @@ export default {
     co_owners: 'सह-स्वामी',
     owner_name: 'मालिक का नाम',
     owner_email: 'मालिक का ईमेल',
+    invalid_email: 'एक मान्य ईमेल पता दर्ज करें',
     saved: 'ब्रांड सफलतापूर्वक सहेजा गया',
     load_failed: 'लोड करने में विफल',
     danger_zone: 'खतरे का क्षेत्र',

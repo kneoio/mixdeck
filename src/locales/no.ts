@@ -271,6 +271,7 @@ export default {
     co_owners: 'Medeiere',
     owner_name: 'Eiernavn',
     owner_email: 'Eier-e-post',
+    invalid_email: 'Skriv inn en gyldig e-postadresse',
     saved: 'Merkevare lagret',
     load_failed: 'Innlasting mislyktes',
     danger_zone: 'Farlig sone',

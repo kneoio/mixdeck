@@ -439,6 +439,7 @@ export default {
     co_owners: 'Co-Owners',
     owner_name: 'Owner Name',
     owner_email: 'Owner Email',
+    invalid_email: 'Enter a valid email address',
     saved: 'Brand saved successfully',
     load_failed: 'Failed to load',
     danger_zone: 'Danger zone',

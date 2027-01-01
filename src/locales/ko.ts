@@ -271,6 +271,7 @@ export default {
     co_owners: '공동 소유자',
     owner_name: '소유자 이름',
     owner_email: '소유자 이메일',
+    invalid_email: '올바른 이메일 주소를 입력하세요',
     saved: '브랜드가 저장되었습니다',
     load_failed: '불러오기 실패',
     danger_zone: '위험 구역',

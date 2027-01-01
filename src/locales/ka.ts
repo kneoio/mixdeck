@@ -233,6 +233,7 @@ export default {
     co_owners: 'თანამფლობელები',
     owner_name: 'მფლობელის სახელი',
     owner_email: 'მფლობელის email',
+    invalid_email: 'შეიყვანეთ სწორი ელფოსტის მისამართი',
     saved: 'ბრენდი წარმატებით შეინახა',
     load_failed: 'ჩატვირთვა ვერ მოხერხდა',
     danger_zone: 'საშიში ზონა',
