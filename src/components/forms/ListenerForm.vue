@@ -12,7 +12,7 @@ import { useConstantsStore } from '@/stores/constants'
 import { useRoute, useRouter } from 'vue-router'
 import { useDictionaryStore } from '@/stores/dictionary'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 const dictionaryStore = useDictionaryStore()
 const route = useRoute()
 const router = useRouter()
@@ -65,6 +65,12 @@ function buildUserData(): Record<string, string> {
     if (item.key?.trim()) result[item.key] = item.value || ''
   }
   return result
+}
+
+// Fields the DJ collects have readable names; older custom ones keep their key.
+function factName(key: string): string {
+  const path = `listenerForm.facts.${key}`
+  return te(path) ? t(path) : key
 }
 
 function validate(): boolean {
@@ -205,8 +211,9 @@ onMounted(async () => {
       <NTabPane name="userData" :tab="t('listenerForm.user_data')">
         <NForm :label-placement="formLabelPlacement" label-width="140" :disabled="loading">
           <div class="userdata-list">
+            <p class="userdata-note">{{ t('listenerForm.user_data_note') }}</p>
             <div v-for="item in userDataArray" :key="item.key" class="userdata-row">
-              <span class="userdata-key">{{ item.key }}</span>
+              <span class="userdata-key">{{ factName(item.key) }}</span>
               <span class="userdata-val">{{ item.value }}</span>
             </div>
             <span v-if="!userDataArray.length" class="userdata-empty">—</span>
@@ -295,6 +302,12 @@ onMounted(async () => {
 
 .userdata-val {
   opacity: 0.9;
+}
+
+.userdata-note {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  opacity: 0.7;
 }
 
 .userdata-empty {
