@@ -16,6 +16,7 @@ import ShareDialog from '@/components/forms/ShareDialog.vue'
 import { useSoundFragmentsStore, FRAGMENT_TYPE_VALUES } from '@/stores/soundFragments'
 import { useAudioPlayerStore } from '@/stores/audioPlayer'
 import { useBrandsStore } from '@/stores/brands'
+import { useUserSubscriptionStore } from '@/stores/userSubscription'
 import { useDictionaryStore } from '@/stores/dictionary'
 import type { Label } from '@/stores/labels'
 import datanestApiService from '@/services/datanestApi'
@@ -36,6 +37,7 @@ const route = useRoute()
 const router = useRouter()
 const store = useSoundFragmentsStore()
 const brandsStore = useBrandsStore()
+const userSubscriptionStore = useUserSubscriptionStore()
 const dictionaryStore = useDictionaryStore()
 const audioPlayer = useAudioPlayerStore()
 const message = useMessage()
@@ -386,6 +388,8 @@ function handleLabelTagsChange(newTags: string[]) {
     if (trimmed) customTags.value.push(trimmed)
   }
 }
+
+const isProPlan = computed(() => !!userSubscriptionStore.subscriptionType?.toUpperCase().endsWith('PRO'))
 
 const brandOptions = computed(() =>
   brandsStore.brands.map(b => ({
@@ -1046,7 +1050,7 @@ watch([activeTab, genreRows], async () => {
             </div>
           </NFormItem>
 
-          <NFormItem :label="t('fragmentForm.assign_to')">
+          <NFormItem v-if="isProPlan" :label="t('fragmentForm.assign_to')">
             <div class="field-stack">
               <div class="field-error-shell">
                 <NSpace size="small" align="center" style="width: 100%">
