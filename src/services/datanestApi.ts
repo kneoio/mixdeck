@@ -10,10 +10,19 @@ export const BULK_UPLOAD_CHUNK_SIZE = 5 * 1024 * 1024
 /** Files larger than this use POST …/chunk; smaller files use the single-request /files path. */
 export const BULK_UPLOAD_CHUNKED_THRESHOLD = 20 * 1024 * 1024
 
+/** The receiver's email was refused; `code` says why. */
+export class ReceiverError extends Error {
+  constructor(public code: 'RECEIVER_EMAIL_INVALID' | 'RECEIVER_NOT_FOUND' | 'RECEIVER_IS_SENDER') {
+    super(code)
+  }
+}
+
 export interface UserShare {
   id: string
   status: number
-  email: string
+  name: string | null
+  /** Sent only when the person has no name. */
+  email: string | null
   allowStationPlay: boolean
 }
 
@@ -463,30 +472,16 @@ class DatanestApiService extends ApiClient {
     }
   }
 
-  /** Fetch publicly available brands/stations for submissions (no auth). */
-  async getPublicBrands(): Promise<{ label: string; value: string }[]> {
-    try {
-      const res = await fetch(`${this.baseUrl}/public/stations`)
-      if (!res.ok) {
-        console.error(`getPublicBrands: /public/stations returned ${res.status}`, await res.text().catch(() => ''))
-        return []
-      }
-      const data = await res.json()
-      // /public/stations always returns a raw array (no {payload:{viewData:{entries}}} envelope).
-      // Array.isArray must be checked BEFORE touching data?.entries: every array inherits a built-in
-      // .entries() method, so `data?.entries` resolves to that function (not undefined) for a raw
-      // array, silently short-circuiting the ?? chain before it ever reached the array fallback.
-      const entries = Array.isArray(data)
-        ? data
-        : (data?.payload?.viewData?.entries ?? data?.viewData?.entries ?? data?.payload ?? [])
-      if (!entries.length) {
-        console.warn('getPublicBrands: no stations returned — check that at least one brand has submissionPolicy = NO_RESTRICTIONS', data)
-      }
-      return entries.map((b: any) => ({ label: b.title || b.name || b.slugName || b.slug || b.identifier, value: b.slugName || b.slug || b.identifier || b.id }))
-    } catch (err) {
-      console.error('getPublicBrands: request failed', err)
-      return []
+  /** Who the song would go to: their name if they have one. Nothing is uploaded yet. */
+  async checkSubmissionReceiver(receiverEmail: string, email: string, code: string): Promise<{ name: string | null }> {
+    const params = new URLSearchParams({ receiverEmail, email, code })
+    const res = await authService.authorizedFetch(`${this.baseUrl}/public/songs/receiver?${params}`, { method: 'POST' })
+    const body = await res.json().catch(() => null)
+    if (!res.ok) {
+      if (body?.code) throw new ReceiverError(body.code)
+      throw new Error(`${res.status}: ${body?.error || 'Request failed'}`)
     }
+    return body
   }
 
   /** SSE URL for polling a public submission's post-upload processing status (no auth needed). */
@@ -497,7 +492,7 @@ class DatanestApiService extends ApiClient {
   /**
    * Chunked public song upload. A Mixdeck Bearer session is enough (same as /ots); otherwise
    * email+code OTP is still accepted. Mirrors uploadFileChunked's chunk-loop shape, but
-   * station/email/code are re-sent per chunk (the backend re-validates them on every chunk)
+   * receiver/rights/email/code are re-sent per chunk (the backend re-validates them on every chunk)
    * while descriptive metadata (artist/genre/etc.) is only sent on the last chunk — that's
    * the only one the backend ever reads it from.
    */
@@ -506,7 +501,7 @@ class DatanestApiService extends ApiClient {
     email: string,
     code: string,
     onProgress: (percent: number) => void,
-    meta?: { stationSlugs?: string[]; artistName?: string; genre?: string; country?: string; description?: string; notifyOnPlay?: boolean },
+    meta?: { receiverEmail: string; rightsConfirmed: boolean; artistName?: string; genre?: string; country?: string; description?: string; notifyOnPlay?: boolean },
   ): Promise<any> {
     const batchId = crypto.randomUUID()
     const fileId = crypto.randomUUID().replace(/-/g, '')
@@ -524,6 +519,8 @@ class DatanestApiService extends ApiClient {
       const params = new URLSearchParams({
         email,
         code,
+        receiverEmail: meta?.receiverEmail ?? '',
+        rightsConfirmed: String(!!meta?.rightsConfirmed),
         batchId,
         fileId,
         fileName: file.name,
@@ -535,11 +532,6 @@ class DatanestApiService extends ApiClient {
         ...(isLastChunk && meta?.description ? { description: meta.description } : {}),
         ...(isLastChunk && meta?.notifyOnPlay ? { notifyOnPlay: String(meta.notifyOnPlay) } : {}),
       })
-      // stationSlug is only resolved (and cached per batchId) once, on the first chunk — see
-      // datanest's FileUploadService.resolveBrandSlugIfNeeded. No need to resend it after that.
-      if (isFirstChunk && meta?.stationSlugs) {
-        for (const slug of meta.stationSlugs) params.append('stationSlug', slug)
-      }
 
       const res = await authService.authorizedFetch(`${this.baseUrl}/public/songs/chunk?${params}`, {
         method: 'POST',

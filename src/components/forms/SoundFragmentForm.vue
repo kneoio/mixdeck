@@ -188,29 +188,23 @@ const hasVibeInfo = computed(() =>
 )
 
 interface SharedWithEntry {
-  targetBrand: string
+  person: string
   status?: number
-  shared?: boolean
   stationPlay?: boolean
 }
-const sharedWith = ref<SharedWithEntry[]>([])
 
-/** Shares sent to people by email, shown next to the station shares. */
+/** Who the song was sent to. */
 const personShares = ref<SharedWithEntry[]>([])
 
 async function loadPersonShares() {
   if (!fragmentSlug.value) return
   try {
     const shares = await datanestApiService.getSentShares(fragmentSlug.value)
-    personShares.value = shares.map(s => ({ targetBrand: s.email, status: s.status, stationPlay: s.allowStationPlay }))
+    personShares.value = shares.map(s => ({ person: s.name || s.email || '', status: s.status, stationPlay: s.allowStationPlay }))
   } catch {
-    // the sharing tab still lists station shares
+    // keep the existing list
   }
 }
-
-const activeSharedWith = computed(() =>
-  [...personShares.value, ...sharedWith.value].filter(e => e.targetBrand)
-)
 
 // 506=PENDING, 500=ACCEPTED, 501=REJECTED (same enum as ReceivedView). Rejected is shown muted/
 // neutral here rather than as an alarming red tag - the sharer just needs to know it wasn't taken
@@ -219,17 +213,6 @@ function sharedWithStatusInfo(entry: SharedWithEntry) {
   if (entry.status === 506) return { text: t('playlistView.status_pending'), type: 'warning' as const }
   if (entry.status === 501) return { text: t('fragmentForm.sharing_status_not_accepted'), type: 'default' as const }
   return { text: t('playlistView.status_accepted'), type: 'success' as const }
-}
-
-function normalizeSharedWith(raw: unknown): SharedWithEntry[] {
-  if (!Array.isArray(raw)) return []
-  return raw
-    .map((e: any) => ({
-      targetBrand: String(e?.targetBrand ?? '').trim(),
-      status: typeof e?.status === 'number' ? e.status : undefined,
-      shared: typeof e?.shared === 'boolean' ? e.shared : undefined,
-    }))
-    .filter(e => e.targetBrand)
 }
 
 // File upload state
@@ -761,19 +744,6 @@ function navigateBack() {
   router.push(backRoute.value)
 }
 
-async function reloadSharedWith() {
-  if (!fragmentSlug.value) return
-  await loadPersonShares()
-  try {
-    const frag = (isSharedRoute.value || route.path.startsWith('/sound-library/archived'))
-      ? await datanestApiService.getSharedFragment(fragmentSlug.value)
-      : await store.fetchFragment(fragmentSlug.value)
-    sharedWith.value = normalizeSharedWith(frag.sharedWith)
-  } catch {
-    // keep existing sharing list
-  }
-}
-
 function openShareDialog() {
   if (!fragmentSlug.value) return
   showShareDialog.value = true
@@ -828,7 +798,6 @@ onMounted(async () => {
       lastModifiedDate.value = frag.lastModifiedDate || ''
       likes.value = frag.likes ?? 0
       dislikes.value = frag.dislikes ?? 0
-      sharedWith.value = normalizeSharedWith(frag.sharedWith)
       rawAddInfo.value = frag.addInfo && typeof frag.addInfo === 'object' ? frag.addInfo : null
       boostByBrand.value = parseBoosts(frag.boosts, formData.value.representedInBrands)
       const opusFile = frag.uploadedFiles?.find((f: any) => f.type === 'opus')
@@ -1256,10 +1225,10 @@ watch([activeTab, genreRows], async () => {
       </NTabPane>
 
       <NTabPane name="sharing" :tab="t('fragmentForm.tab_sharing')">
-        <div v-if="activeSharedWith.length" class="sharing-list">
-          <div v-for="(entry, idx) in activeSharedWith" :key="`${entry.targetBrand}-${idx}`" class="sharing-row">
+        <div v-if="personShares.length" class="sharing-list">
+          <div v-for="(entry, idx) in personShares" :key="`${entry.person}-${idx}`" class="sharing-row">
             <span class="sharing-row__label">{{ t('fragmentForm.sharing_shared_with') }}</span>
-            <span class="sharing-row__value">{{ entry.targetBrand }}</span>
+            <span class="sharing-row__value">{{ entry.person }}</span>
             <NTag v-if="entry.stationPlay" size="small" type="info">{{ t('fragmentForm.sharing_station_play') }}</NTag>
             <NTag size="small" :type="sharedWithStatusInfo(entry).type">{{ sharedWithStatusInfo(entry).text }}</NTag>
           </div>
@@ -1337,7 +1306,7 @@ watch([activeTab, genreRows], async () => {
     v-if="isEditing"
     v-model:show="showShareDialog"
     :fragment-ids="[fragmentSlug]"
-    @shared="reloadSharedWith"
+    @shared="loadPersonShares"
   />
 </template>
 

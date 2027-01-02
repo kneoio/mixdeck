@@ -113,9 +113,9 @@ function statusTag(row: any) {
 }
 
 function renderBoostControls(row: any) {
-  if (!row.targetBrandSlug) return null
   const boost = row.boost ?? 0
-  const busy = boostingKey.value === receivedRowKey(row)
+  // boost only matters on the receiver's stations, so it needs their permission to play
+  const busy = !row.allowStationPlay || boostingKey.value === receivedRowKey(row)
   const upBtn = h(NButton, {
     text: true, size: 'tiny',
     disabled: busy || boost >= 2,
@@ -167,8 +167,9 @@ const columns = computed<DataTableColumns<any>>(() => {
             : null
 
           const row3Items: any[] = []
-          if (row.sharerUserName) {
-            row3Items.push(h('span', { class: 'mob-meta-item' }, `${t('profile.sharer')}: ${row.sharerUserName}`))
+          const sharer = row.sharerUserName || row.sharerUserEmail
+          if (sharer) {
+            row3Items.push(h('span', { class: 'mob-meta-item' }, `${t('profile.sharer')}: ${sharer}`))
           }
           row3Items.push(h('span', { class: 'mob-meta-item mob-meta-item--emphasis' }, ['Boost: ', renderBoostControls(row)]))
           const row3 = row3Items.length
@@ -216,19 +217,13 @@ const columns = computed<DataTableColumns<any>>(() => {
       }
     },
     {
-      title: t('playlistView.col_target'), key: 'targetBrandName', minWidth: 140,
-      render: (row) => !row.targetBrandSlug
-        ? t('playlistView.share_target_you')
-        : row.targetBrandName?.en || Object.values(row.targetBrandName || {})[0] || '-'
-    },
-    {
       title: t('playlistView.col_status'), key: 'status', width: 120,
       render: (row) => {
         const tag = statusTag(row)
         return h(NTag, { size: 'small', type: tag.type }, { default: () => tag.text })
       }
     },
-    { title: t('profile.sharer'), key: 'sharerUserName', minWidth: 160, render: (row) => row.sharerUserName || '-' },
+    { title: t('profile.sharer'), key: 'sharerUserName', minWidth: 160, render: (row) => row.sharerUserName || row.sharerUserEmail || '-' },
     {
       key: 'boost',
       width: 110,

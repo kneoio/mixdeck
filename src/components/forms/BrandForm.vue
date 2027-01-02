@@ -17,7 +17,7 @@ import InstructionEditor from '@/components/InstructionEditor.vue'
 import TestStatusLeds from '@/components/TestStatusLeds.vue'
 import type { SelectOption } from 'naive-ui'
 import FormWrapper from '@/components/FormWrapper.vue'
-import { useBrandsStore, SUBMISSION_POLICY_OPTIONS, type SubmissionPolicy } from '@/stores/brands'
+import { useBrandsStore, type SubmissionPolicy } from '@/stores/brands'
 import { useScriptsStore } from '@/stores/scripts'
 import { useUserSubscriptionStore } from '@/stores/userSubscription'
 import { useActionsStore } from '@/stores/actions'
@@ -110,7 +110,6 @@ const formData = ref({
   bitRate: 64_000,
   aiAgentSlug: null as string | null,
   profileSlug: null as string | null,
-  submissionPolicy: 'NOT_ALLOWED' as SubmissionPolicy,
   messagingPolicy: 'NOT_ALLOWED' as SubmissionPolicy,
   chatFeatureFlags: { CREATE_AD: false, STORE_PROMO: false },
   aiOverriding: { enabled: false, name: '', prompt: '' },
@@ -1028,7 +1027,6 @@ function applyBrandToForm(brand: any) {
     bitRate: snapBrandBitRate(normalizeBitRateFromServer(brand.bitRate)),
     aiAgentSlug: brand.aiAgentSlug || null,
     profileSlug: brand.profileSlug || null,
-    submissionPolicy: brand.submissionPolicy || 'NOT_ALLOWED',
     messagingPolicy: isEditing.value ? (brand.messagingPolicy || 'NOT_ALLOWED') : 'NO_RESTRICTIONS',
     chatFeatureFlags: {
       CREATE_AD: isEditing.value ? (brand.chatFeatureFlags?.CREATE_AD ?? false) : true,
@@ -1678,17 +1676,6 @@ watch(activeTab, async (tab) => {
 
       <NTabPane name="features" :tab="t('brandForm.tab_features')">
         <NForm :label-placement="formLabelPlacement" label-width="180" :disabled="loading">
-          <NFormItem :label="t('brandForm.accept_shared_sounds')">
-            <div class="field-stack">
-              <div class="field-error-shell">
-                <NSwitch
-                  :value="formData.submissionPolicy === 'NO_RESTRICTIONS'"
-                  @update:value="(v) => formData.submissionPolicy = v ? 'NO_RESTRICTIONS' : 'NOT_ALLOWED'"
-                />
-              </div>
-              <div class="field-error-label"></div>
-            </div>
-          </NFormItem>
           <NFormItem :label="t('brandForm.chat_with_dj')">
             <div class="field-stack" style="width: 100%">
               <div class="field-error-shell">

@@ -50,11 +50,6 @@ export interface SoundFragment {
   playHistory?: any[]
   likes?: number
   dislikes?: number
-  sharedWith?: Array<{
-    targetBrand: string
-    status?: number
-    shared?: boolean
-  }>
 }
 
 export const useSoundFragmentsStore = defineStore('soundFragments', () => {

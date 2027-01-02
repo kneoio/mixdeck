@@ -130,21 +130,13 @@
                 <div class="field-error-label" />
               </div>
 
-              <!-- Station -->
+              <!-- Receiver -->
               <div class="field-row">
-                <label class="field-label">{{ t('submission.station_label') }}</label>
-                <n-skeleton v-if="stationsLoading" height="34px" :sharp="false" />
-                <div v-else class="field-error-shell" :class="{ 'field-error-shell--active': !!fieldErrors.station }">
-                  <n-select
-                    v-model:value="stationSlugs"
-                    :options="stationOptions"
-                    :placeholder="t('submission.station_placeholder')"
-                    multiple
-                    clearable
-                    @update:value="fieldErrors.station = ''"
-                  />
+                <label class="field-label">{{ t('submission.receiver_label') }}</label>
+                <div class="field-error-shell" :class="{ 'field-error-shell--active': !!fieldErrors.receiver }">
+                  <n-input v-model:value="receiverEmail" :placeholder="t('submission.email_placeholder')" @input="fieldErrors.receiver = ''" />
                 </div>
-                <div class="field-error-label" :class="{ 'field-error-label--visible': !!fieldErrors.station }">{{ fieldErrors.station || ' ' }}</div>
+                <div class="field-error-label" :class="{ 'field-error-label--visible': !!fieldErrors.receiver }">{{ fieldErrors.receiver || ' ' }}</div>
               </div>
             </div>
 
@@ -242,7 +234,7 @@
             <div class="summary-box">
               <div class="summary-row"><span class="summary-label">{{ t('submission.artist_label') }}</span><span>{{ lastSubmission.artistName }}</span></div>
               <div class="summary-row"><span class="summary-label">{{ t('submission.genre_label') }}</span><span>{{ lastSubmission.genre }}</span></div>
-              <div class="summary-row" v-if="lastSubmission.stationLabel"><span class="summary-label">{{ t('submission.station_label') }}</span><span>{{ lastSubmission.stationLabel }}</span></div>
+              <div class="summary-row"><span class="summary-label">{{ t('submission.receiver_summary') }}</span><span>{{ lastSubmission.receiver }}</span></div>
               <div class="summary-row"><span class="summary-label">{{ t('submission.file_label') }}</span><span>{{ lastSubmission.fileName }}</span></div>
               <div class="summary-row" v-if="lastSubmission.description"><span class="summary-label">{{ t('submission.description_label') }}</span><span>{{ lastSubmission.description }}</span></div>
             </div>
@@ -270,10 +262,10 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { NConfigProvider, NInput, NProgress, NSelect, NTreeSelect, NCheckbox, NSkeleton, NCollapse, NCollapseItem, darkTheme, type GlobalThemeOverrides } from 'naive-ui'
+import { NConfigProvider, NInput, NProgress, NTreeSelect, NCheckbox, NCollapse, NCollapseItem, darkTheme, type GlobalThemeOverrides } from 'naive-ui'
 import GsapButton from '@/components/GsapButton.vue'
 import authService, { AuthRequestError } from '@/services/auth'
-import datanestApiService from '@/services/datanestApi'
+import datanestApiService, { ReceiverError } from '@/services/datanestApi'
 import { useAuthStore } from '@/stores/auth'
 import { useBrandsStore } from '@/stores/brands'
 import { useDictionaryStore } from '@/stores/dictionary'
@@ -331,7 +323,9 @@ const failCount = ref(0)
 const codeLocked = ref(false)
 const verified = ref(false)
 const submitted = ref(false)
-const stationSlugs = ref<string[]>([])
+const receiverEmail = ref('')
+// the receiver's name, or their email when they have none
+const receiver = ref('')
 const artistName = ref('')
 const genre = ref<string | null>(null)
 const genreLabel = computed(() => (genre.value && findGenreLabel(genreTreeOptions.value, genre.value)) || '')
@@ -351,16 +345,14 @@ const selectedFile = ref<File | null>(null)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const loading = ref(false)
 const uploadProgress = ref(0)
-const stationOptions = ref<{ label: string; value: string }[]>([])
-const stationsLoading = ref(true)
 
-type ValidationField = 'email' | 'code' | 'artistName' | 'genre' | 'station' | 'file' | 'agreement' | 'api'
-const fieldErrors = ref<Record<ValidationField, string>>({ email: '', code: '', artistName: '', genre: '', station: '', file: '', agreement: '', api: '' })
+type ValidationField = 'email' | 'code' | 'artistName' | 'genre' | 'receiver' | 'file' | 'agreement' | 'api'
+const fieldErrors = ref<Record<ValidationField, string>>({ email: '', code: '', artistName: '', genre: '', receiver: '', file: '', agreement: '', api: '' })
 
 const lastSubmission = computed(() => ({
   artistName: artistName.value,
   genre: genreLabel.value,
-  stationLabel: stationOptions.value.filter(o => stationSlugs.value.includes(o.value)).map(o => o.label).join(', '),
+  receiver: receiver.value,
   fileName: selectedFile.value?.name || '',
   description: description.value,
 }))
@@ -387,8 +379,6 @@ onMounted(async () => {
     verified.value = true
     step.value = 2
   }
-  stationOptions.value = await datanestApiService.getPublicBrands()
-  stationsLoading.value = false
   dictionaryStore.loadGenres()
 })
 
@@ -473,35 +463,47 @@ function onDrop(e: DragEvent) {
   fieldErrors.value.file = ''
 }
 
+const RECEIVER_ERRORS = {
+  RECEIVER_EMAIL_INVALID: 'submission.error_email',
+  RECEIVER_NOT_FOUND: 'submission.error_receiver_not_found',
+  RECEIVER_IS_SENDER: 'submission.error_receiver_self',
+} as const
+
 async function upload() {
   fieldErrors.value.artistName = ''
   fieldErrors.value.genre = ''
-  fieldErrors.value.station = ''
+  fieldErrors.value.receiver = ''
   fieldErrors.value.file = ''
   fieldErrors.value.agreement = ''
   fieldErrors.value.api = ''
   let invalid = false
   if (!artistName.value.trim()) { fieldErrors.value.artistName = t('submission.error_artist'); invalid = true }
   if (!genre.value) { fieldErrors.value.genre = t('submission.error_genre'); invalid = true }
-  if (stationSlugs.value.length === 0) { fieldErrors.value.station = t('submission.error_station'); invalid = true }
+  if (!isValidEmail(receiverEmail.value.trim())) { fieldErrors.value.receiver = t('submission.error_email'); invalid = true }
   if (!selectedFile.value) { fieldErrors.value.file = t('submission.error_file'); invalid = true }
   if (!agreed.value) { fieldErrors.value.agreement = t('submission.error_agreement'); invalid = true }
   if (invalid) return
   loading.value = true
   uploadProgress.value = 1 + Math.random() * 2
   try {
+    const found = await datanestApiService.checkSubmissionReceiver(receiverEmail.value.trim(), email.value.trim(), code.value.trim())
+    receiver.value = found.name || receiverEmail.value.trim()
     await datanestApiService.uploadPublicSongChunked(
       selectedFile.value!,
       email.value.trim(),
       code.value.trim(),
       (p) => { uploadProgress.value = p },
-      { stationSlugs: stationSlugs.value, artistName: artistName.value.trim(), genre: genreLabel.value || undefined, country: country.value.trim() || undefined, description: description.value.trim() || undefined, notifyOnPlay: notifyOnPlay.value },
+      { receiverEmail: receiverEmail.value.trim(), rightsConfirmed: agreed.value, artistName: artistName.value.trim(), genre: genreLabel.value || undefined, country: country.value.trim() || undefined, description: description.value.trim() || undefined, notifyOnPlay: notifyOnPlay.value },
     )
     submitted.value = true
     step.value = 3
   } catch (e: any) {
     const msg: string = e?.message || 'Upload failed.'
     if (msg.includes('401')) { restart(); return }
+    if (e instanceof ReceiverError) {
+      fieldErrors.value.receiver = t(RECEIVER_ERRORS[e.code])
+      return
+    }
     fieldErrors.value.api = msg
   } finally {
     loading.value = false
@@ -514,12 +516,12 @@ function submitAnother() {
   artistName.value = ''
   genre.value = null
   country.value = ''
-  stationSlugs.value = []
+  receiverEmail.value = ''
   agreed.value = false
   notifyOnPlay.value = false
   description.value = ''
   uploadProgress.value = 0
-  fieldErrors.value = { email: '', code: '', artistName: '', genre: '', station: '', file: '', agreement: '', api: '' }
+  fieldErrors.value = { email: '', code: '', artistName: '', genre: '', receiver: '', file: '', agreement: '', api: '' }
   step.value = 2
 }
 
@@ -530,11 +532,11 @@ function restart() {
   verified.value = false
   submitted.value = false
   step.value = 1
-  stationSlugs.value = []
+  receiverEmail.value = ''
   selectedFile.value = null
   uploadProgress.value = 0
   notifyOnPlay.value = false
-  fieldErrors.value = { email: '', code: '', artistName: '', genre: '', station: '', file: '', agreement: '', api: t('submission.error_code_expired') }
+  fieldErrors.value = { email: '', code: '', artistName: '', genre: '', receiver: '', file: '', agreement: '', api: t('submission.error_code_expired') }
 }
 </script>
 

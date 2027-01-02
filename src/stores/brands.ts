@@ -34,7 +34,6 @@ export interface Brand {
   managedBy?: ManagedBy
   aiAgentMode?: AiAgentMode
   oneTimeStreamPolicy?: SubmissionPolicy
-  submissionPolicy?: SubmissionPolicy
   messagingPolicy?: SubmissionPolicy
   aiOverriding?: { prompt?: string; talkativity?: number }
   scripts?: Array<{ slugName: string; userVariables?: Record<string, any> }>
@@ -64,12 +63,6 @@ export interface Brand {
     contentLength?: number
   }>
 }
-
-export const SUBMISSION_POLICY_OPTIONS: { label: string; value: SubmissionPolicy }[] = [
-  { label: 'Not Allowed', value: 'NOT_ALLOWED' },
-  { label: 'Review Required', value: 'REVIEW_REQUIRED' },
-  { label: 'No Restrictions', value: 'NO_RESTRICTIONS' },
-]
 
 export const useBrandsStore = defineStore('brands', () => {
   const brands = ref<Brand[]>([])

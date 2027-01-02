@@ -24,7 +24,7 @@
 
       <div v-if="sent.length">
         <div v-for="share in sent" :key="share.id" class="sent-row">
-          <span class="sent-email">{{ share.email }}</span>
+          <span class="sent-email">{{ share.name || share.email }}</span>
           <n-tag size="small" :type="statusInfo(share.status).type">{{ statusInfo(share.status).text }}</n-tag>
           <n-button text size="small" @click="takeBack(share.id)">{{ t('playlistView.share_take_back') }}</n-button>
         </div>
